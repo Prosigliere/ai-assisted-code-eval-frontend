@@ -1,592 +1,797 @@
-openapi: 3.0.3
-info:
-  title: ai-assisted-code-eval API
-  description: >
-    Hand-written stand-in contract for the AI-assisted code evaluation backend.
-    Aligned to the standalone HTML prototype data model.
-    Will be replaced by the real spec once the backend emits one via @nestjs/swagger.
-  version: 0.2.0
-
-servers:
-  - url: http://localhost:3000
-    description: Local development server
-
-tags:
-  - name: Health
-    description: Health-check endpoints
-  - name: Users
-    description: Platform user management
-  - name: Challenges
-    description: Technical challenges to be solved by candidates
-  - name: Submissions
-    description: Candidate code submissions for a challenge
-  - name: Evaluations
-    description: Trigger and track evaluation of a submission
-  - name: Reports
-    description: Final candidate scoring reports (1-to-1 with submission)
-  - name: InterviewQuestions
-    description: Context-aware interview questions generated from evaluation results
-
+openapi: 3.0.0
 paths:
-  # ─── Health ───────────────────────────────────────────────
   /hello:
     get:
-      operationId: getHello
-      tags: [Health]
-      summary: Health check
+      operationId: HealthController_getHello
+      parameters: []
       responses:
-        "200":
-          description: Server is alive
+        '200':
+          description: Returns a greeting message
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/HelloResponse"
-
-  # ─── Users ────────────────────────────────────────────────
+                $ref: '#/components/schemas/HelloDto'
+      summary: Health check
+      tags:
+      - Health
   /users:
     post:
-      operationId: createUser
-      tags: [Users]
-      summary: Register a new user
+      operationId: UsersController_create
+      parameters: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateUserDto"
+              $ref: '#/components/schemas/CreateUserDto'
       responses:
-        "201":
-          description: User created
+        '201':
+          description: User created successfully
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "400":
-          $ref: "#/components/responses/BadRequest"
+                $ref: '#/components/schemas/UserDto'
+      summary: Register a new user
+      tags:
+      - Users
     get:
-      operationId: listUsers
-      tags: [Users]
-      summary: List all users
+      operationId: UsersController_findAll
+      parameters: []
       responses:
-        "200":
-          description: Array of users
+        '200':
+          description: List of users
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/User"
-
+                  $ref: '#/components/schemas/UserDto'
+      summary: List all users
+      tags:
+      - Users
   /users/{userId}:
     get:
-      operationId: getUser
-      tags: [Users]
-      summary: Get a user by ID
+      operationId: UsersController_findOne
       parameters:
-        - $ref: "#/components/parameters/UserId"
+      - name: userId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
+        '200':
           description: User found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  # ─── Challenges ───────────────────────────────────────────
+                $ref: '#/components/schemas/UserDto'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Get user by ID
+      tags:
+      - Users
   /challenges:
     post:
-      operationId: createChallenge
-      tags: [Challenges]
-      summary: Create a new technical challenge
+      operationId: ChallengesController_create
+      parameters: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateChallengeDto"
+              $ref: '#/components/schemas/CreateChallengeDto'
       responses:
-        "201":
-          description: Challenge created
+        '201':
+          description: Challenge created successfully
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Challenge"
-        "400":
-          $ref: "#/components/responses/BadRequest"
+                $ref: '#/components/schemas/ChallengeDto'
+      summary: Create a new challenge
+      tags:
+      - Challenges
     get:
-      operationId: listChallenges
-      tags: [Challenges]
-      summary: List all challenges
+      operationId: ChallengesController_findAll
+      parameters:
+      - name: userId
+        required: false
+        in: query
+        description: Filter by user ID
+        schema:
+          type: string
       responses:
-        "200":
-          description: Array of challenges
+        '200':
+          description: List of challenges
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Challenge"
-
+                  $ref: '#/components/schemas/ChallengeDto'
+      summary: List challenges
+      tags:
+      - Challenges
   /challenges/{challengeId}:
     get:
-      operationId: getChallenge
-      tags: [Challenges]
-      summary: Get a challenge by ID
+      operationId: ChallengesController_findOne
       parameters:
-        - $ref: "#/components/parameters/ChallengeId"
+      - name: challengeId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
+        '200':
           description: Challenge found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Challenge"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  # ─── Submissions ──────────────────────────────────────────
+                $ref: '#/components/schemas/ChallengeDto'
+        '404':
+          description: Challenge not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Get challenge by ID
+      tags:
+      - Challenges
   /submissions:
     post:
-      operationId: createSubmission
-      tags: [Submissions]
-      summary: Submit a candidate for a challenge
+      operationId: SubmissionsController_create
+      parameters: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateSubmissionDto"
+              $ref: '#/components/schemas/CreateSubmissionDto'
       responses:
-        "201":
-          description: Submission created
+        '201':
+          description: Submission created successfully
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Submission"
-        "400":
-          $ref: "#/components/responses/BadRequest"
+                $ref: '#/components/schemas/SubmissionDto'
+      summary: Create a submission
+      tags:
+      - Submissions
     get:
-      operationId: listSubmissions
-      tags: [Submissions]
-      summary: List submissions with optional filters
+      operationId: SubmissionsController_findAll
       parameters:
-        - name: challengeId
-          in: query
-          required: false
-          schema:
-            type: string
+      - name: challengeId
+        required: false
+        in: query
+        description: Filter by challenge ID
+        schema:
+          type: string
+      - name: userId
+        required: false
+        in: query
+        description: Filter by user ID
+        schema:
+          type: string
       responses:
-        "200":
-          description: Array of submissions
+        '200':
+          description: List of submissions
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Submission"
-
+                  $ref: '#/components/schemas/SubmissionDto'
+      summary: List submissions
+      tags:
+      - Submissions
   /submissions/{submissionId}:
     get:
-      operationId: getSubmission
-      tags: [Submissions]
-      summary: Get a submission by ID
+      operationId: SubmissionsController_findOne
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
+        '200':
           description: Submission found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Submission"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  # ─── Evaluations ──────────────────────────────────────────
+                $ref: '#/components/schemas/SubmissionDto'
+        '404':
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Get submission by ID
+      tags:
+      - Submissions
   /submissions/{submissionId}/evaluate:
     post:
-      operationId: triggerEvaluation
-      tags: [Evaluations]
-      summary: Trigger the evaluation pipeline for a submission
+      operationId: EvaluationsController_trigger
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "202":
-          description: Evaluation accepted and started
+        '201':
+          description: Evaluation triggered successfully
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Evaluation"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "409":
-          description: Evaluation already in progress or completed
+                $ref: '#/components/schemas/EvaluationDto'
+        '404':
+          description: Submission not found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorResponse"
-
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Trigger evaluation pipeline
+      tags:
+      - Evaluations
   /submissions/{submissionId}/evaluation:
     get:
-      operationId: getEvaluation
-      tags: [Evaluations]
-      summary: Get current evaluation status for a submission
+      operationId: EvaluationsController_findBySubmission
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
-          description: Evaluation found
+        '200':
+          description: Evaluation status
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Evaluation"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  # ─── Reports (Candidate Scoring) ─────────────────────────
+                $ref: '#/components/schemas/EvaluationDto'
+        '404':
+          description: Evaluation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Get evaluation status
+      tags:
+      - Evaluations
   /submissions/{submissionId}/report:
     get:
-      operationId: getReport
-      tags: [Reports]
-      summary: Get the final scored report for a submission
+      operationId: ReportsController_findBySubmission
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
+        '200':
           description: Report found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Report"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  # ─── Interview Questions ──────────────────────────────────
+                $ref: '#/components/schemas/ReportDto'
+        '404':
+          description: Report not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Get scored report
+      tags:
+      - Reports
   /submissions/{submissionId}/interview-questions:
     post:
-      operationId: generateInterviewQuestions
-      tags: [InterviewQuestions]
-      summary: Generate context-aware interview questions from the evaluation report
+      operationId: InterviewQuestionsController_generate
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "201":
-          description: Questions generated
+        '201':
+          description: Interview questions generated
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/InterviewQuestion"
-        "404":
-          $ref: "#/components/responses/NotFound"
+                  $ref: '#/components/schemas/InterviewQuestionDto'
+        '404':
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: Generate interview questions
+      tags:
+      - InterviewQuestions
     get:
-      operationId: listInterviewQuestions
-      tags: [InterviewQuestions]
-      summary: List previously generated interview questions for a submission
+      operationId: InterviewQuestionsController_findBySubmission
       parameters:
-        - $ref: "#/components/parameters/SubmissionId"
+      - name: submissionId
+        required: true
+        in: path
+        schema:
+          type: string
       responses:
-        "200":
-          description: Array of interview questions
+        '200':
+          description: List of interview questions
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/InterviewQuestion"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
+                  $ref: '#/components/schemas/InterviewQuestionDto'
+        '404':
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+      summary: List interview questions
+      tags:
+      - InterviewQuestions
+info:
+  title: AI Assisted Code Eval API
+  description: API for automated technical challenge evaluation, candidate scoring,
+    and interview question generation
+  version: 1.0.0
+  contact: {}
+tags:
+- name: Health
+  description: Health check endpoints
+- name: Users
+  description: User management endpoints
+- name: Challenges
+  description: Challenge management endpoints
+- name: Submissions
+  description: Submission management endpoints
+- name: Evaluations
+  description: Evaluation pipeline endpoints
+- name: Reports
+  description: Report retrieval endpoints
+- name: InterviewQuestions
+  description: Interview question endpoints
+servers: []
 components:
-  # ─── Reusable Parameters ──────────────────────────────────
-  parameters:
-    UserId:
-      name: userId
-      in: path
-      required: true
-      schema:
-        type: string
-    ChallengeId:
-      name: challengeId
-      in: path
-      required: true
-      schema:
-        type: string
-    SubmissionId:
-      name: submissionId
-      in: path
-      required: true
-      schema:
-        type: string
-
-  # ─── Reusable Responses ───────────────────────────────────
-  responses:
-    BadRequest:
-      description: Validation error
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/ErrorResponse"
-    NotFound:
-      description: Resource not found
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/ErrorResponse"
-
-  # ─── Schemas ──────────────────────────────────────────────
   schemas:
-    # --- Generic ---
-    HelloResponse:
+    HelloDto:
       type: object
-      required: [message]
       properties:
         message:
           type: string
-          example: Hello from ai-assisted-code-eval!
-
-    ErrorResponse:
-      type: object
-      required: [statusCode, message]
-      properties:
-        statusCode:
-          type: integer
-        message:
-          type: string
-        error:
-          type: string
-
-    # --- User ---
-    User:
-      type: object
-      required: [id, email, name, createdAt]
-      properties:
-        id:
-          type: string
-        email:
-          type: string
-          format: email
-        name:
-          type: string
-        createdAt:
-          type: string
-          format: date-time
-
+          description: Greeting message from the API
+          example: Hello from AI Code Eval API!
+      required:
+      - message
     CreateUserDto:
       type: object
-      required: [email, name]
       properties:
         email:
           type: string
+          description: User email address
+          example: john.doe@example.com
+          format: email
+        password:
+          type: string
+          description: User password
+          example: securePassword123!
+          format: password
+        name:
+          type: string
+          description: Display name of the user
+          example: John Doe
+        roleId:
+          type: number
+          description: Role identifier for the user
+          example: 1
+          format: int32
+      required:
+      - email
+      - password
+      - name
+      - roleId
+    UserDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique user identifier
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          format: uuid
+        email:
+          type: string
+          description: User email address
+          example: john.doe@example.com
           format: email
         name:
           type: string
-
-    # --- Challenge ---
-    Challenge:
-      type: object
-      required: [id, name, description, tag, challengeRepoUrl, referenceRepoUrl, guidelineFilename, candidateCount, createdAt]
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        description:
-          type: string
-        tag:
-          type: string
-          description: Category tag (e.g. Frontend, Backend, Data, Mobile, Infra, Full-stack)
-        challengeRepoUrl:
-          type: string
-          format: uri
-        referenceRepoUrl:
-          type: string
-          format: uri
-        guidelineFilename:
-          type: string
-          description: Markdown guideline filename
-        candidateCount:
-          type: integer
-          description: Number of submissions for this challenge
-        avgScore:
+          description: Display name of the user
+          example: John Doe
+        roleId:
           type: number
-          format: float
-          nullable: true
-          description: Average score across completed submissions (null if none)
+          description: Role identifier for the user
+          example: 1
+          format: int32
         createdAt:
           type: string
+          description: Timestamp when the user was created
+          example: '2025-01-15T10:30:00.000Z'
           format: date-time
-
+        updatedAt:
+          type: string
+          description: Timestamp when the user was last updated
+          example: '2025-01-15T10:30:00.000Z'
+          format: date-time
+      required:
+      - id
+      - email
+      - name
+      - roleId
+      - createdAt
+      - updatedAt
+    ErrorDto:
+      type: object
+      properties:
+        statusCode:
+          type: number
+          description: HTTP status code
+          example: 404
+          format: int32
+        message:
+          type: string
+          description: Error message describing what went wrong
+          example: Resource not found
+        error:
+          type: string
+          description: Short error type identifier
+          example: Not Found
+      required:
+      - statusCode
+      - message
+      - error
     CreateChallengeDto:
       type: object
-      required: [name, description, tag, challengeRepoUrl, referenceRepoUrl, guidelineFilename]
       properties:
+        userId:
+          type: string
+          description: ID of the user creating the challenge
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          format: uuid
         name:
           type: string
+          description: Name of the challenge
+          example: REST API Design Challenge
         description:
           type: string
+          description: Detailed description of the challenge
+          example: Build a RESTful API for a todo application with CRUD operations
         tag:
           type: string
+          description: Tag or category for the challenge
+          example: backend
         challengeRepoUrl:
           type: string
+          description: URL of the challenge code repository
+          example: https://github.com/org/challenge-repo
           format: uri
         referenceRepoUrl:
           type: string
+          description: URL of the reference solution repository
+          example: https://github.com/org/reference-repo
           format: uri
         guidelineFilename:
           type: string
-
-    # --- Submission ---
-    Submission:
+          description: Filename of the review guideline document
+          example: REVIEW_GUIDELINES.md
+        specialty:
+          type: string
+          description: Technical specialty or domain of the challenge
+          example: backend
+      required:
+      - userId
+      - name
+      - description
+      - challengeRepoUrl
+      - referenceRepoUrl
+      - specialty
+    ChallengeDto:
       type: object
-      required: [id, challengeId, candidateName, repositoryUrl, status, createdAt]
       properties:
         id:
           type: string
-        challengeId:
+          description: Unique challenge identifier
+          example: b2c3d4e5-f6a7-8901-bcde-f12345678901
+          format: uuid
+        userId:
           type: string
-        candidateName:
+          description: ID of the user who created the challenge
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          format: uuid
+        name:
           type: string
-        repositoryUrl:
+          description: Name of the challenge
+          example: REST API Design Challenge
+        description:
           type: string
+          description: Detailed description of the challenge
+          example: Build a RESTful API for a todo application with CRUD operations
+        tag:
+          type: string
+          description: Tag or category for the challenge
+          example: backend
+        challengeRepoUrl:
+          type: string
+          description: URL of the challenge code repository
+          example: https://github.com/org/challenge-repo
           format: uri
-        status:
-          $ref: "#/components/schemas/SubmissionStatus"
-        score:
-          type: number
-          format: float
-          nullable: true
-          description: Final score from report (null if not yet evaluated)
+        referenceRepoUrl:
+          type: string
+          description: URL of the reference solution repository
+          example: https://github.com/org/reference-repo
+          format: uri
+        guidelineFilename:
+          type: string
+          description: Filename of the review guideline document
+          example: REVIEW_GUIDELINES.md
+        specialty:
+          type: string
+          description: Technical specialty or domain of the challenge
+          example: backend
         createdAt:
           type: string
+          description: Timestamp when the challenge was created
+          example: '2025-01-15T10:30:00.000Z'
           format: date-time
-
-    SubmissionStatus:
-      type: string
-      enum:
-        - pending
-        - in_progress
-        - complete
-        - failed
-
+        updatedAt:
+          type: string
+          description: Timestamp when the challenge was last updated
+          example: '2025-01-15T10:30:00.000Z'
+          format: date-time
+      required:
+      - id
+      - userId
+      - name
+      - description
+      - tag
+      - challengeRepoUrl
+      - referenceRepoUrl
+      - guidelineFilename
+      - specialty
+      - createdAt
+      - updatedAt
     CreateSubmissionDto:
       type: object
-      required: [challengeId, candidateName, repositoryUrl]
       properties:
+        userId:
+          type: string
+          description: ID of the user making the submission
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          format: uuid
         challengeId:
           type: string
+          description: ID of the challenge this submission is for
+          example: b2c3d4e5-f6a7-8901-bcde-f12345678901
+          format: uuid
         candidateName:
           type: string
-        repositoryUrl:
+          description: Name of the candidate
+          example: Jane Smith
+        submissionRepo:
           type: string
+          description: URL of the submission repository
+          example: https://github.com/candidate/submission-repo
           format: uri
-
-    # --- Evaluation ---
-    EvaluationStatus:
-      type: string
-      enum:
-        - pending
-        - in_progress
-        - complete
-        - failed
-
-    Evaluation:
+      required:
+      - userId
+      - challengeId
+      - candidateName
+      - submissionRepo
+    SubmissionDto:
       type: object
-      required: [id, submissionId, status, createdAt]
       properties:
         id:
           type: string
-        submissionId:
+          description: Unique submission identifier
+          example: c3d4e5f6-a7b8-9012-cdef-123456789012
+          format: uuid
+        userId:
           type: string
-        status:
-          $ref: "#/components/schemas/EvaluationStatus"
-        createdAt:
+          description: ID of the user who made the submission
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          format: uuid
+        challengeId:
           type: string
-          format: date-time
-        completedAt:
+          description: ID of the challenge this submission is for
+          example: b2c3d4e5-f6a7-8901-bcde-f12345678901
+          format: uuid
+        candidateName:
           type: string
-          format: date-time
-          nullable: true
-
-    # --- Report (Candidate Scoring) ---
-    RubricScores:
-      type: object
-      required: [codeQuality, architecture, testing, readability, problemSolving]
-      properties:
-        codeQuality:
-          type: number
-          format: float
-          description: 0–100
-        architecture:
-          type: number
-          format: float
-          description: 0–100
-        testing:
-          type: number
-          format: float
-          description: 0–100
-        readability:
-          type: number
-          format: float
-          description: 0–100
-        problemSolving:
-          type: number
-          format: float
-          description: 0–100
-
-    Report:
-      type: object
-      required: [id, submissionId, score, summary, rubricScores, followUpQuestions, evaluatedAt]
-      properties:
-        id:
+          description: Name of the candidate
+          example: Jane Smith
+        submissionRepo:
           type: string
-        submissionId:
-          type: string
+          description: URL of the submission repository
+          example: https://github.com/candidate/submission-repo
+          format: uri
         score:
           type: number
+          description: Overall score for the submission (0-10)
+          example: 8.5
           format: float
-          description: 0–10 overall score
+          nullable: true
+        status:
+          type: string
+          description: Current status of the submission
+          example: pending
+          enum:
+          - pending
+          - evaluating
+          - completed
+          - failed
+        createdAt:
+          type: string
+          description: Timestamp when the submission was created
+          example: '2025-01-15T10:30:00.000Z'
+          format: date-time
+        updatedAt:
+          type: string
+          description: Timestamp when the submission was last updated
+          example: '2025-01-15T10:30:00.000Z'
+          format: date-time
+      required:
+      - id
+      - userId
+      - challengeId
+      - candidateName
+      - submissionRepo
+      - status
+      - createdAt
+      - updatedAt
+    EvaluationDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique evaluation identifier
+          example: d4e5f6a7-b8c9-0123-defa-234567890123
+          format: uuid
+        submissionId:
+          type: string
+          description: ID of the submission being evaluated
+          example: c3d4e5f6-a7b8-9012-cdef-123456789012
+          format: uuid
+        status:
+          type: string
+          description: Current status of the evaluation
+          example: pending
+          enum:
+          - pending
+          - running
+          - completed
+          - failed
+        createdAt:
+          type: string
+          description: Timestamp when the evaluation was created
+          example: '2025-01-15T10:30:00.000Z'
+          format: date-time
+        completedAt:
+          type: object
+          description: Timestamp when the evaluation was completed
+          example: '2025-01-15T11:00:00.000Z'
+          format: date-time
+          nullable: true
+      required:
+      - id
+      - submissionId
+      - status
+      - createdAt
+    ReportDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique report identifier
+          example: e5f6a7b8-c9d0-1234-efab-345678901234
+          format: uuid
+        submissionId:
+          type: string
+          description: ID of the submission this report belongs to
+          example: c3d4e5f6-a7b8-9012-cdef-123456789012
+          format: uuid
+        score:
+          type: number
+          description: Overall score for the submission (0-10)
+          example: 7.5
+          format: float
+          nullable: true
         summary:
           type: string
-          description: LLM-generated natural-language summary
+          description: Text summary of the evaluation
+          example: The candidate demonstrated strong understanding of REST principles
+            with well-structured code.
         rubricScores:
-          $ref: "#/components/schemas/RubricScores"
+          type: object
+          description: Detailed rubric scores as a JSON object
+          example:
+            codeQuality: 8
+            correctness: 9
+            design: 7.5
+            testing: 6
+            documentation: 7
+          additionalProperties:
+            type: number
         followUpQuestions:
           type: array
+          description: Follow-up questions generated from the evaluation
+          example:
+          - How would you handle pagination in your API?
+          - What caching strategy would you use?
           items:
             type: string
         evaluatedAt:
-          type: string
+          type: object
+          description: Timestamp when the evaluation was completed
+          example: '2025-01-15T11:00:00.000Z'
           format: date-time
-
-    # --- Interview Question ---
-    QuestionCategory:
-      type: string
-      enum:
-        - clarification
-        - hypothetical
-        - deep_dive
-
-    InterviewQuestion:
+          nullable: true
+      required:
+      - id
+      - submissionId
+      - summary
+      - rubricScores
+      - followUpQuestions
+    InterviewQuestionDto:
       type: object
-      required: [id, submissionId, category, question, createdAt]
       properties:
         id:
           type: string
+          description: Unique interview question identifier
+          example: f6a7b8c9-d0e1-2345-fabc-456789012345
+          format: uuid
         submissionId:
           type: string
+          description: ID of the submission this question relates to
+          example: c3d4e5f6-a7b8-9012-cdef-123456789012
+          format: uuid
         category:
-          $ref: "#/components/schemas/QuestionCategory"
+          type: string
+          description: Category of the interview question
+          example: architecture
+          enum:
+          - architecture
+          - code_quality
+          - testing
+          - security
+          - performance
+          - general
         question:
           type: string
           description: The interview question text
+          example: How would you improve the error handling in your submission?
         context:
           type: string
-          nullable: true
-          description: Why this question was generated
+          description: Context or rationale for asking this question
+          example: The submission lacks try-catch blocks in critical async operations.
         createdAt:
           type: string
+          description: Timestamp when the question was created
+          example: '2025-01-15T11:00:00.000Z'
           format: date-time
+      required:
+      - id
+      - submissionId
+      - category
+      - question
+      - context
+      - createdAt
+
