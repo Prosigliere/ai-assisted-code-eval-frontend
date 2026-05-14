@@ -16,7 +16,9 @@ export const customFetch = async <T>(
     throw new Error(`Request failed: ${response.status}`);
   }
 
-  return response.json() as Promise<T>;
+  const data = await response.json();
+
+  return { data, status: response.status, headers: response.headers } as T;
 };
 
 export default customFetch;
