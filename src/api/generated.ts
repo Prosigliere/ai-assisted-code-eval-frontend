@@ -66,8 +66,6 @@ export interface ErrorDto {
 }
 
 export interface CreateChallengeDto {
-  /** ID of the user creating the challenge */
-  userId: string;
   /** Name of the challenge */
   name: string;
   /** Detailed description of the challenge */
@@ -75,41 +73,78 @@ export interface CreateChallengeDto {
   /** URL of the challenge code repository */
   codeRepository: string;
   /** URL of the reference solution repository */
-  referenceRepository: string;
+  referenceRepository?: string;
   /** Markdown content of the review guideline */
-  reviewGuidelineMd: string;
+  reviewGuidelineMd?: string;
   /** Technical specialty or domain of the challenge */
   specialty: string;
 }
 
-export interface ChallengeDto {
+/**
+ * URL of the reference solution repository
+ * @nullable
+ */
+export type ChallengeDetailDtoReferenceRepository = { [key: string]: unknown } | null;
+
+/**
+ * Markdown content of the review guideline
+ * @nullable
+ */
+export type ChallengeDetailDtoReviewGuidelineMd = { [key: string]: unknown } | null;
+
+export interface ChallengeDetailDto {
   /** Unique challenge identifier */
   id: string;
-  /** ID of the user who created the challenge */
-  userId: string;
   /** Name of the challenge */
   name: string;
   /** Detailed description of the challenge */
   description: string;
-  /** URL of the challenge code repository */
-  codeRepository: string;
-  /** URL of the reference solution repository */
-  referenceRepository: string;
-  /** Markdown content of the review guideline */
-  reviewGuidelineMd: string;
   /** Technical specialty or domain of the challenge */
   specialty: string;
+  /** URL of the challenge code repository */
+  codeRepository: string;
+  /**
+     * URL of the reference solution repository
+     * @nullable
+     */
+  referenceRepository: ChallengeDetailDtoReferenceRepository;
+  /**
+     * Markdown content of the review guideline
+     * @nullable
+     */
+  reviewGuidelineMd: ChallengeDetailDtoReviewGuidelineMd;
+  /** Number of candidates who submitted to this challenge */
+  candidateCount: number;
+  /**
+     * Average score across all evaluated submissions
+     * @nullable
+     */
+  averageScore: number | null;
   /** Timestamp when the challenge was created */
   createdAt: string;
-  /** Timestamp when the challenge was last updated */
-  updatedAt: string;
+}
+
+export interface ChallengeListItemDto {
+  /** Unique challenge identifier */
+  id: string;
+  /** Name of the challenge */
+  name: string;
+  /** Detailed description of the challenge */
+  description: string;
+  /** Technical specialty or domain of the challenge */
+  specialty: string;
+  /** Number of candidates who submitted to this challenge */
+  candidateCount: number;
+  /**
+     * Average score across all evaluated submissions
+     * @nullable
+     */
+  averageScore: number | null;
 }
 
 export interface CreateSubmissionDto {
-  /** ID of the user making the submission */
-  userId: string;
-  /** ID of the challenge this submission is for */
-  challengeId: string;
+  /** Name of the candidate */
+  candidateName: string;
   /** URL of the submission repository */
   submissionRepo: string;
 }
@@ -122,51 +157,94 @@ export type SubmissionStatus = typeof SubmissionStatus[keyof typeof SubmissionSt
 
 export const SubmissionStatus = {
   pending: 'pending',
-  evaluating: 'evaluating',
-  completed: 'completed',
-  failed: 'failed',
+  in_progress: 'in_progress',
+  complete: 'complete',
+  error: 'error',
 } as const;
 
 export interface SubmissionDto {
   /** Unique submission identifier */
   id: string;
-  /** ID of the user who made the submission */
-  userId: string;
-  /** ID of the challenge this submission is for */
-  challengeId: string;
+  /** Name of the candidate */
+  candidateName: string;
   /** URL of the submission repository */
   submissionRepo: string;
   /**
      * Overall score for the submission
      * @nullable
      */
-  score?: number | null;
+  score: number | null;
   /** Current status of the submission */
   status: SubmissionStatus;
   /** Timestamp when the submission was created */
   createdAt: string;
-  /** Timestamp when the submission was last updated */
-  updatedAt: string;
+}
+
+export type SubmissionSortBy = typeof SubmissionSortBy[keyof typeof SubmissionSortBy];
+
+
+export const SubmissionSortBy = {
+  createdAt: 'createdAt',
+  score: 'score',
+  candidateName: 'candidateName',
+  status: 'status',
+} as const;
+
+export type SortOrder = typeof SortOrder[keyof typeof SortOrder];
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export interface PaginatedSubmissionsDto {
+  /** List of submissions for the current page */
+  items: SubmissionDto[];
+  /** Total number of submissions matching the query */
+  total: number;
+  /** Maximum number of items per page */
+  limit: number;
+  /** Number of items skipped */
+  offset: number;
 }
 
 export interface RubricScoresDto {
-  /** Score for code quality (0-10) */
+  /**
+     * Score for code quality (0-100)
+     * @minimum 0
+     * @maximum 100
+     */
   codeQuality: number;
-  /** Score for correctness (0-10) */
-  correctness: number;
-  /** Score for design and architecture (0-10) */
-  design: number;
-  /** Score for testing coverage and quality (0-10) */
-  testing: number;
-  /** Score for documentation quality (0-10) */
-  documentation: number;
+  /**
+     * Score for architecture (0-100)
+     * @minimum 0
+     * @maximum 100
+     */
+  architecture: number;
+  /**
+     * Score for testing and coverage (0-100)
+     * @minimum 0
+     * @maximum 100
+     */
+  testingAndCoverage: number;
+  /**
+     * Score for readability (0-100)
+     * @minimum 0
+     * @maximum 100
+     */
+  readability: number;
+  /**
+     * Score for problem solving (0-100)
+     * @minimum 0
+     * @maximum 100
+     */
+  problemSolving: number;
 }
 
 export interface ReportDto {
   /** Unique report identifier */
   id: string;
-  /** ID of the submission this report belongs to */
-  submissionId: string;
   /** Text summary of the evaluation */
   summary: string;
   /** Detailed rubric scores */
@@ -175,22 +253,67 @@ export interface ReportDto {
   followUpQuestions: string[];
 }
 
-export type ListChallengesParams = {
-/**
- * Filter by user ID
- */
-userId?: string;
-};
+export interface SubmissionDetailDto {
+  /** Unique submission identifier */
+  id: string;
+  /** Name of the candidate */
+  candidateName: string;
+  /** URL of the submission repository */
+  submissionRepo: string;
+  /**
+     * Overall score for the submission
+     * @nullable
+     */
+  score: number | null;
+  /** Current status of the submission */
+  status: SubmissionStatus;
+  /** Timestamp when the submission was created */
+  createdAt: string;
+  /**
+     * Evaluation report for this submission
+     * @nullable
+     */
+  report: ReportDto | null;
+}
 
-export type ListSubmissionsParams = {
 /**
- * Filter by challenge ID
+ * Whether the evaluation was started or errored
  */
-challengeId?: string;
+export type EvaluateResponseDtoStatus = typeof EvaluateResponseDtoStatus[keyof typeof EvaluateResponseDtoStatus];
+
+
+export const EvaluateResponseDtoStatus = {
+  started: 'started',
+  error: 'error',
+} as const;
+
+export interface EvaluateResponseDto {
+  /** Whether the evaluation was started or errored */
+  status: EvaluateResponseDtoStatus;
+  /** Human-readable message about the evaluation status */
+  message: string;
+}
+
+export type ListChallengeSubmissionsParams = {
 /**
- * Filter by user ID
+ * Maximum number of items to return
+ * @minimum 1
+ * @maximum 50
  */
-userId?: string;
+limit?: number;
+/**
+ * Number of items to skip
+ * @minimum 0
+ */
+offset?: number;
+/**
+ * Field to sort by
+ */
+sortBy?: SubmissionSortBy;
+/**
+ * Sort direction
+ */
+sortOrder?: SortOrder;
 };
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -626,7 +749,7 @@ export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError =
 
 
 export type createChallengeResponse201 = {
-  data: ChallengeDto
+  data: ChallengeDetailDto
   status: 201
 }
 
@@ -708,7 +831,7 @@ export const useCreateChallenge = <TError = unknown,
     }
 
 export type listChallengesResponse200 = {
-  data: ChallengeDto[]
+  data: ChallengeListItemDto[]
   status: 200
 }
 
@@ -719,27 +842,20 @@ export type listChallengesResponseSuccess = (listChallengesResponse200) & {
 
 export type listChallengesResponse = (listChallengesResponseSuccess)
 
-export const getListChallengesUrl = (params?: ListChallengesParams,) => {
-  const normalizedParams = new URLSearchParams();
+export const getListChallengesUrl = () => {
 
-  Object.entries(params || {}).forEach(([key, value]) => {
 
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : value.toString())
-    }
-  });
 
-  const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/challenges?${stringifiedParams}` : `/challenges`
+  return `/challenges`
 }
 
 /**
  * @summary List challenges
  */
-export const listChallenges = async (params?: ListChallengesParams, options?: RequestInit): Promise<listChallengesResponse> => {
+export const listChallenges = async ( options?: RequestInit): Promise<listChallengesResponse> => {
 
-  return customFetch<listChallengesResponse>(getListChallengesUrl(params),
+  return customFetch<listChallengesResponse>(getListChallengesUrl(),
   {
     ...options,
     method: 'GET'
@@ -752,23 +868,23 @@ export const listChallenges = async (params?: ListChallengesParams, options?: Re
 
 
 
-export const getListChallengesQueryKey = (params?: ListChallengesParams,) => {
+export const getListChallengesQueryKey = () => {
     return [
-    `/challenges`, ...(params ? [params] : [])
+    `/challenges`
     ] as const;
     }
 
 
-export const getListChallengesQueryOptions = <TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(params?: ListChallengesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getListChallengesQueryOptions = <TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListChallengesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListChallengesQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallenges>>> = ({ signal }) => listChallenges(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallenges>>> = ({ signal }) => listChallenges({ signal, ...requestOptions });
 
 
 
@@ -782,7 +898,7 @@ export type ListChallengesQueryError = unknown
 
 
 export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
- params: undefined |  ListChallengesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallenges>>,
           TError,
@@ -792,7 +908,7 @@ export function useListChallenges<TData = Awaited<ReturnType<typeof listChalleng
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
- params?: ListChallengesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallenges>>,
           TError,
@@ -802,7 +918,7 @@ export function useListChallenges<TData = Awaited<ReturnType<typeof listChalleng
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
- params?: ListChallengesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -810,11 +926,11 @@ export function useListChallenges<TData = Awaited<ReturnType<typeof listChalleng
  */
 
 export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
- params?: ListChallengesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getListChallengesQueryOptions(params,options)
+  const queryOptions = getListChallengesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -828,7 +944,7 @@ export function useListChallenges<TData = Awaited<ReturnType<typeof listChalleng
 
 
 export type getChallengeResponse200 = {
-  data: ChallengeDto
+  data: ChallengeDetailDto
   status: 200
 }
 
@@ -947,32 +1063,33 @@ export function useGetChallenge<TData = Awaited<ReturnType<typeof getChallenge>>
 
 
 
-export type createSubmissionResponse201 = {
+export type createChallengeSubmissionResponse201 = {
   data: SubmissionDto
   status: 201
 }
 
-export type createSubmissionResponseSuccess = (createSubmissionResponse201) & {
+export type createChallengeSubmissionResponseSuccess = (createChallengeSubmissionResponse201) & {
   headers: Headers;
 };
 ;
 
-export type createSubmissionResponse = (createSubmissionResponseSuccess)
+export type createChallengeSubmissionResponse = (createChallengeSubmissionResponseSuccess)
 
-export const getCreateSubmissionUrl = () => {
-
-
+export const getCreateChallengeSubmissionUrl = (challengeId: string,) => {
 
 
-  return `/submissions`
+
+
+  return `/challenges/${challengeId}/submissions`
 }
 
 /**
- * @summary Create a submission
+ * @summary Create a submission for a challenge
  */
-export const createSubmission = async (createSubmissionDto: CreateSubmissionDto, options?: RequestInit): Promise<createSubmissionResponse> => {
+export const createChallengeSubmission = async (challengeId: string,
+    createSubmissionDto: CreateSubmissionDto, options?: RequestInit): Promise<createChallengeSubmissionResponse> => {
 
-  return customFetch<createSubmissionResponse>(getCreateSubmissionUrl(),
+  return customFetch<createChallengeSubmissionResponse>(getCreateChallengeSubmissionUrl(challengeId),
   {
     ...options,
     method: 'POST',
@@ -984,11 +1101,11 @@ export const createSubmission = async (createSubmissionDto: CreateSubmissionDto,
 
 
 
-export const getCreateSubmissionMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext> => {
+export const getCreateChallengeSubmissionMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext> => {
 
-const mutationKey = ['createSubmission'];
+const mutationKey = ['createChallengeSubmission'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -998,10 +1115,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSubmission>>, {data: CreateSubmissionDto}> = (props) => {
-          const {data} = props ?? {};
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createChallengeSubmission>>, {challengeId: string;data: CreateSubmissionDto}> = (props) => {
+          const {challengeId,data} = props ?? {};
 
-          return  createSubmission(data,requestOptions)
+          return  createChallengeSubmission(challengeId,data,requestOptions)
         }
 
 
@@ -1011,37 +1128,38 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CreateSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof createSubmission>>>
-    export type CreateSubmissionMutationBody = CreateSubmissionDto
-    export type CreateSubmissionMutationError = unknown
+    export type CreateChallengeSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof createChallengeSubmission>>>
+    export type CreateChallengeSubmissionMutationBody = CreateSubmissionDto
+    export type CreateChallengeSubmissionMutationError = unknown
 
     /**
- * @summary Create a submission
+ * @summary Create a submission for a challenge
  */
-export const useCreateSubmission = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+export const useCreateChallengeSubmission = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createSubmission>>,
+        Awaited<ReturnType<typeof createChallengeSubmission>>,
         TError,
-        {data: CreateSubmissionDto},
+        {challengeId: string;data: CreateSubmissionDto},
         TContext
       > => {
-      return useMutation(getCreateSubmissionMutationOptions(options), queryClient);
+      return useMutation(getCreateChallengeSubmissionMutationOptions(options), queryClient);
     }
 
-export type listSubmissionsResponse200 = {
-  data: SubmissionDto[]
+export type listChallengeSubmissionsResponse200 = {
+  data: PaginatedSubmissionsDto
   status: 200
 }
 
-export type listSubmissionsResponseSuccess = (listSubmissionsResponse200) & {
+export type listChallengeSubmissionsResponseSuccess = (listChallengeSubmissionsResponse200) & {
   headers: Headers;
 };
 ;
 
-export type listSubmissionsResponse = (listSubmissionsResponseSuccess)
+export type listChallengeSubmissionsResponse = (listChallengeSubmissionsResponseSuccess)
 
-export const getListSubmissionsUrl = (params?: ListSubmissionsParams,) => {
+export const getListChallengeSubmissionsUrl = (challengeId: string,
+    params?: ListChallengeSubmissionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1053,15 +1171,16 @@ export const getListSubmissionsUrl = (params?: ListSubmissionsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/submissions?${stringifiedParams}` : `/submissions`
+  return stringifiedParams.length > 0 ? `/challenges/${challengeId}/submissions?${stringifiedParams}` : `/challenges/${challengeId}/submissions`
 }
 
 /**
- * @summary List submissions
+ * @summary List submissions for a challenge
  */
-export const listSubmissions = async (params?: ListSubmissionsParams, options?: RequestInit): Promise<listSubmissionsResponse> => {
+export const listChallengeSubmissions = async (challengeId: string,
+    params?: ListChallengeSubmissionsParams, options?: RequestInit): Promise<listChallengeSubmissionsResponse> => {
 
-  return customFetch<listSubmissionsResponse>(getListSubmissionsUrl(params),
+  return customFetch<listChallengeSubmissionsResponse>(getListChallengeSubmissionsUrl(challengeId,params),
   {
     ...options,
     method: 'GET'
@@ -1074,69 +1193,75 @@ export const listSubmissions = async (params?: ListSubmissionsParams, options?: 
 
 
 
-export const getListSubmissionsQueryKey = (params?: ListSubmissionsParams,) => {
+export const getListChallengeSubmissionsQueryKey = (challengeId: string,
+    params?: ListChallengeSubmissionsParams,) => {
     return [
-    `/submissions`, ...(params ? [params] : [])
+    `/challenges/${challengeId}/submissions`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getListSubmissionsQueryOptions = <TData = Awaited<ReturnType<typeof listSubmissions>>, TError = unknown>(params?: ListSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getListChallengeSubmissionsQueryOptions = <TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(challengeId: string,
+    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListSubmissionsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListChallengeSubmissionsQueryKey(challengeId,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSubmissions>>> = ({ signal }) => listSubmissions(params, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallengeSubmissions>>> = ({ signal }) => listChallengeSubmissions(challengeId,params, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: challengeId !== null && challengeId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type ListSubmissionsQueryResult = NonNullable<Awaited<ReturnType<typeof listSubmissions>>>
-export type ListSubmissionsQueryError = unknown
+export type ListChallengeSubmissionsQueryResult = NonNullable<Awaited<ReturnType<typeof listChallengeSubmissions>>>
+export type ListChallengeSubmissionsQueryError = unknown
 
 
-export function useListSubmissions<TData = Awaited<ReturnType<typeof listSubmissions>>, TError = unknown>(
- params: undefined |  ListSubmissionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData>> & Pick<
+export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
+ challengeId: string,
+    params: undefined |  ListChallengeSubmissionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof listSubmissions>>,
+          Awaited<ReturnType<typeof listChallengeSubmissions>>,
           TError,
-          Awaited<ReturnType<typeof listSubmissions>>
+          Awaited<ReturnType<typeof listChallengeSubmissions>>
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListSubmissions<TData = Awaited<ReturnType<typeof listSubmissions>>, TError = unknown>(
- params?: ListSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData>> & Pick<
+export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
+ challengeId: string,
+    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof listSubmissions>>,
+          Awaited<ReturnType<typeof listChallengeSubmissions>>,
           TError,
-          Awaited<ReturnType<typeof listSubmissions>>
+          Awaited<ReturnType<typeof listChallengeSubmissions>>
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListSubmissions<TData = Awaited<ReturnType<typeof listSubmissions>>, TError = unknown>(
- params?: ListSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
+ challengeId: string,
+    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary List submissions
+ * @summary List submissions for a challenge
  */
 
-export function useListSubmissions<TData = Awaited<ReturnType<typeof listSubmissions>>, TError = unknown>(
- params?: ListSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
+ challengeId: string,
+    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getListSubmissionsQueryOptions(params,options)
+  const queryOptions = getListChallengeSubmissionsQueryOptions(challengeId,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1150,7 +1275,7 @@ export function useListSubmissions<TData = Awaited<ReturnType<typeof listSubmiss
 
 
 export type getSubmissionResponse200 = {
-  data: SubmissionDto
+  data: SubmissionDetailDto
   status: 200
 }
 
@@ -1269,42 +1394,42 @@ export function useGetSubmission<TData = Awaited<ReturnType<typeof getSubmission
 
 
 
-export type getReportBySubmissionResponse200 = {
-  data: ReportDto
+export type evaluateSubmissionResponse200 = {
+  data: EvaluateResponseDto
   status: 200
 }
 
-export type getReportBySubmissionResponse404 = {
+export type evaluateSubmissionResponse404 = {
   data: ErrorDto
   status: 404
 }
 
-export type getReportBySubmissionResponseSuccess = (getReportBySubmissionResponse200) & {
+export type evaluateSubmissionResponseSuccess = (evaluateSubmissionResponse200) & {
   headers: Headers;
 };
-export type getReportBySubmissionResponseError = (getReportBySubmissionResponse404) & {
+export type evaluateSubmissionResponseError = (evaluateSubmissionResponse404) & {
   headers: Headers;
 };
 
-export type getReportBySubmissionResponse = (getReportBySubmissionResponseSuccess | getReportBySubmissionResponseError)
+export type evaluateSubmissionResponse = (evaluateSubmissionResponseSuccess | evaluateSubmissionResponseError)
 
-export const getGetReportBySubmissionUrl = (submissionId: string,) => {
-
-
+export const getEvaluateSubmissionUrl = (submissionId: string,) => {
 
 
-  return `/submissions/${submissionId}/report`
+
+
+  return `/submissions/${submissionId}/evaluate`
 }
 
 /**
- * @summary Get scored report
+ * @summary Trigger evaluation for a submission
  */
-export const getReportBySubmission = async (submissionId: string, options?: RequestInit): Promise<getReportBySubmissionResponse> => {
+export const evaluateSubmission = async (submissionId: string, options?: RequestInit): Promise<evaluateSubmissionResponse> => {
 
-  return customFetch<getReportBySubmissionResponse>(getGetReportBySubmissionUrl(submissionId),
+  return customFetch<evaluateSubmissionResponse>(getEvaluateSubmissionUrl(submissionId),
   {
     ...options,
-    method: 'GET'
+    method: 'POST'
 
 
   }
@@ -1313,72 +1438,47 @@ export const getReportBySubmission = async (submissionId: string, options?: Requ
 
 
 
+export const getEvaluateSubmissionMutationOptions = <TError = ErrorDto,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext> => {
 
-export const getGetReportBySubmissionQueryKey = (submissionId: string,) => {
-    return [
-    `/submissions/${submissionId}/report`
-    ] as const;
-    }
-
-
-export const getGetReportBySubmissionQueryOptions = <TData = Awaited<ReturnType<typeof getReportBySubmission>>, TError = ErrorDto>(submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetReportBySubmissionQueryKey(submissionId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReportBySubmission>>> = ({ signal }) => getReportBySubmission(submissionId, { signal, ...requestOptions });
+const mutationKey = ['evaluateSubmission'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
 
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof evaluateSubmission>>, {submissionId: string}> = (props) => {
+          const {submissionId} = props ?? {};
 
-   return  { queryKey, queryFn, enabled: submissionId !== null && submissionId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetReportBySubmissionQueryResult = NonNullable<Awaited<ReturnType<typeof getReportBySubmission>>>
-export type GetReportBySubmissionQueryError = ErrorDto
+          return  evaluateSubmission(submissionId,requestOptions)
+        }
 
 
-export function useGetReportBySubmission<TData = Awaited<ReturnType<typeof getReportBySubmission>>, TError = ErrorDto>(
- submissionId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportBySubmission>>,
-          TError,
-          Awaited<ReturnType<typeof getReportBySubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportBySubmission<TData = Awaited<ReturnType<typeof getReportBySubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportBySubmission>>,
-          TError,
-          Awaited<ReturnType<typeof getReportBySubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportBySubmission<TData = Awaited<ReturnType<typeof getReportBySubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get scored report
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EvaluateSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof evaluateSubmission>>>
+
+    export type EvaluateSubmissionMutationError = ErrorDto
+
+    /**
+ * @summary Trigger evaluation for a submission
  */
-
-export function useGetReportBySubmission<TData = Awaited<ReturnType<typeof getReportBySubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportBySubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetReportBySubmissionQueryOptions(submissionId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
+export const useEvaluateSubmission = <TError = ErrorDto,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof evaluateSubmission>>,
+        TError,
+        {submissionId: string},
+        TContext
+      > => {
+      return useMutation(getEvaluateSubmissionMutationOptions(options), queryClient);
+    }

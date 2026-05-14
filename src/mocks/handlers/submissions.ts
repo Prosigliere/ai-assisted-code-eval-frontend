@@ -1,32 +1,86 @@
-import type { SubmissionDto, SubmissionStatus } from '../../api/generated';
-import { db, nextId, resolveSubmissionEvaluation, withSubmissionStatus } from '../data/seed';
-import { createCrudHandlers } from './factory';
+import { http, HttpResponse } from 'msw';
+import type { CreateSubmissionDto, PaginatedSubmissionsDto, SubmissionDto, SubmissionStatus } from '../../api/generated';
+import { apiUrl } from '../config';
+import { db, findSubmissionById, nextId, toSubmissionDetail, triggerEvaluation } from '../data/seed';
 
-export const submissionHandlers = createCrudHandlers<SubmissionDto>({
-  basePath: '/submissions',
-  db: () => db.submissions,
-  resourceName: 'Submission',
-  filters: [
-    { paramName: 'challengeId', field: 'challengeId' },
-    { paramName: 'userId', field: 'userId' },
-  ],
-  transform: withSubmissionStatus,
-  onCreate: (body) => {
-    const now = new Date().toISOString();
+export const submissionHandlers = [
+  http.post(apiUrl('/challenges/:challengeId/submissions'), async ({ params, request }) => {
+    const challengeId = String(params.challengeId);
+    const challenge = db.challenges.find((c) => c.id === challengeId);
+    if (!challenge) {
+      return HttpResponse.json(
+        { statusCode: 404, message: 'Challenge not found', error: 'Not Found' },
+        { status: 404 },
+      );
+    }
+
+    const body = (await request.json()) as CreateSubmissionDto;
     const submission: SubmissionDto = {
       id: nextId('s'),
-      userId: String(body.userId ?? 'u1'),
-      challengeId: String(body.challengeId),
-      submissionRepo: String(body.submissionRepo ?? ''),
+      candidateName: body.candidateName,
+      submissionRepo: body.submissionRepo,
       status: 'pending' as SubmissionStatus,
       score: null,
-      createdAt: now,
-      updatedAt: now,
+      createdAt: new Date().toISOString(),
     };
-    db.submissions.push(submission);
-    return submission;
-  },
-  onPostCreate: (submission) => {
-    resolveSubmissionEvaluation(submission.id);
-  },
-});
+
+    const existing = db.submissions.get(challengeId) ?? [];
+    existing.push(submission);
+    db.submissions.set(challengeId, existing);
+
+    challenge.candidateCount = existing.length;
+
+    return HttpResponse.json(submission, { status: 201 });
+  }),
+
+  http.get(apiUrl('/challenges/:challengeId/submissions'), ({ params, request }) => {
+    const challengeId = String(params.challengeId);
+    const subs = db.submissions.get(challengeId) ?? [];
+
+    const url = new URL(request.url);
+    const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? 5), 1), 50);
+    const offset = Math.max(Number(url.searchParams.get('offset') ?? 0), 0);
+    const sortBy = url.searchParams.get('sortBy') ?? 'createdAt';
+    const sortOrder = url.searchParams.get('sortOrder') ?? 'desc';
+
+    const sorted = [...subs].sort((a, b) => {
+      const aVal = a[sortBy as keyof SubmissionDto] ?? '';
+      const bVal = b[sortBy as keyof SubmissionDto] ?? '';
+      if (aVal < bVal) return sortOrder === 'asc' ? -1 : 1;
+      if (aVal > bVal) return sortOrder === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    const page = sorted.slice(offset, offset + limit);
+    const result: PaginatedSubmissionsDto = {
+      items: page,
+      total: subs.length,
+      limit,
+      offset,
+    };
+    return HttpResponse.json(result);
+  }),
+
+  http.get(apiUrl('/submissions/:submissionId'), ({ params }) => {
+    const found = findSubmissionById(String(params.submissionId));
+    if (!found) {
+      return HttpResponse.json(
+        { statusCode: 404, message: 'Submission not found', error: 'Not Found' },
+        { status: 404 },
+      );
+    }
+    return HttpResponse.json(toSubmissionDetail(found.submission));
+  }),
+
+  http.post(apiUrl('/submissions/:submissionId/evaluate'), ({ params }) => {
+    const submissionId = String(params.submissionId);
+    const found = findSubmissionById(submissionId);
+    if (!found) {
+      return HttpResponse.json(
+        { statusCode: 404, message: 'Submission not found', error: 'Not Found' },
+        { status: 404 },
+      );
+    }
+    return HttpResponse.json(triggerEvaluation(submissionId));
+  }),
+];
