@@ -1,9 +1,10 @@
 import { http, HttpResponse } from 'msw';
 import type { Evaluation } from '../../api/generated';
+import { apiUrl } from '../config';
 import { db, nextId, resolveEvaluationStatus } from '../data/seed';
 
 export const evaluationHandlers = [
-  http.post('/submissions/:submissionId/evaluate', ({ params }) => {
+  http.post(apiUrl('/submissions/:submissionId/evaluate'), ({ params }) => {
     const { submissionId } = params;
     const sid = String(submissionId);
 
@@ -43,7 +44,7 @@ export const evaluationHandlers = [
     return HttpResponse.json(evaluation, { status: 202 });
   }),
 
-  http.get('/submissions/:submissionId/evaluation', ({ params }) => {
+  http.get(apiUrl('/submissions/:submissionId/evaluation'), ({ params }) => {
     const { submissionId } = params;
     const sid = String(submissionId);
 

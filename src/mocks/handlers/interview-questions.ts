@@ -1,9 +1,10 @@
 import { http, HttpResponse } from 'msw';
 import type { InterviewQuestion } from '../../api/generated';
+import { apiUrl } from '../config';
 import { db, nextId } from '../data/seed';
 
 export const interviewQuestionHandlers = [
-  http.post('/submissions/:submissionId/interview-questions', ({ params }) => {
+  http.post(apiUrl('/submissions/:submissionId/interview-questions'), ({ params }) => {
     const { submissionId } = params;
     const sid = String(submissionId);
 
@@ -31,7 +32,7 @@ export const interviewQuestionHandlers = [
     return HttpResponse.json(questions, { status: 201 });
   }),
 
-  http.get('/submissions/:submissionId/interview-questions', ({ params }) => {
+  http.get(apiUrl('/submissions/:submissionId/interview-questions'), ({ params }) => {
     const { submissionId } = params;
     const sid = String(submissionId);
 

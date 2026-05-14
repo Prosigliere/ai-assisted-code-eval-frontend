@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw';
+import { apiUrl } from '../config';
 import { db } from '../data/seed';
 
 export const reportHandlers = [
-  http.get('/submissions/:submissionId/report', ({ params }) => {
+  http.get(apiUrl('/submissions/:submissionId/report'), ({ params }) => {
     const { submissionId } = params;
     const sid = String(submissionId);
 

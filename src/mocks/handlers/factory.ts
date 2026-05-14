@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw';
+import { apiUrl } from '../config';
 
 type FilterConfig = {
   paramName: string;
@@ -25,8 +26,10 @@ export function createCrudHandlers<T extends { id: string }>({
   onCreate,
   onPostCreate,
 }: FactoryOptions<T>) {
+  const fullPath = apiUrl(basePath);
+
   const handlers = [
-    http.get(basePath, ({ request }) => {
+    http.get(fullPath, ({ request }) => {
       const url = new URL(request.url);
       let items = db();
 
@@ -47,7 +50,7 @@ export function createCrudHandlers<T extends { id: string }>({
       return HttpResponse.json(items);
     }),
 
-    http.get(`${basePath}/:id`, ({ params }) => {
+    http.get(`${fullPath}/:id`, ({ params }) => {
       const { id } = params;
       const item = db().find((i) => i.id === id);
       if (!item) {
@@ -65,7 +68,7 @@ export function createCrudHandlers<T extends { id: string }>({
 
   if (onCreate) {
     handlers.push(
-      http.post(basePath, async ({ request }) => {
+      http.post(fullPath, async ({ request }) => {
         const body = (await request.json()) as Record<string, unknown>;
         const item = onCreate(body);
         if (onPostCreate) {
