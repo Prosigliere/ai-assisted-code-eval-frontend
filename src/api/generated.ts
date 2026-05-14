@@ -6,16 +6,20 @@
  * OpenAPI spec version: 1.0.0
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult
 } from '@tanstack/react-query';
@@ -343,81 +347,50 @@ export const createUser = async (createUserDto: CreateUserDto, options?: Request
 
 
 
+export const getCreateUserMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext> => {
 
-export const getCreateUserQueryKey = (createUserDto?: CreateUserDto,) => {
-    return [
-    'POST', `/users`, createUserDto
-    ] as const;
-    }
-
-
-export const getCreateUserQueryOptions = <TData = Awaited<ReturnType<typeof createUser>>, TError = unknown>(createUserDto: CreateUserDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getCreateUserQueryKey(createUserDto);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof createUser>>> = ({ signal }) => createUser(createUserDto, { signal, ...requestOptions });
+const mutationKey = ['createUser'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
 
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createUser>>, {data: CreateUserDto}> = (props) => {
+          const {data} = props ?? {};
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type CreateUserQueryResult = NonNullable<Awaited<ReturnType<typeof createUser>>>
-export type CreateUserQueryError = unknown
+          return  createUser(data,requestOptions)
+        }
 
 
-export function useCreateUser<TData = Awaited<ReturnType<typeof createUser>>, TError = unknown>(
- createUserDto: CreateUserDto, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createUser>>,
-          TError,
-          Awaited<ReturnType<typeof createUser>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateUser<TData = Awaited<ReturnType<typeof createUser>>, TError = unknown>(
- createUserDto: CreateUserDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createUser>>,
-          TError,
-          Awaited<ReturnType<typeof createUser>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateUser<TData = Awaited<ReturnType<typeof createUser>>, TError = unknown>(
- createUserDto: CreateUserDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateUserMutationResult = NonNullable<Awaited<ReturnType<typeof createUser>>>
+    export type CreateUserMutationBody = CreateUserDto
+    export type CreateUserMutationError = unknown
+
+    /**
  * @summary Register a new user
  */
-
-export function useCreateUser<TData = Awaited<ReturnType<typeof createUser>>, TError = unknown>(
- createUserDto: CreateUserDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getCreateUserQueryOptions(createUserDto,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-
-
-
-
-
+export const useCreateUser = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createUser>>,
+        TError,
+        {data: CreateUserDto},
+        TContext
+      > => {
+      return useMutation(getCreateUserMutationOptions(options), queryClient);
+    }
 
 export type listUsersResponse200 = {
   data: UserDto[]
@@ -689,81 +662,50 @@ export const createChallenge = async (createChallengeDto: CreateChallengeDto, op
 
 
 
+export const getCreateChallengeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext> => {
 
-export const getCreateChallengeQueryKey = (createChallengeDto?: CreateChallengeDto,) => {
-    return [
-    'POST', `/challenges`, createChallengeDto
-    ] as const;
-    }
-
-
-export const getCreateChallengeQueryOptions = <TData = Awaited<ReturnType<typeof createChallenge>>, TError = unknown>(createChallengeDto: CreateChallengeDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getCreateChallengeQueryKey(createChallengeDto);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof createChallenge>>> = ({ signal }) => createChallenge(createChallengeDto, { signal, ...requestOptions });
+const mutationKey = ['createChallenge'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
 
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createChallenge>>, {data: CreateChallengeDto}> = (props) => {
+          const {data} = props ?? {};
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type CreateChallengeQueryResult = NonNullable<Awaited<ReturnType<typeof createChallenge>>>
-export type CreateChallengeQueryError = unknown
+          return  createChallenge(data,requestOptions)
+        }
 
 
-export function useCreateChallenge<TData = Awaited<ReturnType<typeof createChallenge>>, TError = unknown>(
- createChallengeDto: CreateChallengeDto, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createChallenge>>,
-          TError,
-          Awaited<ReturnType<typeof createChallenge>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateChallenge<TData = Awaited<ReturnType<typeof createChallenge>>, TError = unknown>(
- createChallengeDto: CreateChallengeDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createChallenge>>,
-          TError,
-          Awaited<ReturnType<typeof createChallenge>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateChallenge<TData = Awaited<ReturnType<typeof createChallenge>>, TError = unknown>(
- createChallengeDto: CreateChallengeDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof createChallenge>>>
+    export type CreateChallengeMutationBody = CreateChallengeDto
+    export type CreateChallengeMutationError = unknown
+
+    /**
  * @summary Create a new challenge
  */
-
-export function useCreateChallenge<TData = Awaited<ReturnType<typeof createChallenge>>, TError = unknown>(
- createChallengeDto: CreateChallengeDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getCreateChallengeQueryOptions(createChallengeDto,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-
-
-
-
-
+export const useCreateChallenge = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createChallenge>>,
+        TError,
+        {data: CreateChallengeDto},
+        TContext
+      > => {
+      return useMutation(getCreateChallengeMutationOptions(options), queryClient);
+    }
 
 export type listChallengesResponse200 = {
   data: ChallengeDto[]
@@ -1042,81 +984,50 @@ export const createSubmission = async (createSubmissionDto: CreateSubmissionDto,
 
 
 
+export const getCreateSubmissionMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext> => {
 
-export const getCreateSubmissionQueryKey = (createSubmissionDto?: CreateSubmissionDto,) => {
-    return [
-    'POST', `/submissions`, createSubmissionDto
-    ] as const;
-    }
-
-
-export const getCreateSubmissionQueryOptions = <TData = Awaited<ReturnType<typeof createSubmission>>, TError = unknown>(createSubmissionDto: CreateSubmissionDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getCreateSubmissionQueryKey(createSubmissionDto);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof createSubmission>>> = ({ signal }) => createSubmission(createSubmissionDto, { signal, ...requestOptions });
+const mutationKey = ['createSubmission'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
 
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSubmission>>, {data: CreateSubmissionDto}> = (props) => {
+          const {data} = props ?? {};
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type CreateSubmissionQueryResult = NonNullable<Awaited<ReturnType<typeof createSubmission>>>
-export type CreateSubmissionQueryError = unknown
+          return  createSubmission(data,requestOptions)
+        }
 
 
-export function useCreateSubmission<TData = Awaited<ReturnType<typeof createSubmission>>, TError = unknown>(
- createSubmissionDto: CreateSubmissionDto, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createSubmission>>,
-          TError,
-          Awaited<ReturnType<typeof createSubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateSubmission<TData = Awaited<ReturnType<typeof createSubmission>>, TError = unknown>(
- createSubmissionDto: CreateSubmissionDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof createSubmission>>,
-          TError,
-          Awaited<ReturnType<typeof createSubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useCreateSubmission<TData = Awaited<ReturnType<typeof createSubmission>>, TError = unknown>(
- createSubmissionDto: CreateSubmissionDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof createSubmission>>>
+    export type CreateSubmissionMutationBody = CreateSubmissionDto
+    export type CreateSubmissionMutationError = unknown
+
+    /**
  * @summary Create a submission
  */
-
-export function useCreateSubmission<TData = Awaited<ReturnType<typeof createSubmission>>, TError = unknown>(
- createSubmissionDto: CreateSubmissionDto, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof createSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getCreateSubmissionQueryOptions(createSubmissionDto,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-
-
-
-
-
+export const useCreateSubmission = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubmission>>, TError,{data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createSubmission>>,
+        TError,
+        {data: CreateSubmissionDto},
+        TContext
+      > => {
+      return useMutation(getCreateSubmissionMutationOptions(options), queryClient);
+    }
 
 export type listSubmissionsResponse200 = {
   data: SubmissionDto[]

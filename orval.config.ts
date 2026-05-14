@@ -36,7 +36,6 @@ export default resolveSpecInput().then((specInput) =>
             name: "customFetch",
           },
           query: {
-            useQuery: true,
             useMutation: true,
           },
         },
