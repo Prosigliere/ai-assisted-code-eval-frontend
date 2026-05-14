@@ -13,7 +13,11 @@ export const customFetch = async <T>(
   });
 
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    const body = await response.json().catch(() => null);
+    throw Object.assign(
+      new Error(body?.message ?? `Request failed: ${response.status}`),
+      { status: response.status, body },
+    );
   }
 
   const data = await response.json();
