@@ -1,11 +1,11 @@
 import { defineConfig } from "orval";
 
-const specInput = process.env.ORVAL_SPEC ?? "./openapi/spec.yaml";
+const DEFAULT_SPEC_URL = "http://localhost:3000/docs/raw";
 
 export default defineConfig({
   api: {
     input: {
-      target: specInput,
+      target: process.env.ORVAL_SPEC ?? DEFAULT_SPEC_URL,
     },
     output: {
       target: "./src/api/generated.ts",
@@ -17,7 +17,6 @@ export default defineConfig({
           name: "customFetch",
         },
         query: {
-          useQuery: true,
           useMutation: true,
         },
       },

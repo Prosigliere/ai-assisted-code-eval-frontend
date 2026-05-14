@@ -5,10 +5,10 @@
   "main": "index.js",
   "scripts": {
     "api:generate": "orval",
-    "dev": "pnpm api:generate && tsr generate && vite",
-    "build": "pnpm api:generate && tsr generate && tsc -b && vite build",
+    "dev": "tsr generate && vite",
+    "build": "tsr generate && tsc -b && vite build",
     "preview": "vite preview",
-    "dev:mock": "pnpm api:generate && tsr generate && VITE_MOCK=true vite",
+    "dev:mock": "tsr generate && VITE_MOCK=true vite",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
