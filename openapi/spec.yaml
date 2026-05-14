@@ -1,0 +1,676 @@
+openapi: 3.0.3
+info:
+  title: ai-assisted-code-eval API
+  description: >
+    Hand-written stand-in contract for the AI-assisted code evaluation backend.
+    Derived from the backend wiki, PR #10 Prisma schema, and open GitHub issues.
+    Will be replaced by the real spec once the backend emits one via @nestjs/swagger.
+  version: 0.1.0
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+tags:
+  - name: Health
+    description: Health-check endpoints
+  - name: Users
+    description: Platform user management
+  - name: Challenges
+    description: Technical challenges to be solved by candidates
+  - name: Submissions
+    description: Candidate code submissions for a challenge
+  - name: Evaluations
+    description: Trigger and track multi-stage evaluation of a submission
+  - name: Reports
+    description: Final candidate scoring reports (1-to-1 with submission)
+  - name: InterviewQuestions
+    description: Context-aware interview questions generated from evaluation results
+
+paths:
+  # ─── Health ───────────────────────────────────────────────
+  /hello:
+    get:
+      operationId: getHello
+      tags: [Health]
+      summary: Health check
+      responses:
+        "200":
+          description: Server is alive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HelloResponse"
+
+  # ─── Users ────────────────────────────────────────────────
+  /users:
+    post:
+      operationId: createUser
+      tags: [Users]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserDto"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listUsers
+      tags: [Users]
+      summary: List all users
+      responses:
+        "200":
+          description: Array of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /users/{userId}:
+    get:
+      operationId: getUser
+      tags: [Users]
+      summary: Get a user by ID
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Challenges ───────────────────────────────────────────
+  /challenges:
+    post:
+      operationId: createChallenge
+      tags: [Challenges]
+      summary: Create a new technical challenge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateChallengeDto"
+      responses:
+        "201":
+          description: Challenge created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Challenge"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listChallenges
+      tags: [Challenges]
+      summary: List all challenges
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter challenges by creator
+      responses:
+        "200":
+          description: Array of challenges
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Challenge"
+
+  /challenges/{challengeId}:
+    get:
+      operationId: getChallenge
+      tags: [Challenges]
+      summary: Get a challenge by ID
+      parameters:
+        - $ref: "#/components/parameters/ChallengeId"
+      responses:
+        "200":
+          description: Challenge found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Challenge"
+        "404":
+          description: Challenge not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Submissions ──────────────────────────────────────────
+  /submissions:
+    post:
+      operationId: createSubmission
+      tags: [Submissions]
+      summary: Submit code for a challenge (direct code or repo link)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubmissionDto"
+      responses:
+        "201":
+          description: Submission created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listSubmissions
+      tags: [Submissions]
+      summary: List submissions with optional filters
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: challengeId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Array of submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Submission"
+
+  /submissions/{submissionId}:
+    get:
+      operationId: getSubmission
+      tags: [Submissions]
+      summary: Get a submission by ID
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "200":
+          description: Submission found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+        "404":
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Evaluations ──────────────────────────────────────────
+  /submissions/{submissionId}/evaluate:
+    post:
+      operationId: triggerEvaluation
+      tags: [Evaluations]
+      summary: Trigger the multi-stage evaluation pipeline for a submission
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "202":
+          description: Evaluation accepted and started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Evaluation"
+        "404":
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Evaluation already in progress or completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /submissions/{submissionId}/evaluation:
+    get:
+      operationId: getEvaluation
+      tags: [Evaluations]
+      summary: Get current evaluation status and stage results for a submission
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "200":
+          description: Evaluation found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Evaluation"
+        "404":
+          description: No evaluation found for this submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Reports (Candidate Scoring) ─────────────────────────
+  /submissions/{submissionId}/report:
+    get:
+      operationId: getReport
+      tags: [Reports]
+      summary: Get the final scored report for a submission (available after evaluation completes)
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "200":
+          description: Report found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "404":
+          description: Report not yet available or submission not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Interview Questions ──────────────────────────────────
+  /submissions/{submissionId}/interview-questions:
+    post:
+      operationId: generateInterviewQuestions
+      tags: [InterviewQuestions]
+      summary: Generate context-aware interview questions from the evaluation report
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "201":
+          description: Questions generated
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InterviewQuestion"
+        "404":
+          description: Report not found (evaluation must complete first)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listInterviewQuestions
+      tags: [InterviewQuestions]
+      summary: List previously generated interview questions for a submission
+      parameters:
+        - $ref: "#/components/parameters/SubmissionId"
+      responses:
+        "200":
+          description: Array of interview questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InterviewQuestion"
+        "404":
+          description: Submission not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  # ─── Reusable Parameters ──────────────────────────────────
+  parameters:
+    UserId:
+      name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ChallengeId:
+      name: challengeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    SubmissionId:
+      name: submissionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  # ─── Schemas ──────────────────────────────────────────────
+  schemas:
+    # --- Generic ---
+    HelloResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: Hello from ai-assisted-code-eval!
+
+    ErrorResponse:
+      type: object
+      required: [statusCode, message]
+      properties:
+        statusCode:
+          type: integer
+        message:
+          type: string
+        error:
+          type: string
+
+    # --- User ---
+    User:
+      type: object
+      required: [id, email, name, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateUserDto:
+      type: object
+      required: [email, name]
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+
+    # --- Challenge ---
+    Challenge:
+      type: object
+      required: [id, userId, title, description, language, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+          description: ID of the user who created this challenge
+        title:
+          type: string
+        description:
+          type: string
+          description: Markdown problem statement
+        language:
+          type: string
+          description: Primary programming language expected (e.g. typescript, python)
+        testSuite:
+          type: string
+          description: Hidden golden test suite (may be omitted in responses to candidates)
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateChallengeDto:
+      type: object
+      required: [userId, title, description, language]
+      properties:
+        userId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        language:
+          type: string
+        testSuite:
+          type: string
+
+    # --- Submission ---
+    Submission:
+      type: object
+      required: [id, userId, challengeId, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        challengeId:
+          type: string
+          format: uuid
+        repositoryUrl:
+          type: string
+          format: uri
+          description: Git repository URL (mutually exclusive with sourceCode)
+        sourceCode:
+          type: string
+          description: Raw source code submitted directly (mutually exclusive with repositoryUrl)
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateSubmissionDto:
+      type: object
+      required: [userId, challengeId]
+      properties:
+        userId:
+          type: string
+          format: uuid
+        challengeId:
+          type: string
+          format: uuid
+        repositoryUrl:
+          type: string
+          format: uri
+        sourceCode:
+          type: string
+      description: >
+        Provide either repositoryUrl or sourceCode (not both).
+
+    # --- Evaluation ---
+    EvaluationStatus:
+      type: string
+      enum:
+        - pending
+        - static_analysis
+        - test_execution
+        - llm_review
+        - completed
+        - failed
+
+    StaticAnalysisResult:
+      type: object
+      properties:
+        cyclomaticComplexity:
+          type: number
+          description: Average cyclomatic complexity
+        maintainabilityIndex:
+          type: number
+        lintingErrors:
+          type: integer
+        securityFlags:
+          type: integer
+        details:
+          type: string
+          description: Raw linter / analyzer output
+
+    TestExecutionResult:
+      type: object
+      properties:
+        totalTests:
+          type: integer
+        passed:
+          type: integer
+        failed:
+          type: integer
+        passRate:
+          type: number
+          format: float
+          description: 0.0 – 1.0
+        executionTimeMs:
+          type: integer
+        stdout:
+          type: string
+        stderr:
+          type: string
+
+    LlmReviewResult:
+      type: object
+      properties:
+        qualitativeFeedback:
+          type: string
+          description: Free-form LLM analysis of code quality
+        strengths:
+          type: array
+          items:
+            type: string
+        weaknesses:
+          type: array
+          items:
+            type: string
+
+    Evaluation:
+      type: object
+      required: [id, submissionId, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        submissionId:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/EvaluationStatus"
+        staticAnalysis:
+          $ref: "#/components/schemas/StaticAnalysisResult"
+        testExecution:
+          $ref: "#/components/schemas/TestExecutionResult"
+        llmReview:
+          $ref: "#/components/schemas/LlmReviewResult"
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+
+    # --- Report (Candidate Scoring) ---
+    Report:
+      type: object
+      required: [id, submissionId, finalScore, summaryCritique, evaluatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        submissionId:
+          type: string
+          format: uuid
+        finalScore:
+          type: number
+          format: float
+          description: 0 – 100 weighted aggregate score
+        staticAnalysisScore:
+          type: number
+          format: float
+        testExecutionScore:
+          type: number
+          format: float
+        llmQualitativeScore:
+          type: number
+          format: float
+        summaryCritique:
+          type: string
+          description: LLM-generated natural-language summary
+        strengths:
+          type: array
+          items:
+            type: string
+        weaknesses:
+          type: array
+          items:
+            type: string
+        evaluatedAt:
+          type: string
+          format: date-time
+
+    # --- Interview Question ---
+    QuestionCategory:
+      type: string
+      enum:
+        - clarification
+        - hypothetical
+        - deep_dive
+
+    InterviewQuestion:
+      type: object
+      required: [id, submissionId, category, question]
+      properties:
+        id:
+          type: string
+          format: uuid
+        submissionId:
+          type: string
+          format: uuid
+        category:
+          $ref: "#/components/schemas/QuestionCategory"
+        question:
+          type: string
+          description: The interview question text
+        context:
+          type: string
+          description: Why this question was generated (references specific weakness or code section)
+        createdAt:
+          type: string
+          format: date-time
