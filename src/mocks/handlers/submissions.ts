@@ -1,31 +1,34 @@
-import type { Evaluation, Submission } from '../../api/generated';
+import type { EvaluationDto, SubmissionDto } from '../../api/generated';
 import { db, nextId, withSubmissionStatus } from '../data/seed';
 import { createCrudHandlers } from './factory';
 
-export const submissionHandlers = createCrudHandlers<Submission>({
+export const submissionHandlers = createCrudHandlers<SubmissionDto>({
   basePath: '/submissions',
   db: () => db.submissions,
   resourceName: 'Submission',
   filters: [{ paramName: 'challengeId', field: 'challengeId' }],
   transform: withSubmissionStatus,
   onCreate: (body) => {
-    const submission: Submission = {
+    const now = new Date().toISOString();
+    const submission: SubmissionDto = {
       id: nextId('s'),
+      userId: String(body.userId ?? 'u1'),
       challengeId: String(body.challengeId),
       candidateName: String(body.candidateName),
-      repositoryUrl: String(body.repositoryUrl),
-      status: 'pending',
+      submissionRepo: String(body.submissionRepo ?? body.repositoryUrl ?? ''),
+      status: 'pending' as SubmissionDto['status'],
       score: null,
-      createdAt: new Date().toISOString(),
+      createdAt: now,
+      updatedAt: now,
     };
     db.submissions.push(submission);
     return submission;
   },
   onPostCreate: (submission) => {
-    const evaluation: Evaluation = {
+    const evaluation: EvaluationDto = {
       id: nextId('e'),
       submissionId: submission.id,
-      status: 'pending',
+      status: 'pending' as EvaluationDto['status'],
       createdAt: new Date().toISOString(),
       completedAt: null,
     };

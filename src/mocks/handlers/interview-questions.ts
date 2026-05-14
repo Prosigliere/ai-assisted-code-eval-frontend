@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import type { InterviewQuestion } from '../../api/generated';
+import type { InterviewQuestionDto } from '../../api/generated';
 import { apiUrl } from '../config';
 import { db, nextId } from '../data/seed';
 
@@ -16,14 +16,14 @@ export const interviewQuestionHandlers = [
       );
     }
 
-    const categories = ['clarification', 'hypothetical', 'deep_dive'] as const;
-    const questions: InterviewQuestion[] = report.followUpQuestions.map(
-      (q, i) => ({
+    const categories = ['architecture', 'code_quality', 'testing', 'security', 'performance', 'general'] as const;
+    const questions: InterviewQuestionDto[] = report.followUpQuestions.map(
+      (q: string, i: number) => ({
         id: nextId('iq'),
         submissionId: sid,
         category: categories[i % categories.length],
         question: q,
-        context: null,
+        context: '',
         createdAt: new Date().toISOString(),
       }),
     );

@@ -8,7 +8,7 @@ export const reportHandlers = [
     const sid = String(submissionId);
 
     const evaluation = db.evaluations.get(sid);
-    if (!evaluation || evaluation.status !== 'complete') {
+    if (!evaluation || evaluation.status !== 'completed') {
       return HttpResponse.json(
         {
           statusCode: 404,

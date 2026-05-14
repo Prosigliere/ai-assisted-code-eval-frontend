@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useGetHello } from '../api/generated';
+import { useHealthControllerGetHello } from '../api/generated';
 
 function Home() {
-  const { data, error, isLoading } = useGetHello();
+  const { data, error, isLoading } = useHealthControllerGetHello();
 
   return (
     <div style={{ padding: '20px', fontFamily: 'system-ui, sans-serif' }}>

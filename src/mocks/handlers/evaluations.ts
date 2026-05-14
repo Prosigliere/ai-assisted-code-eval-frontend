@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import type { Evaluation } from '../../api/generated';
+import type { EvaluationDto } from '../../api/generated';
 import { apiUrl } from '../config';
 import { db, nextId, resolveEvaluationStatus } from '../data/seed';
 
@@ -17,8 +17,8 @@ export const evaluationHandlers = [
     }
 
     const existing = db.evaluations.get(sid);
-    if (existing && (existing.status === 'in_progress' || existing.status === 'complete')) {
-      if (existing.status === 'complete') {
+    if (existing && (existing.status === 'running' || existing.status === 'completed')) {
+      if (existing.status === 'completed') {
         db.evaluations.delete(sid);
         db.reports.delete(sid);
         db.interviewQuestions.delete(sid);
@@ -30,10 +30,10 @@ export const evaluationHandlers = [
       }
     }
 
-    const evaluation: Evaluation = {
+    const evaluation: EvaluationDto = {
       id: existing?.id ?? nextId('e'),
       submissionId: sid,
-      status: 'in_progress',
+      status: 'running' as EvaluationDto['status'],
       createdAt: new Date().toISOString(),
       completedAt: null,
     };
