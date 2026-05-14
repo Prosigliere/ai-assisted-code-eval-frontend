@@ -11,7 +11,7 @@ export const userHandlers = createCrudHandlers<UserDto>({
     const user: UserDto = {
       id: nextId('u'),
       email: String(body.email),
-      name: String(body.name),
+      username: String(body.username),
       roleId: Number(body.roleId ?? 1),
       createdAt: now,
       updatedAt: now,
