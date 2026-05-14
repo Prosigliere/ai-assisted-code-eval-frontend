@@ -8,6 +8,7 @@
     "dev": "pnpm api:generate && tsr generate && vite",
     "build": "pnpm api:generate && tsr generate && tsc -b && vite build",
     "preview": "vite preview",
+    "dev:mock": "pnpm api:generate && tsr generate && VITE_MOCK=true vite",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -25,8 +26,14 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "msw": "^2.14.6",
     "orval": "^8.10.0",
     "typescript": "^6.0.3",
     "vite": "^8.0.12"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
