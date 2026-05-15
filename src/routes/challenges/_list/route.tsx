@@ -2,15 +2,17 @@ import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
 import { useListChallenges } from '@/api/generated';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ChallengesListContent } from './-components/challenges-list-content';
 
 function ChallengesListPage() {
+  useDocumentTitle('Code Challenges');
   const { data: result, isLoading, isError, error } = useListChallenges();
   const challenges = result?.data;
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">
             Code Challenges

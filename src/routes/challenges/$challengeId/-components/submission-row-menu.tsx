@@ -28,7 +28,15 @@ export function SubmissionRowMenu({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" />}>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label={`Actions for ${submission.candidateName}`}
+          />
+        }
+      >
         <Icon name="dots" className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">

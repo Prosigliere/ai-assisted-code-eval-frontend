@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { RubricScoresDto } from '@/api/generated';
 import { RUBRIC_LABELS, BAR_FILL, rubricTone } from '@/lib/rubric';
 import { cn } from '@/lib/utils';
@@ -5,6 +6,12 @@ import { SectionHeading } from './section-heading';
 
 export function RubricScores({ scores }: { scores: RubricScoresDto }) {
   const keys = Object.keys(RUBRIC_LABELS) as (keyof RubricScoresDto)[];
+
+  const [animateBars, setAnimateBars] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setAnimateBars(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   return (
     <section className="mb-7">
@@ -26,10 +33,10 @@ export function RubricScores({ scores }: { scores: RubricScoresDto }) {
               <div className="col-span-2 h-1.5 overflow-hidden rounded-full bg-border-soft">
                 <div
                   className={cn(
-                    'h-full rounded-full',
+                    'h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none',
                     BAR_FILL[rubricTone(value)],
                   )}
-                  style={{ width: `${value}%` }}
+                  style={{ width: animateBars ? `${value}%` : '0%' }}
                 />
               </div>
             </div>

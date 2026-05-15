@@ -14,13 +14,15 @@ export function PageContainer({
   className?: string;
 }) {
   return (
-    <div
+    <main
+      id="main-content"
+      tabIndex={-1}
       className={cn(
-        'mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8',
+        'mx-auto w-full max-w-7xl px-4 py-8 outline-none sm:px-6 lg:px-8',
         className,
       )}
     >
       {children}
-    </div>
+    </main>
   );
 }

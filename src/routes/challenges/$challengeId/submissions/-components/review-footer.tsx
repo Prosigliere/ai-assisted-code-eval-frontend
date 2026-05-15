@@ -14,12 +14,12 @@ export function ReviewFooter({
   isRerunning,
 }: ReviewFooterProps) {
   return (
-    <div className="flex justify-end gap-2.5 border-t border-border-soft bg-row-hover px-8 py-4">
+    <div className="flex flex-col gap-2.5 border-t border-border-soft bg-row-hover px-5 py-4 sm:flex-row sm:justify-end sm:px-8">
       <Button
         variant="secondary"
         onClick={onRerun}
         disabled={isRerunning}
-        className="h-10 gap-2 rounded-md px-4 text-base font-semibold"
+        className="h-10 w-full gap-2 rounded-md px-4 text-base font-semibold sm:w-auto"
       >
         <Icon
           name="refresh"
@@ -30,7 +30,7 @@ export function ReviewFooter({
       <Button
         variant="primary"
         onClick={onExportPdf}
-        className="h-10 gap-2 rounded-md px-4 text-base font-semibold"
+        className="h-10 w-full gap-2 rounded-md px-4 text-base font-semibold sm:w-auto"
       >
         <Icon name="download" className="size-3.5" />
         Export PDF report
