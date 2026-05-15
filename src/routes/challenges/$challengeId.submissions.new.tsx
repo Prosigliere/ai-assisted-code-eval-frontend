@@ -1,7 +1,136 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod/v4';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import {
+  useCreateChallengeSubmission,
+  getListChallengeSubmissionsQueryKey,
+  getGetChallengeQueryKey,
+} from '@/api/generated';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogBody,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Field } from '@/components/ui/field';
+
+const formSchema = z.object({
+  candidateName: z.string().min(1, 'Candidate name is required'),
+  submissionRepo: z.url('Must be a valid URL'),
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 function AddCandidateDialog() {
-  return <div>Add Candidate (stub)</div>;
+  const { challengeId } = Route.useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const createMutation = useCreateChallengeSubmission();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      candidateName: '',
+      submissionRepo: '',
+    },
+  });
+
+  function handleClose() {
+    void navigate({
+      to: '/challenges/$challengeId',
+      params: { challengeId },
+    });
+  }
+
+  function onSubmit(values: FormValues) {
+    createMutation.mutate(
+      {
+        challengeId,
+        data: {
+          candidateName: values.candidateName,
+          submissionRepo: values.submissionRepo,
+        },
+      },
+      {
+        onSuccess: () => {
+          void queryClient.invalidateQueries({
+            queryKey: getListChallengeSubmissionsQueryKey(challengeId),
+          });
+          void queryClient.invalidateQueries({
+            queryKey: getGetChallengeQueryKey(challengeId),
+          });
+          toast.success('AI review started');
+          handleClose();
+        },
+        onError: () => {
+          toast.error('Failed to add candidate');
+        },
+      },
+    );
+  }
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) handleClose(); }}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Add candidate</DialogTitle>
+          <DialogDescription>
+            Submit a candidate's repository for AI-assisted code review.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <DialogBody>
+            <Field
+              label="Candidate name"
+              error={errors.candidateName?.message}
+            >
+              <Input
+                placeholder="e.g. Jane Doe"
+                {...register('candidateName')}
+              />
+            </Field>
+            <Field
+              label="Submission repository"
+              error={errors.submissionRepo?.message}
+            >
+              <Input
+                placeholder="https://github.com/user/repo"
+                {...register('submissionRepo')}
+              />
+            </Field>
+          </DialogBody>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              disabled={isSubmitting || createMutation.isPending}
+            >
+              {createMutation.isPending ? 'Adding…' : 'Add candidate'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 export const Route = createFileRoute(
