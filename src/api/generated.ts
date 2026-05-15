@@ -5,10 +5,7 @@
  * API for automated technical challenge evaluation, candidate scoring, and interview question generation
  * OpenAPI spec version: 1.0.0
  */
-import {
-  useMutation,
-  useQuery
-} from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
@@ -21,7 +18,7 @@ import type {
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
-  UseQueryResult
+  UseQueryResult,
 } from '@tanstack/react-query';
 
 import { customFetch } from './custom-fetch';
@@ -84,13 +81,17 @@ export interface CreateChallengeDto {
  * URL of the reference solution repository
  * @nullable
  */
-export type ChallengeDetailDtoReferenceRepository = { [key: string]: unknown } | null;
+export type ChallengeDetailDtoReferenceRepository = {
+  [key: string]: unknown;
+} | null;
 
 /**
  * Markdown content of the review guideline
  * @nullable
  */
-export type ChallengeDetailDtoReviewGuidelineMd = { [key: string]: unknown } | null;
+export type ChallengeDetailDtoReviewGuidelineMd = {
+  [key: string]: unknown;
+} | null;
 
 export interface ChallengeDetailDto {
   /** Unique challenge identifier */
@@ -104,21 +105,21 @@ export interface ChallengeDetailDto {
   /** URL of the challenge code repository */
   codeRepository: string;
   /**
-     * URL of the reference solution repository
-     * @nullable
-     */
+   * URL of the reference solution repository
+   * @nullable
+   */
   referenceRepository: ChallengeDetailDtoReferenceRepository;
   /**
-     * Markdown content of the review guideline
-     * @nullable
-     */
+   * Markdown content of the review guideline
+   * @nullable
+   */
   reviewGuidelineMd: ChallengeDetailDtoReviewGuidelineMd;
   /** Number of candidates who submitted to this challenge */
   candidateCount: number;
   /**
-     * Average score across all evaluated submissions
-     * @nullable
-     */
+   * Average score across all evaluated submissions
+   * @nullable
+   */
   averageScore: number | null;
   /** Timestamp when the challenge was created */
   createdAt: string;
@@ -136,9 +137,9 @@ export interface ChallengeListItemDto {
   /** Number of candidates who submitted to this challenge */
   candidateCount: number;
   /**
-     * Average score across all evaluated submissions
-     * @nullable
-     */
+   * Average score across all evaluated submissions
+   * @nullable
+   */
   averageScore: number | null;
 }
 
@@ -152,8 +153,8 @@ export interface CreateSubmissionDto {
 /**
  * Current status of the submission
  */
-export type SubmissionStatus = typeof SubmissionStatus[keyof typeof SubmissionStatus];
-
+export type SubmissionStatus =
+  (typeof SubmissionStatus)[keyof typeof SubmissionStatus];
 
 export const SubmissionStatus = {
   pending: 'pending',
@@ -170,9 +171,9 @@ export interface SubmissionDto {
   /** URL of the submission repository */
   submissionRepo: string;
   /**
-     * Overall score for the submission
-     * @nullable
-     */
+   * Overall score for the submission
+   * @nullable
+   */
   score: number | null;
   /** Current status of the submission */
   status: SubmissionStatus;
@@ -180,8 +181,8 @@ export interface SubmissionDto {
   createdAt: string;
 }
 
-export type SubmissionSortBy = typeof SubmissionSortBy[keyof typeof SubmissionSortBy];
-
+export type SubmissionSortBy =
+  (typeof SubmissionSortBy)[keyof typeof SubmissionSortBy];
 
 export const SubmissionSortBy = {
   createdAt: 'createdAt',
@@ -190,8 +191,7 @@ export const SubmissionSortBy = {
   status: 'status',
 } as const;
 
-export type SortOrder = typeof SortOrder[keyof typeof SortOrder];
-
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
 export const SortOrder = {
   asc: 'asc',
@@ -211,34 +211,34 @@ export interface PaginatedSubmissionsDto {
 
 export interface RubricScoresDto {
   /**
-     * Score for code quality (0-100)
-     * @minimum 0
-     * @maximum 100
-     */
+   * Score for code quality (0-100)
+   * @minimum 0
+   * @maximum 100
+   */
   codeQuality: number;
   /**
-     * Score for architecture (0-100)
-     * @minimum 0
-     * @maximum 100
-     */
+   * Score for architecture (0-100)
+   * @minimum 0
+   * @maximum 100
+   */
   architecture: number;
   /**
-     * Score for testing and coverage (0-100)
-     * @minimum 0
-     * @maximum 100
-     */
+   * Score for testing and coverage (0-100)
+   * @minimum 0
+   * @maximum 100
+   */
   testingAndCoverage: number;
   /**
-     * Score for readability (0-100)
-     * @minimum 0
-     * @maximum 100
-     */
+   * Score for readability (0-100)
+   * @minimum 0
+   * @maximum 100
+   */
   readability: number;
   /**
-     * Score for problem solving (0-100)
-     * @minimum 0
-     * @maximum 100
-     */
+   * Score for problem solving (0-100)
+   * @minimum 0
+   * @maximum 100
+   */
   problemSolving: number;
 }
 
@@ -261,26 +261,26 @@ export interface SubmissionDetailDto {
   /** URL of the submission repository */
   submissionRepo: string;
   /**
-     * Overall score for the submission
-     * @nullable
-     */
+   * Overall score for the submission
+   * @nullable
+   */
   score: number | null;
   /** Current status of the submission */
   status: SubmissionStatus;
   /** Timestamp when the submission was created */
   createdAt: string;
   /**
-     * Evaluation report for this submission
-     * @nullable
-     */
+   * Evaluation report for this submission
+   * @nullable
+   */
   report: ReportDto | null;
 }
 
 /**
  * Whether the evaluation was started or errored
  */
-export type EvaluateResponseDtoStatus = typeof EvaluateResponseDtoStatus[keyof typeof EvaluateResponseDtoStatus];
-
+export type EvaluateResponseDtoStatus =
+  (typeof EvaluateResponseDtoStatus)[keyof typeof EvaluateResponseDtoStatus];
 
 export const EvaluateResponseDtoStatus = {
   started: 'started',
@@ -295,1190 +295,1597 @@ export interface EvaluateResponseDto {
 }
 
 export type ListChallengeSubmissionsParams = {
-/**
- * Maximum number of items to return
- * @minimum 1
- * @maximum 50
- */
-limit?: number;
-/**
- * Number of items to skip
- * @minimum 0
- */
-offset?: number;
-/**
- * Field to sort by
- */
-sortBy?: SubmissionSortBy;
-/**
- * Sort direction
- */
-sortOrder?: SortOrder;
+  /**
+   * Maximum number of items to return
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /**
+   * Number of items to skip
+   * @minimum 0
+   */
+  offset?: number;
+  /**
+   * Field to sort by
+   */
+  sortBy?: SubmissionSortBy;
+  /**
+   * Sort direction
+   */
+  sortOrder?: SortOrder;
 };
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
-
-
 export type healthCheckResponse200 = {
-  data: HelloDto
-  status: 200
-}
+  data: HelloDto;
+  status: 200;
+};
 
-export type healthCheckResponseSuccess = (healthCheckResponse200) & {
+export type healthCheckResponseSuccess = healthCheckResponse200 & {
   headers: Headers;
 };
-;
-
-export type healthCheckResponse = (healthCheckResponseSuccess)
+export type healthCheckResponse = healthCheckResponseSuccess;
 
 export const getHealthCheckUrl = () => {
-
-
-
-
-  return `/hello`
-}
+  return `/hello`;
+};
 
 /**
  * @summary Health check
  */
-export const healthCheck = async ( options?: RequestInit): Promise<healthCheckResponse> => {
-
-  return customFetch<healthCheckResponse>(getHealthCheckUrl(),
-  {
+export const healthCheck = async (
+  options?: RequestInit,
+): Promise<healthCheckResponse> => {
+  return customFetch<healthCheckResponse>(getHealthCheckUrl(), {
     ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
+    method: 'GET',
+  });
+};
 
 export const getHealthCheckQueryKey = () => {
-    return [
-    `/hello`
-    ] as const;
-    }
+  return [`/hello`] as const;
+};
 
+export const getHealthCheckQueryOptions = <
+  TData = Awaited<ReturnType<typeof healthCheck>>,
+  TError = unknown,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-export const getHealthCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthCheck>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
+  const queryKey = queryOptions?.queryKey ?? getHealthCheckQueryKey();
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof healthCheck>>> = ({
+    signal,
+  }) => healthCheck({ signal, ...requestOptions });
 
-  const queryKey =  queryOptions?.queryKey ?? getHealthCheckQueryKey();
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof healthCheck>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
+export type HealthCheckQueryResult = NonNullable<
+  Awaited<ReturnType<typeof healthCheck>>
+>;
+export type HealthCheckQueryError = unknown;
 
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof healthCheck>>> = ({ signal }) => healthCheck({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healthCheck>>>
-export type HealthCheckQueryError = unknown
-
-
-export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
+export function useHealthCheck<
+  TData = Awaited<ReturnType<typeof healthCheck>>,
+  TError = unknown,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof healthCheck>>,
           TError,
           Awaited<ReturnType<typeof healthCheck>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useHealthCheck<
+  TData = Awaited<ReturnType<typeof healthCheck>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof healthCheck>>,
           TError,
           Awaited<ReturnType<typeof healthCheck>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useHealthCheck<
+  TData = Awaited<ReturnType<typeof healthCheck>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary Health check
  */
 
-export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useHealthCheck<
+  TData = Awaited<ReturnType<typeof healthCheck>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getHealthCheckQueryOptions(options);
 
-  const queryOptions = getHealthCheckQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
-
-
-
-
-
-
 
 export type createUserResponse201 = {
-  data: UserDto
-  status: 201
-}
+  data: UserDto;
+  status: 201;
+};
 
-export type createUserResponseSuccess = (createUserResponse201) & {
+export type createUserResponseSuccess = createUserResponse201 & {
   headers: Headers;
 };
-;
-
-export type createUserResponse = (createUserResponseSuccess)
+export type createUserResponse = createUserResponseSuccess;
 
 export const getCreateUserUrl = () => {
-
-
-
-
-  return `/users`
-}
+  return `/users`;
+};
 
 /**
  * @summary Register a new user
  */
-export const createUser = async (createUserDto: CreateUserDto, options?: RequestInit): Promise<createUserResponse> => {
-
-  return customFetch<createUserResponse>(getCreateUserUrl(),
-  {
+export const createUser = async (
+  createUserDto: CreateUserDto,
+  options?: RequestInit,
+): Promise<createUserResponse> => {
+  return customFetch<createUserResponse>(getCreateUserUrl(), {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createUserDto)
-  }
-);}
+    body: JSON.stringify(createUserDto),
+  });
+};
 
+export const getCreateUserMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createUser>>,
+    TError,
+    { data: CreateUserDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createUser>>,
+  TError,
+  { data: CreateUserDto },
+  TContext
+> => {
+  const mutationKey = ['createUser'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
 
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createUser>>,
+    { data: CreateUserDto }
+  > = (props) => {
+    const { data } = props ?? {};
 
+    return createUser(data, requestOptions);
+  };
 
-export const getCreateUserMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext> => {
+  return { mutationFn, ...mutationOptions };
+};
 
-const mutationKey = ['createUser'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
+export type CreateUserMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createUser>>
+>;
+export type CreateUserMutationBody = CreateUserDto;
+export type CreateUserMutationError = unknown;
 
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createUser>>, {data: CreateUserDto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  createUser(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreateUserMutationResult = NonNullable<Awaited<ReturnType<typeof createUser>>>
-    export type CreateUserMutationBody = CreateUserDto
-    export type CreateUserMutationError = unknown
-
-    /**
+/**
  * @summary Register a new user
  */
-export const useCreateUser = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: CreateUserDto}, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createUser>>,
-        TError,
-        {data: CreateUserDto},
-        TContext
-      > => {
-      return useMutation(getCreateUserMutationOptions(options), queryClient);
-    }
+export const useCreateUser = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof createUser>>,
+      TError,
+      { data: CreateUserDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof createUser>>,
+  TError,
+  { data: CreateUserDto },
+  TContext
+> => {
+  return useMutation(getCreateUserMutationOptions(options), queryClient);
+};
 
 export type listUsersResponse200 = {
-  data: UserDto[]
-  status: 200
-}
+  data: UserDto[];
+  status: 200;
+};
 
-export type listUsersResponseSuccess = (listUsersResponse200) & {
+export type listUsersResponseSuccess = listUsersResponse200 & {
   headers: Headers;
 };
-;
-
-export type listUsersResponse = (listUsersResponseSuccess)
+export type listUsersResponse = listUsersResponseSuccess;
 
 export const getListUsersUrl = () => {
-
-
-
-
-  return `/users`
-}
+  return `/users`;
+};
 
 /**
  * @summary List all users
  */
-export const listUsers = async ( options?: RequestInit): Promise<listUsersResponse> => {
-
-  return customFetch<listUsersResponse>(getListUsersUrl(),
-  {
+export const listUsers = async (
+  options?: RequestInit,
+): Promise<listUsersResponse> => {
+  return customFetch<listUsersResponse>(getListUsersUrl(), {
     ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
+    method: 'GET',
+  });
+};
 
 export const getListUsersQueryKey = () => {
-    return [
-    `/users`
-    ] as const;
-    }
+  return [`/users`] as const;
+};
 
+export const getListUsersQueryOptions = <
+  TData = Awaited<ReturnType<typeof listUsers>>,
+  TError = unknown,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-export const getListUsersQueryOptions = <TData = Awaited<ReturnType<typeof listUsers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
+  const queryKey = queryOptions?.queryKey ?? getListUsersQueryKey();
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listUsers>>> = ({
+    signal,
+  }) => listUsers({ signal, ...requestOptions });
 
-  const queryKey =  queryOptions?.queryKey ?? getListUsersQueryKey();
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listUsers>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
+export type ListUsersQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listUsers>>
+>;
+export type ListUsersQueryError = unknown;
 
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listUsers>>> = ({ signal }) => listUsers({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type ListUsersQueryResult = NonNullable<Awaited<ReturnType<typeof listUsers>>>
-export type ListUsersQueryError = unknown
-
-
-export function useListUsers<TData = Awaited<ReturnType<typeof listUsers>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>> & Pick<
+export function useListUsers<
+  TData = Awaited<ReturnType<typeof listUsers>>,
+  TError = unknown,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listUsers>>,
           TError,
           Awaited<ReturnType<typeof listUsers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListUsers<TData = Awaited<ReturnType<typeof listUsers>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListUsers<
+  TData = Awaited<ReturnType<typeof listUsers>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listUsers>>,
           TError,
           Awaited<ReturnType<typeof listUsers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListUsers<TData = Awaited<ReturnType<typeof listUsers>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListUsers<
+  TData = Awaited<ReturnType<typeof listUsers>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary List all users
  */
 
-export function useListUsers<TData = Awaited<ReturnType<typeof listUsers>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useListUsers<
+  TData = Awaited<ReturnType<typeof listUsers>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getListUsersQueryOptions(options);
 
-  const queryOptions = getListUsersQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
-
-
-
-
-
-
 
 export type getUserResponse200 = {
-  data: UserDto
-  status: 200
-}
+  data: UserDto;
+  status: 200;
+};
 
 export type getUserResponse404 = {
-  data: ErrorDto
-  status: 404
-}
-
-export type getUserResponseSuccess = (getUserResponse200) & {
-  headers: Headers;
-};
-export type getUserResponseError = (getUserResponse404) & {
-  headers: Headers;
+  data: ErrorDto;
+  status: 404;
 };
 
-export type getUserResponse = (getUserResponseSuccess | getUserResponseError)
+export type getUserResponseSuccess = getUserResponse200 & {
+  headers: Headers;
+};
+export type getUserResponseError = getUserResponse404 & {
+  headers: Headers;
+};
 
-export const getGetUserUrl = (userId: string,) => {
+export type getUserResponse = getUserResponseSuccess | getUserResponseError;
 
-
-
-
-  return `/users/${userId}`
-}
+export const getGetUserUrl = (userId: string) => {
+  return `/users/${userId}`;
+};
 
 /**
  * @summary Get user by ID
  */
-export const getUser = async (userId: string, options?: RequestInit): Promise<getUserResponse> => {
-
-  return customFetch<getUserResponse>(getGetUserUrl(userId),
-  {
+export const getUser = async (
+  userId: string,
+  options?: RequestInit,
+): Promise<getUserResponse> => {
+  return customFetch<getUserResponse>(getGetUserUrl(userId), {
     ...options,
-    method: 'GET'
+    method: 'GET',
+  });
+};
 
+export const getGetUserQueryKey = (userId: string) => {
+  return [`/users/${userId}`] as const;
+};
 
-  }
-);}
-
-
-
-
-
-export const getGetUserQueryKey = (userId: string,) => {
-    return [
-    `/users/${userId}`
-    ] as const;
-    }
-
-
-export const getGetUserQueryOptions = <TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorDto>(userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getGetUserQueryOptions = <
+  TData = Awaited<ReturnType<typeof getUser>>,
+  TError = ErrorDto,
+>(
+  userId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
 ) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? getGetUserQueryKey(userId);
 
-  const queryKey =  queryOptions?.queryKey ?? getGetUserQueryKey(userId);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getUser>>> = ({
+    signal,
+  }) => getUser(userId, { signal, ...requestOptions });
 
+  return {
+    queryKey,
+    queryFn,
+    enabled: userId !== null && userId !== undefined,
+    ...queryOptions,
+  } as UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+};
 
+export type GetUserQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getUser>>
+>;
+export type GetUserQueryError = ErrorDto;
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getUser>>> = ({ signal }) => getUser(userId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: userId !== null && userId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetUserQueryResult = NonNullable<Awaited<ReturnType<typeof getUser>>>
-export type GetUserQueryError = ErrorDto
-
-
-export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorDto>(
- userId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>> & Pick<
+export function useGetUser<
+  TData = Awaited<ReturnType<typeof getUser>>,
+  TError = ErrorDto,
+>(
+  userId: string,
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getUser>>,
           TError,
           Awaited<ReturnType<typeof getUser>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorDto>(
- userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetUser<
+  TData = Awaited<ReturnType<typeof getUser>>,
+  TError = ErrorDto,
+>(
+  userId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getUser>>,
           TError,
           Awaited<ReturnType<typeof getUser>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorDto>(
- userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetUser<
+  TData = Awaited<ReturnType<typeof getUser>>,
+  TError = ErrorDto,
+>(
+  userId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary Get user by ID
  */
 
-export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorDto>(
- userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useGetUser<
+  TData = Awaited<ReturnType<typeof getUser>>,
+  TError = ErrorDto,
+>(
+  userId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetUserQueryOptions(userId, options);
 
-  const queryOptions = getGetUserQueryOptions(userId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
-
-
-
-
-
-
 
 export type createChallengeResponse201 = {
-  data: ChallengeDetailDto
-  status: 201
-}
+  data: ChallengeDetailDto;
+  status: 201;
+};
 
-export type createChallengeResponseSuccess = (createChallengeResponse201) & {
+export type createChallengeResponseSuccess = createChallengeResponse201 & {
   headers: Headers;
 };
-;
-
-export type createChallengeResponse = (createChallengeResponseSuccess)
+export type createChallengeResponse = createChallengeResponseSuccess;
 
 export const getCreateChallengeUrl = () => {
-
-
-
-
-  return `/challenges`
-}
+  return `/challenges`;
+};
 
 /**
  * @summary Create a new challenge
  */
-export const createChallenge = async (createChallengeDto: CreateChallengeDto, options?: RequestInit): Promise<createChallengeResponse> => {
-
-  return customFetch<createChallengeResponse>(getCreateChallengeUrl(),
-  {
+export const createChallenge = async (
+  createChallengeDto: CreateChallengeDto,
+  options?: RequestInit,
+): Promise<createChallengeResponse> => {
+  return customFetch<createChallengeResponse>(getCreateChallengeUrl(), {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createChallengeDto)
-  }
-);}
+    body: JSON.stringify(createChallengeDto),
+  });
+};
 
+export const getCreateChallengeMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createChallenge>>,
+    TError,
+    { data: CreateChallengeDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createChallenge>>,
+  TError,
+  { data: CreateChallengeDto },
+  TContext
+> => {
+  const mutationKey = ['createChallenge'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
 
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createChallenge>>,
+    { data: CreateChallengeDto }
+  > = (props) => {
+    const { data } = props ?? {};
 
+    return createChallenge(data, requestOptions);
+  };
 
-export const getCreateChallengeMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext> => {
+  return { mutationFn, ...mutationOptions };
+};
 
-const mutationKey = ['createChallenge'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
+export type CreateChallengeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createChallenge>>
+>;
+export type CreateChallengeMutationBody = CreateChallengeDto;
+export type CreateChallengeMutationError = unknown;
 
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createChallenge>>, {data: CreateChallengeDto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  createChallenge(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreateChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof createChallenge>>>
-    export type CreateChallengeMutationBody = CreateChallengeDto
-    export type CreateChallengeMutationError = unknown
-
-    /**
+/**
  * @summary Create a new challenge
  */
-export const useCreateChallenge = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallenge>>, TError,{data: CreateChallengeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createChallenge>>,
-        TError,
-        {data: CreateChallengeDto},
-        TContext
-      > => {
-      return useMutation(getCreateChallengeMutationOptions(options), queryClient);
-    }
+export const useCreateChallenge = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof createChallenge>>,
+      TError,
+      { data: CreateChallengeDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof createChallenge>>,
+  TError,
+  { data: CreateChallengeDto },
+  TContext
+> => {
+  return useMutation(getCreateChallengeMutationOptions(options), queryClient);
+};
 
 export type listChallengesResponse200 = {
-  data: ChallengeListItemDto[]
-  status: 200
-}
+  data: ChallengeListItemDto[];
+  status: 200;
+};
 
-export type listChallengesResponseSuccess = (listChallengesResponse200) & {
+export type listChallengesResponseSuccess = listChallengesResponse200 & {
   headers: Headers;
 };
-;
-
-export type listChallengesResponse = (listChallengesResponseSuccess)
+export type listChallengesResponse = listChallengesResponseSuccess;
 
 export const getListChallengesUrl = () => {
-
-
-
-
-  return `/challenges`
-}
+  return `/challenges`;
+};
 
 /**
  * @summary List challenges
  */
-export const listChallenges = async ( options?: RequestInit): Promise<listChallengesResponse> => {
-
-  return customFetch<listChallengesResponse>(getListChallengesUrl(),
-  {
+export const listChallenges = async (
+  options?: RequestInit,
+): Promise<listChallengesResponse> => {
+  return customFetch<listChallengesResponse>(getListChallengesUrl(), {
     ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
+    method: 'GET',
+  });
+};
 
 export const getListChallengesQueryKey = () => {
-    return [
-    `/challenges`
-    ] as const;
-    }
+  return [`/challenges`] as const;
+};
 
+export const getListChallengesQueryOptions = <
+  TData = Awaited<ReturnType<typeof listChallenges>>,
+  TError = unknown,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-export const getListChallengesQueryOptions = <TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
+  const queryKey = queryOptions?.queryKey ?? getListChallengesQueryKey();
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallenges>>> = ({
+    signal,
+  }) => listChallenges({ signal, ...requestOptions });
 
-  const queryKey =  queryOptions?.queryKey ?? getListChallengesQueryKey();
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listChallenges>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
+export type ListChallengesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listChallenges>>
+>;
+export type ListChallengesQueryError = unknown;
 
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallenges>>> = ({ signal }) => listChallenges({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type ListChallengesQueryResult = NonNullable<Awaited<ReturnType<typeof listChallenges>>>
-export type ListChallengesQueryError = unknown
-
-
-export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
+export function useListChallenges<
+  TData = Awaited<ReturnType<typeof listChallenges>>,
+  TError = unknown,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallenges>>,
           TError,
           Awaited<ReturnType<typeof listChallenges>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListChallenges<
+  TData = Awaited<ReturnType<typeof listChallenges>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallenges>>,
           TError,
           Awaited<ReturnType<typeof listChallenges>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListChallenges<
+  TData = Awaited<ReturnType<typeof listChallenges>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary List challenges
  */
 
-export function useListChallenges<TData = Awaited<ReturnType<typeof listChallenges>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useListChallenges<
+  TData = Awaited<ReturnType<typeof listChallenges>>,
+  TError = unknown,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getListChallengesQueryOptions(options);
 
-  const queryOptions = getListChallengesQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-
-
-
-
-
-
 export type getChallengeResponse200 = {
-  data: ChallengeDetailDto
-  status: 200
-}
+  data: ChallengeDetailDto;
+  status: 200;
+};
 
 export type getChallengeResponse404 = {
-  data: ErrorDto
-  status: 404
-}
-
-export type getChallengeResponseSuccess = (getChallengeResponse200) & {
-  headers: Headers;
-};
-export type getChallengeResponseError = (getChallengeResponse404) & {
-  headers: Headers;
+  data: ErrorDto;
+  status: 404;
 };
 
-export type getChallengeResponse = (getChallengeResponseSuccess | getChallengeResponseError)
+export type getChallengeResponseSuccess = getChallengeResponse200 & {
+  headers: Headers;
+};
+export type getChallengeResponseError = getChallengeResponse404 & {
+  headers: Headers;
+};
 
-export const getGetChallengeUrl = (challengeId: string,) => {
+export type getChallengeResponse =
+  | getChallengeResponseSuccess
+  | getChallengeResponseError;
 
-
-
-
-  return `/challenges/${challengeId}`
-}
+export const getGetChallengeUrl = (challengeId: string) => {
+  return `/challenges/${challengeId}`;
+};
 
 /**
  * @summary Get challenge by ID
  */
-export const getChallenge = async (challengeId: string, options?: RequestInit): Promise<getChallengeResponse> => {
-
-  return customFetch<getChallengeResponse>(getGetChallengeUrl(challengeId),
-  {
+export const getChallenge = async (
+  challengeId: string,
+  options?: RequestInit,
+): Promise<getChallengeResponse> => {
+  return customFetch<getChallengeResponse>(getGetChallengeUrl(challengeId), {
     ...options,
-    method: 'GET'
+    method: 'GET',
+  });
+};
 
+export const getGetChallengeQueryKey = (challengeId: string) => {
+  return [`/challenges/${challengeId}`] as const;
+};
 
-  }
-);}
-
-
-
-
-
-export const getGetChallengeQueryKey = (challengeId: string,) => {
-    return [
-    `/challenges/${challengeId}`
-    ] as const;
-    }
-
-
-export const getGetChallengeQueryOptions = <TData = Awaited<ReturnType<typeof getChallenge>>, TError = ErrorDto>(challengeId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getGetChallengeQueryOptions = <
+  TData = Awaited<ReturnType<typeof getChallenge>>,
+  TError = ErrorDto,
+>(
+  challengeId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
 ) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryKey =
+    queryOptions?.queryKey ?? getGetChallengeQueryKey(challengeId);
 
-  const queryKey =  queryOptions?.queryKey ?? getGetChallengeQueryKey(challengeId);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getChallenge>>> = ({
+    signal,
+  }) => getChallenge(challengeId, { signal, ...requestOptions });
 
+  return {
+    queryKey,
+    queryFn,
+    enabled: challengeId !== null && challengeId !== undefined,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getChallenge>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
+export type GetChallengeQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getChallenge>>
+>;
+export type GetChallengeQueryError = ErrorDto;
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getChallenge>>> = ({ signal }) => getChallenge(challengeId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: challengeId !== null && challengeId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetChallengeQueryResult = NonNullable<Awaited<ReturnType<typeof getChallenge>>>
-export type GetChallengeQueryError = ErrorDto
-
-
-export function useGetChallenge<TData = Awaited<ReturnType<typeof getChallenge>>, TError = ErrorDto>(
- challengeId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>> & Pick<
+export function useGetChallenge<
+  TData = Awaited<ReturnType<typeof getChallenge>>,
+  TError = ErrorDto,
+>(
+  challengeId: string,
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getChallenge>>,
           TError,
           Awaited<ReturnType<typeof getChallenge>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetChallenge<TData = Awaited<ReturnType<typeof getChallenge>>, TError = ErrorDto>(
- challengeId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetChallenge<
+  TData = Awaited<ReturnType<typeof getChallenge>>,
+  TError = ErrorDto,
+>(
+  challengeId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getChallenge>>,
           TError,
           Awaited<ReturnType<typeof getChallenge>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetChallenge<TData = Awaited<ReturnType<typeof getChallenge>>, TError = ErrorDto>(
- challengeId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetChallenge<
+  TData = Awaited<ReturnType<typeof getChallenge>>,
+  TError = ErrorDto,
+>(
+  challengeId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary Get challenge by ID
  */
 
-export function useGetChallenge<TData = Awaited<ReturnType<typeof getChallenge>>, TError = ErrorDto>(
- challengeId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useGetChallenge<
+  TData = Awaited<ReturnType<typeof getChallenge>>,
+  TError = ErrorDto,
+>(
+  challengeId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getChallenge>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetChallengeQueryOptions(challengeId, options);
 
-  const queryOptions = getGetChallengeQueryOptions(challengeId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-
-
-
-
-
-
 export type createChallengeSubmissionResponse201 = {
-  data: SubmissionDto
-  status: 201
-}
-
-export type createChallengeSubmissionResponseSuccess = (createChallengeSubmissionResponse201) & {
-  headers: Headers;
+  data: SubmissionDto;
+  status: 201;
 };
-;
 
-export type createChallengeSubmissionResponse = (createChallengeSubmissionResponseSuccess)
+export type createChallengeSubmissionResponseSuccess =
+  createChallengeSubmissionResponse201 & {
+    headers: Headers;
+  };
+export type createChallengeSubmissionResponse =
+  createChallengeSubmissionResponseSuccess;
 
-export const getCreateChallengeSubmissionUrl = (challengeId: string,) => {
-
-
-
-
-  return `/challenges/${challengeId}/submissions`
-}
+export const getCreateChallengeSubmissionUrl = (challengeId: string) => {
+  return `/challenges/${challengeId}/submissions`;
+};
 
 /**
  * @summary Create a submission for a challenge
  */
-export const createChallengeSubmission = async (challengeId: string,
-    createSubmissionDto: CreateSubmissionDto, options?: RequestInit): Promise<createChallengeSubmissionResponse> => {
+export const createChallengeSubmission = async (
+  challengeId: string,
+  createSubmissionDto: CreateSubmissionDto,
+  options?: RequestInit,
+): Promise<createChallengeSubmissionResponse> => {
+  return customFetch<createChallengeSubmissionResponse>(
+    getCreateChallengeSubmissionUrl(challengeId),
+    {
+      ...options,
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...options?.headers },
+      body: JSON.stringify(createSubmissionDto),
+    },
+  );
+};
 
-  return customFetch<createChallengeSubmissionResponse>(getCreateChallengeSubmissionUrl(challengeId),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createSubmissionDto)
-  }
-);}
+export const getCreateChallengeSubmissionMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createChallengeSubmission>>,
+    TError,
+    { challengeId: string; data: CreateSubmissionDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createChallengeSubmission>>,
+  TError,
+  { challengeId: string; data: CreateSubmissionDto },
+  TContext
+> => {
+  const mutationKey = ['createChallengeSubmission'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
 
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createChallengeSubmission>>,
+    { challengeId: string; data: CreateSubmissionDto }
+  > = (props) => {
+    const { challengeId, data } = props ?? {};
 
+    return createChallengeSubmission(challengeId, data, requestOptions);
+  };
 
+  return { mutationFn, ...mutationOptions };
+};
 
-export const getCreateChallengeSubmissionMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext> => {
+export type CreateChallengeSubmissionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createChallengeSubmission>>
+>;
+export type CreateChallengeSubmissionMutationBody = CreateSubmissionDto;
+export type CreateChallengeSubmissionMutationError = unknown;
 
-const mutationKey = ['createChallengeSubmission'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createChallengeSubmission>>, {challengeId: string;data: CreateSubmissionDto}> = (props) => {
-          const {challengeId,data} = props ?? {};
-
-          return  createChallengeSubmission(challengeId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreateChallengeSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof createChallengeSubmission>>>
-    export type CreateChallengeSubmissionMutationBody = CreateSubmissionDto
-    export type CreateChallengeSubmissionMutationError = unknown
-
-    /**
+/**
  * @summary Create a submission for a challenge
  */
-export const useCreateChallengeSubmission = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createChallengeSubmission>>, TError,{challengeId: string;data: CreateSubmissionDto}, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createChallengeSubmission>>,
-        TError,
-        {challengeId: string;data: CreateSubmissionDto},
-        TContext
-      > => {
-      return useMutation(getCreateChallengeSubmissionMutationOptions(options), queryClient);
-    }
+export const useCreateChallengeSubmission = <
+  TError = unknown,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof createChallengeSubmission>>,
+      TError,
+      { challengeId: string; data: CreateSubmissionDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof createChallengeSubmission>>,
+  TError,
+  { challengeId: string; data: CreateSubmissionDto },
+  TContext
+> => {
+  return useMutation(
+    getCreateChallengeSubmissionMutationOptions(options),
+    queryClient,
+  );
+};
 
 export type listChallengeSubmissionsResponse200 = {
-  data: PaginatedSubmissionsDto
-  status: 200
-}
-
-export type listChallengeSubmissionsResponseSuccess = (listChallengeSubmissionsResponse200) & {
-  headers: Headers;
+  data: PaginatedSubmissionsDto;
+  status: 200;
 };
-;
 
-export type listChallengeSubmissionsResponse = (listChallengeSubmissionsResponseSuccess)
+export type listChallengeSubmissionsResponseSuccess =
+  listChallengeSubmissionsResponse200 & {
+    headers: Headers;
+  };
+export type listChallengeSubmissionsResponse =
+  listChallengeSubmissionsResponseSuccess;
 
-export const getListChallengeSubmissionsUrl = (challengeId: string,
-    params?: ListChallengeSubmissionsParams,) => {
+export const getListChallengeSubmissionsUrl = (
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
-
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : value.toString())
+      normalizedParams.append(key, value === null ? 'null' : value.toString());
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/challenges/${challengeId}/submissions?${stringifiedParams}` : `/challenges/${challengeId}/submissions`
-}
+  return stringifiedParams.length > 0
+    ? `/challenges/${challengeId}/submissions?${stringifiedParams}`
+    : `/challenges/${challengeId}/submissions`;
+};
 
 /**
  * @summary List submissions for a challenge
  */
-export const listChallengeSubmissions = async (challengeId: string,
-    params?: ListChallengeSubmissionsParams, options?: RequestInit): Promise<listChallengeSubmissionsResponse> => {
+export const listChallengeSubmissions = async (
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+  options?: RequestInit,
+): Promise<listChallengeSubmissionsResponse> => {
+  return customFetch<listChallengeSubmissionsResponse>(
+    getListChallengeSubmissionsUrl(challengeId, params),
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
+};
 
-  return customFetch<listChallengeSubmissionsResponse>(getListChallengeSubmissionsUrl(challengeId,params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getListChallengeSubmissionsQueryKey = (challengeId: string,
-    params?: ListChallengeSubmissionsParams,) => {
-    return [
-    `/challenges/${challengeId}/submissions`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getListChallengeSubmissionsQueryOptions = <TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(challengeId: string,
-    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getListChallengeSubmissionsQueryKey = (
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
 ) => {
+  return [
+    `/challenges/${challengeId}/submissions`,
+    ...(params ? [params] : []),
+  ] as const;
+};
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+export const getListChallengeSubmissionsQueryOptions = <
+  TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
+  TError = unknown,
+>(
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof listChallengeSubmissions>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getListChallengeSubmissionsQueryKey(challengeId,params);
+  const queryKey =
+    queryOptions?.queryKey ??
+    getListChallengeSubmissionsQueryKey(challengeId, params);
 
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listChallengeSubmissions>>
+  > = ({ signal }) =>
+    listChallengeSubmissions(challengeId, params, {
+      signal,
+      ...requestOptions,
+    });
 
+  return {
+    queryKey,
+    queryFn,
+    enabled: challengeId !== null && challengeId !== undefined,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof listChallengeSubmissions>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof listChallengeSubmissions>>> = ({ signal }) => listChallengeSubmissions(challengeId,params, { signal, ...requestOptions });
+export type ListChallengeSubmissionsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listChallengeSubmissions>>
+>;
+export type ListChallengeSubmissionsQueryError = unknown;
 
-
-
-
-
-   return  { queryKey, queryFn, enabled: challengeId !== null && challengeId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type ListChallengeSubmissionsQueryResult = NonNullable<Awaited<ReturnType<typeof listChallengeSubmissions>>>
-export type ListChallengeSubmissionsQueryError = unknown
-
-
-export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
- challengeId: string,
-    params: undefined |  ListChallengeSubmissionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>> & Pick<
+export function useListChallengeSubmissions<
+  TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
+  TError = unknown,
+>(
+  challengeId: string,
+  params: undefined | ListChallengeSubmissionsParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof listChallengeSubmissions>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallengeSubmissions>>,
           TError,
           Awaited<ReturnType<typeof listChallengeSubmissions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
- challengeId: string,
-    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListChallengeSubmissions<
+  TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
+  TError = unknown,
+>(
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof listChallengeSubmissions>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listChallengeSubmissions>>,
           TError,
           Awaited<ReturnType<typeof listChallengeSubmissions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
- challengeId: string,
-    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useListChallengeSubmissions<
+  TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
+  TError = unknown,
+>(
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof listChallengeSubmissions>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary List submissions for a challenge
  */
 
-export function useListChallengeSubmissions<TData = Awaited<ReturnType<typeof listChallengeSubmissions>>, TError = unknown>(
- challengeId: string,
-    params?: ListChallengeSubmissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listChallengeSubmissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useListChallengeSubmissions<
+  TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
+  TError = unknown,
+>(
+  challengeId: string,
+  params?: ListChallengeSubmissionsParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof listChallengeSubmissions>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getListChallengeSubmissionsQueryOptions(
+    challengeId,
+    params,
+    options,
+  );
 
-  const queryOptions = getListChallengeSubmissionsQueryOptions(challengeId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
-
-
-
-
-
-
 
 export type getSubmissionResponse200 = {
-  data: SubmissionDetailDto
-  status: 200
-}
+  data: SubmissionDetailDto;
+  status: 200;
+};
 
 export type getSubmissionResponse404 = {
-  data: ErrorDto
-  status: 404
-}
-
-export type getSubmissionResponseSuccess = (getSubmissionResponse200) & {
-  headers: Headers;
-};
-export type getSubmissionResponseError = (getSubmissionResponse404) & {
-  headers: Headers;
+  data: ErrorDto;
+  status: 404;
 };
 
-export type getSubmissionResponse = (getSubmissionResponseSuccess | getSubmissionResponseError)
+export type getSubmissionResponseSuccess = getSubmissionResponse200 & {
+  headers: Headers;
+};
+export type getSubmissionResponseError = getSubmissionResponse404 & {
+  headers: Headers;
+};
 
-export const getGetSubmissionUrl = (submissionId: string,) => {
+export type getSubmissionResponse =
+  | getSubmissionResponseSuccess
+  | getSubmissionResponseError;
 
-
-
-
-  return `/submissions/${submissionId}`
-}
+export const getGetSubmissionUrl = (submissionId: string) => {
+  return `/submissions/${submissionId}`;
+};
 
 /**
  * @summary Get submission by ID
  */
-export const getSubmission = async (submissionId: string, options?: RequestInit): Promise<getSubmissionResponse> => {
-
-  return customFetch<getSubmissionResponse>(getGetSubmissionUrl(submissionId),
-  {
+export const getSubmission = async (
+  submissionId: string,
+  options?: RequestInit,
+): Promise<getSubmissionResponse> => {
+  return customFetch<getSubmissionResponse>(getGetSubmissionUrl(submissionId), {
     ...options,
-    method: 'GET'
+    method: 'GET',
+  });
+};
 
+export const getGetSubmissionQueryKey = (submissionId: string) => {
+  return [`/submissions/${submissionId}`] as const;
+};
 
-  }
-);}
-
-
-
-
-
-export const getGetSubmissionQueryKey = (submissionId: string,) => {
-    return [
-    `/submissions/${submissionId}`
-    ] as const;
-    }
-
-
-export const getGetSubmissionQueryOptions = <TData = Awaited<ReturnType<typeof getSubmission>>, TError = ErrorDto>(submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+export const getGetSubmissionQueryOptions = <
+  TData = Awaited<ReturnType<typeof getSubmission>>,
+  TError = ErrorDto,
+>(
+  submissionId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
 ) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
+  const queryKey =
+    queryOptions?.queryKey ?? getGetSubmissionQueryKey(submissionId);
 
-  const queryKey =  queryOptions?.queryKey ?? getGetSubmissionQueryKey(submissionId);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getSubmission>>> = ({
+    signal,
+  }) => getSubmission(submissionId, { signal, ...requestOptions });
 
+  return {
+    queryKey,
+    queryFn,
+    enabled: submissionId !== null && submissionId !== undefined,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getSubmission>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
+export type GetSubmissionQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getSubmission>>
+>;
+export type GetSubmissionQueryError = ErrorDto;
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSubmission>>> = ({ signal }) => getSubmission(submissionId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: submissionId !== null && submissionId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetSubmissionQueryResult = NonNullable<Awaited<ReturnType<typeof getSubmission>>>
-export type GetSubmissionQueryError = ErrorDto
-
-
-export function useGetSubmission<TData = Awaited<ReturnType<typeof getSubmission>>, TError = ErrorDto>(
- submissionId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>> & Pick<
+export function useGetSubmission<
+  TData = Awaited<ReturnType<typeof getSubmission>>,
+  TError = ErrorDto,
+>(
+  submissionId: string,
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getSubmission>>,
           TError,
           Awaited<ReturnType<typeof getSubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSubmission<TData = Awaited<ReturnType<typeof getSubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetSubmission<
+  TData = Awaited<ReturnType<typeof getSubmission>>,
+  TError = ErrorDto,
+>(
+  submissionId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getSubmission>>,
           TError,
           Awaited<ReturnType<typeof getSubmission>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSubmission<TData = Awaited<ReturnType<typeof getSubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetSubmission<
+  TData = Awaited<ReturnType<typeof getSubmission>>,
+  TError = ErrorDto,
+>(
+  submissionId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
 /**
  * @summary Get submission by ID
  */
 
-export function useGetSubmission<TData = Awaited<ReturnType<typeof getSubmission>>, TError = ErrorDto>(
- submissionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useGetSubmission<
+  TData = Awaited<ReturnType<typeof getSubmission>>,
+  TError = ErrorDto,
+>(
+  submissionId: string,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getSubmission>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetSubmissionQueryOptions(submissionId, options);
 
-  const queryOptions = getGetSubmissionQueryOptions(submissionId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-
-
-
-
-
-
 export type evaluateSubmissionResponse200 = {
-  data: EvaluateResponseDto
-  status: 200
-}
+  data: EvaluateResponseDto;
+  status: 200;
+};
 
 export type evaluateSubmissionResponse404 = {
-  data: ErrorDto
-  status: 404
-}
-
-export type evaluateSubmissionResponseSuccess = (evaluateSubmissionResponse200) & {
-  headers: Headers;
-};
-export type evaluateSubmissionResponseError = (evaluateSubmissionResponse404) & {
-  headers: Headers;
+  data: ErrorDto;
+  status: 404;
 };
 
-export type evaluateSubmissionResponse = (evaluateSubmissionResponseSuccess | evaluateSubmissionResponseError)
+export type evaluateSubmissionResponseSuccess =
+  evaluateSubmissionResponse200 & {
+    headers: Headers;
+  };
+export type evaluateSubmissionResponseError = evaluateSubmissionResponse404 & {
+  headers: Headers;
+};
 
-export const getEvaluateSubmissionUrl = (submissionId: string,) => {
+export type evaluateSubmissionResponse =
+  | evaluateSubmissionResponseSuccess
+  | evaluateSubmissionResponseError;
 
-
-
-
-  return `/submissions/${submissionId}/evaluate`
-}
+export const getEvaluateSubmissionUrl = (submissionId: string) => {
+  return `/submissions/${submissionId}/evaluate`;
+};
 
 /**
  * @summary Trigger evaluation for a submission
  */
-export const evaluateSubmission = async (submissionId: string, options?: RequestInit): Promise<evaluateSubmissionResponse> => {
+export const evaluateSubmission = async (
+  submissionId: string,
+  options?: RequestInit,
+): Promise<evaluateSubmissionResponse> => {
+  return customFetch<evaluateSubmissionResponse>(
+    getEvaluateSubmissionUrl(submissionId),
+    {
+      ...options,
+      method: 'POST',
+    },
+  );
+};
 
-  return customFetch<evaluateSubmissionResponse>(getEvaluateSubmissionUrl(submissionId),
-  {
-    ...options,
-    method: 'POST'
+export const getEvaluateSubmissionMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof evaluateSubmission>>,
+    TError,
+    { submissionId: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof evaluateSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  const mutationKey = ['evaluateSubmission'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
 
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof evaluateSubmission>>,
+    { submissionId: string }
+  > = (props) => {
+    const { submissionId } = props ?? {};
 
-  }
-);}
+    return evaluateSubmission(submissionId, requestOptions);
+  };
 
+  return { mutationFn, ...mutationOptions };
+};
 
+export type EvaluateSubmissionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof evaluateSubmission>>
+>;
 
+export type EvaluateSubmissionMutationError = ErrorDto;
 
-export const getEvaluateSubmissionMutationOptions = <TError = ErrorDto,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext> => {
-
-const mutationKey = ['evaluateSubmission'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof evaluateSubmission>>, {submissionId: string}> = (props) => {
-          const {submissionId} = props ?? {};
-
-          return  evaluateSubmission(submissionId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type EvaluateSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof evaluateSubmission>>>
-
-    export type EvaluateSubmissionMutationError = ErrorDto
-
-    /**
+/**
  * @summary Trigger evaluation for a submission
  */
-export const useEvaluateSubmission = <TError = ErrorDto,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof evaluateSubmission>>, TError,{submissionId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof evaluateSubmission>>,
-        TError,
-        {submissionId: string},
-        TContext
-      > => {
-      return useMutation(getEvaluateSubmissionMutationOptions(options), queryClient);
-    }
+export const useEvaluateSubmission = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof evaluateSubmission>>,
+      TError,
+      { submissionId: string },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof evaluateSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  return useMutation(
+    getEvaluateSubmissionMutationOptions(options),
+    queryClient,
+  );
+};

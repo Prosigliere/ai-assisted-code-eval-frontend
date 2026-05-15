@@ -1,4 +1,4 @@
-import { type LucideProps } from "lucide-react"
+import { type LucideProps } from 'lucide-react';
 import {
   Plus,
   X,
@@ -21,13 +21,13 @@ import {
   Check,
   Copy,
   Clock,
-} from "lucide-react"
+} from 'lucide-react';
 
 const iconMap = {
   plus: Plus,
   x: X,
-  "arrow-left": ArrowLeft,
-  "chevron-right": ChevronRight,
+  'arrow-left': ArrowLeft,
+  'chevron-right': ChevronRight,
   users: Users,
   github: GitBranch,
   monitor: Monitor,
@@ -45,17 +45,17 @@ const iconMap = {
   check: Check,
   copy: Copy,
   clock: Clock,
-} as const
+} as const;
 
-export type IconName = keyof typeof iconMap
+export type IconName = keyof typeof iconMap;
 
-interface IconProps extends Omit<LucideProps, "ref"> {
-  name: IconName
+interface IconProps extends Omit<LucideProps, 'ref'> {
+  name: IconName;
 }
 
 function Icon({ name, strokeWidth = 1.75, ...props }: IconProps) {
-  const LucideIcon = iconMap[name]
-  return <LucideIcon strokeWidth={strokeWidth} {...props} />
+  const LucideIcon = iconMap[name];
+  return <LucideIcon strokeWidth={strokeWidth} {...props} />;
 }
 
-export { Icon, iconMap }
+export { Icon, iconMap };

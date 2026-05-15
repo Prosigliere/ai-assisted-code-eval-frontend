@@ -3,15 +3,9 @@ import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { z } from 'zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import {
-  useCreateChallenge,
-  getListChallengesQueryKey,
-} from '@/api/generated';
+import { useCreateChallenge, getListChallengesQueryKey } from '@/api/generated';
 import type { CreateChallengeDto } from '@/api/generated';
-import {
-  DialogBody,
-  DialogFooter,
-} from '@/components/ui/dialog';
+import { DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -24,7 +18,10 @@ const schema = z.object({
   description: z.string(),
   specialty: z.string(),
   codeRepository: z.string().url('Must be a valid URL'),
-  referenceRepository: z.union([z.string().url('Must be a valid URL'), z.literal('')]),
+  referenceRepository: z.union([
+    z.string().url('Must be a valid URL'),
+    z.literal(''),
+  ]),
   reviewGuidelineFile: z.instanceof(File).nullable(),
 });
 
@@ -73,7 +70,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
       { data: dto },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries({
+          void queryClient.invalidateQueries({
             queryKey: getListChallengesQueryKey(),
           });
           toast.success('Challenge created');
@@ -89,7 +86,11 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      onSubmit={(e) => {
+        void handleSubmit(onSubmit)(e);
+      }}
+    >
       <DialogBody>
         <Field label="Name" error={errors.name?.message}>
           <Input
@@ -114,10 +115,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
           />
         </Field>
 
-        <Field
-          label="Code Repository"
-          error={errors.codeRepository?.message}
-        >
+        <Field label="Code Repository" error={errors.codeRepository?.message}>
           <Input
             placeholder="https://github.com/org/challenge-repo"
             {...register('codeRepository')}

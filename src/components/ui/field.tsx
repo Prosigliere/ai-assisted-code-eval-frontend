@@ -1,5 +1,5 @@
-import { Label } from "@/components/ui/label"
-import { cn } from "@/lib/utils"
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 function Field({
   label,
@@ -8,14 +8,14 @@ function Field({
   children,
   className,
 }: {
-  label: string
-  hint?: string
-  error?: string
-  children: React.ReactNode
-  className?: string
+  label: string;
+  hint?: string;
+  error?: string;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn('flex flex-col gap-1.5', className)}>
       <Label className="text-sm font-medium text-fg">{label}</Label>
       {children}
       {error ? (
@@ -24,7 +24,7 @@ function Field({
         <p className="text-xs text-fg-subtle">{hint}</p>
       ) : null}
     </div>
-  )
+  );
 }
 
-export { Field }
+export { Field };

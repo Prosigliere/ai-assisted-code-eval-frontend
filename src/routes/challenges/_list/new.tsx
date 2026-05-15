@@ -6,13 +6,13 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
-import { CreateChallengeForm } from '@/components/challenges/create-challenge-form';
+import { CreateChallengeForm } from './-components/create-challenge-form';
 
 function CreateChallengeDialog() {
   const navigate = useNavigate();
 
   const close = () => {
-    navigate({ to: '/challenges' });
+    void navigate({ to: '/challenges' });
   };
 
   return (
