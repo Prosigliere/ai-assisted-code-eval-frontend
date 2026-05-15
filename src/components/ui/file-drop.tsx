@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from "react"
-import { Icon } from "@/components/ui/icon"
-import { cn } from "@/lib/utils"
+import { useCallback, useRef, useState } from 'react';
+import { Icon } from '@/components/ui/icon';
+import { cn } from '@/lib/utils';
 
 function FileDrop({
   accept,
@@ -8,48 +8,48 @@ function FileDrop({
   value,
   className,
 }: {
-  accept?: string
-  onFile: (f: File) => void
-  value?: File | null
-  className?: string
+  accept?: string;
+  onFile: (f: File) => void;
+  value?: File | null;
+  className?: string;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [dragOver, setDragOver] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragOver, setDragOver] = useState(false);
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
-      e.preventDefault()
-      setDragOver(false)
-      const file = e.dataTransfer.files[0]
-      if (file) onFile(file)
+      e.preventDefault();
+      setDragOver(false);
+      const file = e.dataTransfer.files[0];
+      if (file) onFile(file);
     },
-    [onFile]
-  )
+    [onFile],
+  );
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0]
-      if (file) onFile(file)
+      const file = e.target.files?.[0];
+      if (file) onFile(file);
     },
-    [onFile]
-  )
+    [onFile],
+  );
 
   const handleClear = useCallback(() => {
-    if (inputRef.current) inputRef.current.value = ""
-    onFile(null as unknown as File)
-  }, [onFile])
+    if (inputRef.current) inputRef.current.value = '';
+    onFile(null as unknown as File);
+  }, [onFile]);
 
   return (
     <div
       className={cn(
-        "relative flex min-h-[80px] cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-border transition-colors",
-        dragOver && "border-primary-500 bg-primary-50",
-        !value && "hover:border-fg-faint",
-        className
+        'relative flex min-h-[80px] cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-border transition-colors',
+        dragOver && 'border-primary-500 bg-primary-50',
+        !value && 'hover:border-fg-faint',
+        className,
       )}
       onDragOver={(e) => {
-        e.preventDefault()
-        setDragOver(true)
+        e.preventDefault();
+        setDragOver(true);
       }}
       onDragLeave={() => setDragOver(false)}
       onDrop={handleDrop}
@@ -69,8 +69,8 @@ function FileDrop({
           <button
             type="button"
             onClick={(e) => {
-              e.stopPropagation()
-              handleClear()
+              e.stopPropagation();
+              handleClear();
             }}
             className="ml-1 rounded p-0.5 hover:bg-muted"
           >
@@ -81,12 +81,13 @@ function FileDrop({
         <div className="flex flex-col items-center gap-1 px-4 py-3 text-center text-sm text-fg-faint">
           <Icon name="upload" className="size-5" />
           <span>
-            Drop file here or <span className="text-primary-600 underline">browse</span>
+            Drop file here or{' '}
+            <span className="text-primary-600 underline">browse</span>
           </span>
         </div>
       )}
     </div>
-  )
+  );
 }
 
-export { FileDrop }
+export { FileDrop };

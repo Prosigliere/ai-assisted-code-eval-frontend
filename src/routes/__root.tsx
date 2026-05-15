@@ -53,8 +53,10 @@ function RootErrorComponent({ error }: { error: Error }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  component: Root,
-  notFoundComponent: NotFound,
-  errorComponent: RootErrorComponent as never,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    component: Root,
+    notFoundComponent: NotFound,
+    errorComponent: RootErrorComponent as never,
+  },
+);

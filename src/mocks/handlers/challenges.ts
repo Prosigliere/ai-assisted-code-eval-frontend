@@ -1,5 +1,10 @@
 import { http, HttpResponse } from 'msw';
-import type { ChallengeDetailDto, ChallengeDetailDtoReferenceRepository, ChallengeDetailDtoReviewGuidelineMd, CreateChallengeDto } from '../../api/generated';
+import type {
+  ChallengeDetailDto,
+  ChallengeDetailDtoReferenceRepository,
+  ChallengeDetailDtoReviewGuidelineMd,
+  CreateChallengeDto,
+} from '../../api/generated';
 import { apiUrl } from '../config';
 import { db, nextId, toChallengeListItem } from '../data/seed';
 
@@ -27,8 +32,10 @@ export const challengeHandlers = [
       description: body.description,
       specialty: body.specialty,
       codeRepository: body.codeRepository,
-      referenceRepository: (body.referenceRepository ?? null) as ChallengeDetailDtoReferenceRepository,
-      reviewGuidelineMd: (body.reviewGuidelineMd ?? null) as ChallengeDetailDtoReviewGuidelineMd,
+      referenceRepository: (body.referenceRepository ??
+        null) as ChallengeDetailDtoReferenceRepository,
+      reviewGuidelineMd: (body.reviewGuidelineMd ??
+        null) as ChallengeDetailDtoReviewGuidelineMd,
       candidateCount: 0,
       averageScore: null,
       createdAt: new Date().toISOString(),

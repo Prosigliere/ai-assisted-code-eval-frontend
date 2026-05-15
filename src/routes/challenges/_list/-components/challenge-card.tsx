@@ -13,7 +13,11 @@ import { Icon } from '@/components/ui/icon';
 
 function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
   return (
-    <Link to="/challenges/$challengeId" params={{ challengeId: challenge.id }} className="block">
+    <Link
+      to="/challenges/$challengeId"
+      params={{ challengeId: challenge.id }}
+      className="block"
+    >
       <Card className="h-full transition-shadow hover:shadow-md">
         <CardHeader>
           <div className="flex items-start justify-between gap-2">
