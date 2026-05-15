@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod/v4';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
@@ -41,7 +41,7 @@ function AddCandidateDialog() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: standardSchemaResolver(formSchema),
     defaultValues: {
       candidateName: '',
       submissionRepo: '',
@@ -83,7 +83,12 @@ function AddCandidateDialog() {
   }
 
   return (
-    <Dialog open onOpenChange={(open) => { if (!open) handleClose(); }}>
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add candidate</DialogTitle>
@@ -91,12 +96,13 @@ function AddCandidateDialog() {
             Submit a candidate's repository for AI-assisted code review.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form
+          onSubmit={(e) => {
+            void handleSubmit(onSubmit)(e);
+          }}
+        >
           <DialogBody>
-            <Field
-              label="Candidate name"
-              error={errors.candidateName?.message}
-            >
+            <Field label="Candidate name" error={errors.candidateName?.message}>
               <Input
                 placeholder="e.g. Jane Doe"
                 {...register('candidateName')}
@@ -115,11 +121,7 @@ function AddCandidateDialog() {
             </Field>
           </DialogBody>
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleClose}
-            >
+            <Button type="button" variant="outline" onClick={handleClose}>
               Cancel
             </Button>
             <Button
@@ -128,7 +130,7 @@ function AddCandidateDialog() {
               disabled={isSubmitting || createMutation.isPending}
             >
               {createMutation.isPending && <MiniSpinner />}
-              {createMutation.isPending ? 'Adding\u2026' : 'Add candidate'}
+              {createMutation.isPending ? 'Adding…' : 'Add candidate'}
             </Button>
           </DialogFooter>
         </form>

@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { getListChallengesQueryOptions } from '@/api/generated';
 import { RouteError } from '@/components/route-error';
+import { PageContainer } from '@/components/page-container';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardHeader, CardContent } from '@/components/ui/card';
 
@@ -34,7 +35,11 @@ function ChallengesLoadingSkeleton() {
 export const Route = createFileRoute('/challenges')({
   loader: ({ context }) =>
     context.queryClient.ensureQueryData(getListChallengesQueryOptions()),
-  component: () => <Outlet />,
+  component: () => (
+    <PageContainer>
+      <Outlet />
+    </PageContainer>
+  ),
   pendingComponent: ChallengesLoadingSkeleton,
   errorComponent: ({ error }) => (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
