@@ -77,7 +77,11 @@ function ChallengesListPage() {
             Manage technical challenges and review candidate submissions.
           </p>
         </div>
-        <Button variant="primary" render={<Link to="/challenges/new" />}>
+        <Button
+          variant="primary"
+          nativeButton={false}
+          render={<Link to="/challenges/new" />}
+        >
           <Icon name="plus" className="size-4" />
           Create challenge
         </Button>
