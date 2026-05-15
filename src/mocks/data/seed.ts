@@ -449,6 +449,23 @@ export const db: Database = {
   reports,
 };
 
+export function resetDb(): void {
+  db.users = structuredClone(users);
+  db.challenges = structuredClone(challenges);
+
+  db.submissions = new Map<string, SubmissionDto[]>();
+  for (const [key, value] of submissions) {
+    db.submissions.set(key, structuredClone(value));
+  }
+
+  db.reports = new Map<string, ReportDto>();
+  for (const [key, value] of reports) {
+    db.reports.set(key, structuredClone(value));
+  }
+
+  idCounter = 100;
+}
+
 // ─── Transform helpers ───────────────────────────────────────
 
 export const toChallengeListItem = (

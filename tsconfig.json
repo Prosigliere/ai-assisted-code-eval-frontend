@@ -19,6 +19,7 @@
     /* Linting */
     "paths": { "@/*": ["./src/*"] },
 
+    "types": ["vitest/globals"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,

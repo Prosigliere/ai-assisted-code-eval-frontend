@@ -12,3 +12,5 @@ vite.config.js
 
 # turbo daemon logs
 .turbo
+test-results/
+playwright-report/
