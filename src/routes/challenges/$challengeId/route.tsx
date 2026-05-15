@@ -10,6 +10,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ResourceChip } from '@/components/ui/resource-chip';
 import { Icon } from '@/components/ui/icon';
+import { Skeleton } from '@/components/ui/skeleton';
+import { RouteError } from '@/components/route-error';
 import { SubmissionsTable } from './-components/submissions-table';
 
 const searchSchema = z.object({
@@ -22,13 +24,39 @@ const searchSchema = z.object({
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
 });
 
+function ChallengeDetailSkeleton() {
+  return (
+    <>
+      <Skeleton className="mb-6 h-4 w-32" />
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-7 w-56" />
+            <Skeleton className="h-5 w-20 rounded-full" />
+          </div>
+          <Skeleton className="h-5 w-80" />
+        </div>
+      </div>
+      <div className="mb-8 flex gap-3">
+        <Skeleton className="h-8 w-36 rounded-md" />
+      </div>
+      <Skeleton className="mb-4 h-6 w-40" />
+      <div className="flex flex-col gap-2">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <Skeleton key={i} className="h-12 w-full" />
+        ))}
+      </div>
+    </>
+  );
+}
+
 function ChallengeDetailPage() {
   const { challengeId } = Route.useParams();
   const search = Route.useSearch();
   const result = useGetChallenge(challengeId);
   const challenge = result.data?.data as ChallengeDetailDto | undefined;
 
-  if (!challenge) return null;
+  if (!challenge) return <ChallengeDetailSkeleton />;
 
   const refRepo = challenge.referenceRepository as unknown as string | null;
   const reviewMd = challenge.reviewGuidelineMd as unknown as string | null;
@@ -109,4 +137,6 @@ export const Route = createFileRoute('/challenges/$challengeId')({
       ),
     ]),
   component: ChallengeDetailPage,
+  pendingComponent: ChallengeDetailSkeleton,
+  errorComponent: ({ error }) => <RouteError error={error} />,
 });

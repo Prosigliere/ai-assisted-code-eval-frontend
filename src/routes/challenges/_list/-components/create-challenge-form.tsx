@@ -105,6 +105,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
             placeholder="Describe the challenge..."
             rows={3}
             {...register('description')}
+            aria-invalid={!!errors.description}
           />
         </Field>
 
@@ -112,6 +113,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
           <Input
             placeholder="e.g. Frontend, Backend, Data"
             {...register('specialty')}
+            aria-invalid={!!errors.specialty}
           />
         </Field>
 
@@ -131,6 +133,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
           <Input
             placeholder="https://github.com/org/solution-repo"
             {...register('referenceRepository')}
+            aria-invalid={!!errors.referenceRepository}
           />
         </Field>
 
