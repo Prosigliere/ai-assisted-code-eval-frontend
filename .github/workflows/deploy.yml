@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+        name: Gate — tests must pass
+
+      - run: pnpm build
+        name: Build with deploy env
+        env:
+          VITE_MOCK: ${{ vars.DEPLOY_MOCK }}
+          VITE_API_BASE_URL: ${{ vars.API_BASE_URL }}
+
+      - name: Guard MSW worker present when mocking
+        if: ${{ vars.DEPLOY_MOCK == 'true' }}
+        run: test -f dist/mockServiceWorker.js
+
+      - name: Trigger Render deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
