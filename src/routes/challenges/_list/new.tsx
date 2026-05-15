@@ -12,7 +12,7 @@ function CreateChallengeDialog() {
   const navigate = useNavigate();
 
   const close = () => {
-    navigate({ to: '/challenges' });
+    void navigate({ to: '/challenges' });
   };
 
   return (
