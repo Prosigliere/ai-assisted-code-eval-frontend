@@ -1,0 +1,61 @@
+import { type LucideProps } from "lucide-react"
+import {
+  Plus,
+  X,
+  ArrowLeft,
+  ChevronRight,
+  Users,
+  GitBranch,
+  Monitor,
+  Book,
+  ExternalLink,
+  File,
+  Upload,
+  MoreHorizontal,
+  Eye,
+  Trash2,
+  RefreshCw,
+  Download,
+  Search,
+  Filter,
+  Check,
+  Copy,
+  Clock,
+} from "lucide-react"
+
+const iconMap = {
+  plus: Plus,
+  x: X,
+  "arrow-left": ArrowLeft,
+  "chevron-right": ChevronRight,
+  users: Users,
+  github: GitBranch,
+  monitor: Monitor,
+  book: Book,
+  external: ExternalLink,
+  file: File,
+  upload: Upload,
+  dots: MoreHorizontal,
+  eye: Eye,
+  trash: Trash2,
+  refresh: RefreshCw,
+  download: Download,
+  search: Search,
+  filter: Filter,
+  check: Check,
+  copy: Copy,
+  clock: Clock,
+} as const
+
+export type IconName = keyof typeof iconMap
+
+interface IconProps extends Omit<LucideProps, "ref"> {
+  name: IconName
+}
+
+function Icon({ name, strokeWidth = 1.75, ...props }: IconProps) {
+  const LucideIcon = iconMap[name]
+  return <LucideIcon strokeWidth={strokeWidth} {...props} />
+}
+
+export { Icon, iconMap }
