@@ -351,7 +351,7 @@ function ChallengeDetailPage() {
   const reviewMd = challenge.reviewGuidelineMd as unknown as string | null;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-8">
+    <>
       <Link
         to="/challenges"
         className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"
@@ -410,7 +410,7 @@ function ChallengeDetailPage() {
       <SubmissionsTable challengeId={challengeId} params={search} />
 
       <Outlet />
-    </div>
+    </>
   );
 }
 

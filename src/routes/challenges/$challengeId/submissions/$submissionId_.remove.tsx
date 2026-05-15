@@ -54,7 +54,7 @@ function RemoveCandidateConfirmation() {
 }
 
 export const Route = createFileRoute(
-  '/challenges/$challengeId/submissions/$submissionId/remove',
+  '/challenges/$challengeId/submissions/$submissionId_/remove',
 )({
   component: RemoveCandidateConfirmation,
 });
