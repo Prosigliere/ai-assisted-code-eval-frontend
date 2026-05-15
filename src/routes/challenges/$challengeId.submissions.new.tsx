@@ -128,7 +128,7 @@ function AddCandidateDialog() {
               disabled={isSubmitting || createMutation.isPending}
             >
               {createMutation.isPending && <MiniSpinner />}
-              {createMutation.isPending ? 'Adding…' : 'Add candidate'}
+              {createMutation.isPending ? 'Adding\u2026' : 'Add candidate'}
             </Button>
           </DialogFooter>
         </form>
