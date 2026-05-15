@@ -10,12 +10,12 @@ const toneVariantMap: Record<ScoreTone, "score-green" | "score-amber" | "score-r
   gray: "score-gray",
 }
 
-function getTone(value: number, scale: 10 | 100): ScoreTone {
-  const normalized = scale === 100 ? value : value * 10
-  if (normalized >= 70) return "green"
-  if (normalized >= 40) return "amber"
-  if (normalized > 0) return "red"
-  return "gray"
+function getTone(value: number | null | undefined, scale: 10 | 100 = 10): ScoreTone {
+  if (value == null) return "gray"
+  const normalized = scale === 100 ? value / 10 : value
+  if (normalized >= 8.0) return "green"
+  if (normalized >= 6.5) return "amber"
+  return "red"
 }
 
 function ScorePill({
@@ -23,14 +23,16 @@ function ScorePill({
   scale = 10,
   className,
 }: {
-  value: number
+  value: number | null | undefined
   scale?: 10 | 100
   className?: string
 }) {
   const tone = getTone(value, scale)
+  const label =
+    value == null ? "—" : scale === 100 ? String(value) : value.toFixed(1)
   return (
     <Badge variant={toneVariantMap[tone]} className={cn("tabular-nums", className)}>
-      {value}/{scale}
+      {label}
     </Badge>
   )
 }

@@ -18,7 +18,7 @@ function ResourceChip({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-2.5 py-1 text-xs font-medium text-fg-muted transition-colors hover:bg-subtle-bg hover:text-fg",
+        "inline-flex items-center gap-2 rounded-pill border border-border bg-card px-3.5 py-2 text-sm font-medium text-fg shadow-card transition-colors hover:bg-subtle-bg",
         className
       )}
     >

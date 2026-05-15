@@ -21,7 +21,7 @@ function Field({
       {error ? (
         <p className="text-xs text-status-failed-fg">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-fg-faint">{hint}</p>
+        <p className="text-xs text-fg-subtle">{hint}</p>
       ) : null}
     </div>
   )

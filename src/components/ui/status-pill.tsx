@@ -13,7 +13,7 @@ const statusVariantMap: Record<Status, "status-complete" | "status-progress" | "
 
 const statusLabels: Record<Status, string> = {
   complete: "Complete",
-  "in-progress": "In Progress",
+  "in-progress": "In progress",
   pending: "Pending",
   failed: "Failed",
 }

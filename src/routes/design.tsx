@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -137,19 +138,19 @@ function DesignShowcase() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm text-fg-muted w-20">Scale 10:</span>
-              <ScorePill value={9} scale={10} />
-              <ScorePill value={7} scale={10} />
-              <ScorePill value={5} scale={10} />
-              <ScorePill value={2} scale={10} />
-              <ScorePill value={0} scale={10} />
+              <ScorePill value={9.2} scale={10} />
+              <ScorePill value={8.0} scale={10} />
+              <ScorePill value={7.5} scale={10} />
+              <ScorePill value={5.8} scale={10} />
+              <ScorePill value={null} scale={10} />
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm text-fg-muted w-20">Scale 100:</span>
               <ScorePill value={92} scale={100} />
-              <ScorePill value={71} scale={100} />
-              <ScorePill value={45} scale={100} />
-              <ScorePill value={18} scale={100} />
-              <ScorePill value={0} scale={100} />
+              <ScorePill value={80} scale={100} />
+              <ScorePill value={65} scale={100} />
+              <ScorePill value={40} scale={100} />
+              <ScorePill value={null} scale={100} />
             </div>
           </div>
         </Section>
@@ -252,14 +253,14 @@ function DesignShowcase() {
                   Fill in the details to create a new code challenge.
                 </DialogDescription>
               </DialogHeader>
-              <div className="space-y-4 py-4">
+              <DialogBody>
                 <Field label="Title">
                   <Input placeholder="Challenge name" />
                 </Field>
                 <Field label="Description">
                   <Textarea placeholder="Describe the challenge requirements…" />
                 </Field>
-              </div>
+              </DialogBody>
               <DialogFooter>
                 <Button variant="secondary">Cancel</Button>
                 <Button variant="primary">Create</Button>
