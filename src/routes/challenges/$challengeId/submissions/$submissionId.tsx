@@ -7,7 +7,6 @@ import {
   getListChallengeSubmissionsQueryKey,
   useGetSubmission,
   useEvaluateSubmission,
-  type SubmissionDetailDto,
   type RubricScoresDto,
 } from '@/api/generated';
 import {
@@ -29,10 +28,11 @@ import {
 import { ResourceChip } from '@/components/ui/resource-chip';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Icon } from '@/components/ui/icon';
 import { scoreTone } from '@/lib/scoreTone';
 import { isTerminal, toPillStatus } from '@/lib/submission-status';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
-import { RefreshCw, Download } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const POLL_INTERVAL = 3_000;
 
@@ -44,24 +44,21 @@ const RUBRIC_LABELS: Record<keyof RubricScoresDto, string> = {
   problemSolving: 'Problem Solving',
 };
 
-type Tone = 'green' | 'amber' | 'red';
-
-function scoreToneForBar(value: number): Tone {
-  if (value >= 80) return 'green';
-  if (value >= 65) return 'amber';
-  return 'red';
+// Single source of thresholds is scoreTone(); Progress only accepts colored
+// tones, so a numeric rubric value (never null) maps gray -> red.
+function rubricTone(value: number): 'green' | 'amber' | 'red' {
+  const tone = scoreTone(value, 100);
+  return tone === 'gray' ? 'red' : tone;
 }
 
 function scoreToneColor(value: number | null): string {
-  if (value == null) return 'text-fg-faint';
-  const tone = scoreTone(value, 100);
   const map: Record<string, string> = {
     green: 'text-score-green-fg',
     amber: 'text-score-amber-fg',
     red: 'text-score-red-fg',
     gray: 'text-fg-faint',
   };
-  return map[tone] ?? 'text-fg-faint';
+  return map[scoreTone(value, 100)] ?? 'text-fg-faint';
 }
 
 function ReviewDrawer() {
@@ -69,24 +66,17 @@ function ReviewDrawer() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const isComplete = (s: SubmissionDetailDto) => isTerminal(s.status);
-
   const result = useGetSubmission(submissionId, {
     query: {
       refetchInterval: (query) => {
         const resp = query.state.data;
-        if (!resp || resp.status !== 200) return POLL_INTERVAL;
-        const sub = resp.data as SubmissionDetailDto;
-        if (isComplete(sub)) return false;
+        if (resp?.status === 200 && isTerminal(resp.data.status)) return false;
         return POLL_INTERVAL;
       },
     },
   });
 
-  const submission =
-    result.data && result.data.status === 200
-      ? (result.data.data as SubmissionDetailDto)
-      : undefined;
+  const submission = result.data?.status === 200 ? result.data.data : undefined;
 
   const evaluateMutation = useEvaluateSubmission();
 
@@ -119,13 +109,19 @@ function ReviewDrawer() {
   };
 
   const report = submission?.report ?? null;
-  const hasReport = submission != null && report != null && submission.status === 'complete';
+  const hasReport =
+    submission != null && report != null && submission.status === 'complete';
 
   return (
-    <Sheet open onOpenChange={(open) => { if (!open) handleClose(); }}>
+    <Sheet
+      open
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
       <SheetContent
         side="right"
-        className="w-[560px] sm:max-w-[560px] flex flex-col"
+        className="w-140 sm:max-w-140 flex flex-col"
         showCloseButton
       >
         {/* Header */}
@@ -135,7 +131,9 @@ function ReviewDrawer() {
             <>
               <SheetDescription>{submission.candidateName}</SheetDescription>
               <div className="mt-2 flex items-baseline gap-0.5 font-bold tracking-tight tabular-nums">
-                <span className={`text-hero leading-none ${scoreToneColor(submission.score)}`}>
+                <span
+                  className={`text-hero leading-none ${scoreToneColor(submission.score)}`}
+                >
                   {submission.score != null ? submission.score : '—'}
                 </span>
                 <span className="text-xl text-fg-faint">/100</span>
@@ -177,21 +175,21 @@ function ReviewDrawer() {
                     Rubric Scores
                   </h4>
                   <div className="flex flex-col gap-4">
-                    {(Object.keys(RUBRIC_LABELS) as (keyof RubricScoresDto)[]).map(
-                      (key) => {
-                        const value = report.rubricScore[key];
-                        return (
-                          <Progress
-                            key={key}
-                            value={value}
-                            tone={scoreToneForBar(value)}
-                          >
-                            <ProgressLabel>{RUBRIC_LABELS[key]}</ProgressLabel>
-                            <ProgressValue />
-                          </Progress>
-                        );
-                      },
-                    )}
+                    {(
+                      Object.keys(RUBRIC_LABELS) as (keyof RubricScoresDto)[]
+                    ).map((key) => {
+                      const value = report.rubricScore[key];
+                      return (
+                        <Progress
+                          key={key}
+                          value={value}
+                          tone={rubricTone(value)}
+                        >
+                          <ProgressLabel>{RUBRIC_LABELS[key]}</ProgressLabel>
+                          <ProgressValue />
+                        </Progress>
+                      );
+                    })}
                   </div>
                 </section>
 
@@ -201,7 +199,7 @@ function ReviewDrawer() {
                     <h4 className="text-xs font-semibold uppercase tracking-wide text-fg-faint mb-3">
                       Suggested Follow-up Questions
                     </h4>
-                    <ol className="flex flex-col gap-2.5 list-none p-0 m-0 counter-reset-[q]">
+                    <ol className="flex flex-col gap-2.5 list-none p-0 m-0">
                       {report.followUpQuestions.map((q, i) => (
                         <li
                           key={i}
@@ -224,7 +222,10 @@ function ReviewDrawer() {
                   </h4>
                   <ResourceChip
                     icon="github"
-                    label={truncateMiddle(stripProtocol(submission.submissionRepo), 45)}
+                    label={truncateMiddle(
+                      stripProtocol(submission.submissionRepo),
+                      45,
+                    )}
                     href={submission.submissionRepo}
                   />
                 </section>
@@ -259,14 +260,17 @@ function ReviewDrawer() {
             onClick={handleRerun}
             disabled={evaluateMutation.isPending}
           >
-            <RefreshCw
-              className={evaluateMutation.isPending ? 'animate-spin' : ''}
-              data-icon="inline-start"
+            <Icon
+              name="refresh"
+              className={cn(
+                'size-3.5',
+                evaluateMutation.isPending && 'animate-spin',
+              )}
             />
             Re-run review
           </Button>
           <Button variant="secondary" size="sm" onClick={handleExportPdf}>
-            <Download data-icon="inline-start" />
+            <Icon name="download" className="size-3.5" />
             Export PDF
           </Button>
         </SheetFooter>
