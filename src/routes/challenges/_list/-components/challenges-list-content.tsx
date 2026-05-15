@@ -1,6 +1,6 @@
 import type { ChallengeListItemDto } from '@/api/generated';
-import { ChallengeCard } from '@/components/challenges/challenge-card';
-import { ChallengesSkeletonGrid } from '@/components/challenges/challenges-skeleton-grid';
+import { ChallengeCard } from './challenge-card';
+import { ChallengesSkeletonGrid } from './challenges-skeleton-grid';
 import { Icon } from '@/components/ui/icon';
 
 function ChallengesListContent({
