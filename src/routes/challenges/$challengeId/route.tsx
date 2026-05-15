@@ -1,5 +1,10 @@
-import { createFileRoute, Link, Outlet, useNavigate } from '@tanstack/react-router';
-import { z } from 'zod/v4';
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useNavigate,
+} from '@tanstack/react-router';
+import { z } from 'zod';
 import {
   getGetChallengeQueryOptions,
   getListChallengeSubmissionsQueryOptions,
@@ -44,7 +49,10 @@ import {
 const searchSchema = z.object({
   limit: z.coerce.number().min(1).max(50).optional().default(10),
   offset: z.coerce.number().min(0).optional().default(0),
-  sortBy: z.enum(['createdAt', 'score', 'candidateName', 'status']).optional().default('createdAt'),
+  sortBy: z
+    .enum(['createdAt', 'score', 'candidateName', 'status'])
+    .optional()
+    .default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
 });
 
@@ -56,16 +64,20 @@ function formatDate(dateStr: string) {
   });
 }
 
-function SubmissionRowMenu({ submission, challengeId }: { submission: SubmissionDto; challengeId: string }) {
+function SubmissionRowMenu({
+  submission,
+  challengeId,
+}: {
+  submission: SubmissionDto;
+  challengeId: string;
+}) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const evaluateMutation = useEvaluateSubmission();
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon-xs" />}
-      >
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" />}>
         <Icon name="dots" className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -117,7 +129,13 @@ function SubmissionRowMenu({ submission, challengeId }: { submission: Submission
   );
 }
 
-function SubmissionsTable({ challengeId, params }: { challengeId: string; params: ListChallengeSubmissionsParams }) {
+function SubmissionsTable({
+  challengeId,
+  params,
+}: {
+  challengeId: string;
+  params: ListChallengeSubmissionsParams;
+}) {
   const navigate = useNavigate();
   const result = useListChallengeSubmissions(challengeId, params, {
     query: {
@@ -136,7 +154,8 @@ function SubmissionsTable({ challengeId, params }: { challengeId: string; params
   const currentOrder = params.sortOrder ?? 'desc';
 
   function handleSort(column: SubmissionSortBy) {
-    const nextOrder = currentSort === column && currentOrder === 'asc' ? 'desc' : 'asc';
+    const nextOrder =
+      currentSort === column && currentOrder === 'asc' ? 'desc' : 'asc';
     void navigate({
       to: '/challenges/$challengeId',
       params: { challengeId },
@@ -159,17 +178,29 @@ function SubmissionsTable({ challengeId, params }: { challengeId: string; params
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="cursor-pointer select-none" onClick={() => handleSort('candidateName')}>
+            <TableHead
+              className="cursor-pointer select-none"
+              onClick={() => handleSort('candidateName')}
+            >
               Candidate{sortIndicator('candidateName')}
             </TableHead>
             <TableHead>Submission repo</TableHead>
-            <TableHead className="cursor-pointer select-none" onClick={() => handleSort('score')}>
+            <TableHead
+              className="cursor-pointer select-none"
+              onClick={() => handleSort('score')}
+            >
               Score{sortIndicator('score')}
             </TableHead>
-            <TableHead className="cursor-pointer select-none" onClick={() => handleSort('status')}>
+            <TableHead
+              className="cursor-pointer select-none"
+              onClick={() => handleSort('status')}
+            >
               Status{sortIndicator('status')}
             </TableHead>
-            <TableHead className="cursor-pointer select-none" onClick={() => handleSort('createdAt')}>
+            <TableHead
+              className="cursor-pointer select-none"
+              onClick={() => handleSort('createdAt')}
+            >
               Submitted{sortIndicator('createdAt')}
             </TableHead>
             <TableHead />
@@ -203,7 +234,9 @@ function SubmissionsTable({ challengeId, params }: { challengeId: string; params
                         {getInitials(sub.candidateName)}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="font-medium text-fg">{sub.candidateName}</span>
+                    <span className="font-medium text-fg">
+                      {sub.candidateName}
+                    </span>
                   </div>
                 </TableCell>
                 <TableCell>
@@ -244,14 +277,20 @@ function SubmissionsTable({ challengeId, params }: { challengeId: string; params
                   )}
                 </TableCell>
                 <TableCell onClick={(e) => e.stopPropagation()}>
-                  <SubmissionRowMenu submission={sub} challengeId={challengeId} />
+                  <SubmissionRowMenu
+                    submission={sub}
+                    challengeId={challengeId}
+                  />
                 </TableCell>
               </TableRow>
             );
           })}
           {submissions.length === 0 && (
             <TableRow>
-              <TableCell colSpan={7} className="text-center text-fg-subtle py-12">
+              <TableCell
+                colSpan={7}
+                className="text-center text-fg-subtle py-12"
+              >
                 No submissions yet
               </TableCell>
             </TableRow>
@@ -345,11 +384,7 @@ function ChallengeDetailPage() {
           />
         )}
         {reviewMd && (
-          <ResourceChip
-            icon="book"
-            label="Review guideline"
-            href={reviewMd}
-          />
+          <ResourceChip icon="book" label="Review guideline" href={reviewMd} />
         )}
       </div>
 

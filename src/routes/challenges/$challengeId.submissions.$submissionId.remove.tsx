@@ -28,13 +28,18 @@ function RemoveCandidateConfirmation() {
   }
 
   return (
-    <AlertDialog open onOpenChange={(open) => { if (!open) handleClose(); }}>
+    <AlertDialog
+      open
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Remove candidate</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to remove this candidate? This action cannot be
-            undone.
+            Are you sure you want to remove this candidate? This action cannot
+            be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
