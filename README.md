@@ -53,21 +53,6 @@ ORVAL_SPEC=https://backend.example.com/api-json pnpm api:generate
 ORVAL_SPEC=./path/to/other.yaml pnpm api:generate
 ```
 
-## Backend API Gaps
-
-The frontend is built against the OpenAPI spec in `openapi/spec.yaml`. The
-following features are wired in the UI but **not yet available** on the backend:
-
-| Feature | Frontend status | Backend requirement |
-|---|---|---|
-| **Delete submission** | Confirmation dialog shows `toast.info` stub | `DELETE /challenges/:id/submissions/:subId` endpoint |
-| **Export PDF** | Button triggers `toast.info` stub | `GET /submissions/:id/report/pdf` or equivalent |
-| **Update challenge** | No UI yet | `PATCH /challenges/:id` endpoint |
-| **Delete challenge** | No UI yet | `DELETE /challenges/:id` endpoint |
-| **Authentication / RBAC** | Not implemented | Auth middleware + user session endpoints |
-| **Pagination metadata** | Frontend reads `total` from response | Backend must return `{ items, total }` shape |
-| **WebSocket / SSE for eval progress** | Uses polling (`refetchInterval`) | Real-time push would replace polling |
-
 ## Tests
 
 ```bash
