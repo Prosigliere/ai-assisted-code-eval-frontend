@@ -23,8 +23,10 @@ export type Database = {
 
 // The backend spec defines referenceRepository/reviewGuidelineMd as type: object
 // but they are actually strings at runtime. Cast to satisfy the generated types.
-const asRefRepo = (v: string): ChallengeDetailDtoReferenceRepository => v as unknown as ChallengeDetailDtoReferenceRepository;
-const asGuideline = (v: string): ChallengeDetailDtoReviewGuidelineMd => v as unknown as ChallengeDetailDtoReviewGuidelineMd;
+const asRefRepo = (v: string): ChallengeDetailDtoReferenceRepository =>
+  v as unknown as ChallengeDetailDtoReferenceRepository;
+const asGuideline = (v: string): ChallengeDetailDtoReviewGuidelineMd =>
+  v as unknown as ChallengeDetailDtoReviewGuidelineMd;
 
 // ─── Users ───────────────────────────────────────────────────
 
@@ -48,11 +50,13 @@ const challenges: ChallengeDetailDto[] = [
     description:
       'Fix rendering bugs and add a filter feature to a React + TypeScript dashboard.',
     specialty: 'Frontend',
-    codeRepository:
-      'https://github.com/prosigliere/challenge-frontend-senior',
+    codeRepository: 'https://github.com/prosigliere/challenge-frontend-senior',
     referenceRepository: asRefRepo(
-      'https://github.com/prosigliere/solution-frontend-senior'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check component structure\n- Verify TypeScript usage'),
+      'https://github.com/prosigliere/solution-frontend-senior',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check component structure\n- Verify TypeScript usage',
+    ),
     candidateCount: 3,
     averageScore: 76.0,
     createdAt: '2026-04-01T10:00:00Z',
@@ -64,8 +68,12 @@ const challenges: ChallengeDetailDto[] = [
       'Build a REST API with authentication and rate limiting using Node.js.',
     specialty: 'Backend',
     codeRepository: 'https://github.com/prosigliere/challenge-backend',
-    referenceRepository: asRefRepo('https://github.com/prosigliere/solution-backend'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check REST conventions\n- Verify error handling'),
+    referenceRepository: asRefRepo(
+      'https://github.com/prosigliere/solution-backend',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check REST conventions\n- Verify error handling',
+    ),
     candidateCount: 2,
     averageScore: 66.5,
     createdAt: '2026-04-02T10:00:00Z',
@@ -77,8 +85,12 @@ const challenges: ChallengeDetailDto[] = [
       'Design and implement an ETL pipeline for processing large CSV datasets.',
     specialty: 'Data',
     codeRepository: 'https://github.com/prosigliere/challenge-data',
-    referenceRepository: asRefRepo('https://github.com/prosigliere/solution-data'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check pipeline design\n- Verify data validation'),
+    referenceRepository: asRefRepo(
+      'https://github.com/prosigliere/solution-data',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check pipeline design\n- Verify data validation',
+    ),
     candidateCount: 2,
     averageScore: 81.0,
     createdAt: '2026-04-03T10:00:00Z',
@@ -90,8 +102,12 @@ const challenges: ChallengeDetailDto[] = [
       'Create a cross-platform mobile app with offline-first architecture.',
     specialty: 'Mobile',
     codeRepository: 'https://github.com/prosigliere/challenge-mobile',
-    referenceRepository: asRefRepo('https://github.com/prosigliere/solution-mobile'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check offline support\n- Verify cross-platform compatibility'),
+    referenceRepository: asRefRepo(
+      'https://github.com/prosigliere/solution-mobile',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check offline support\n- Verify cross-platform compatibility',
+    ),
     candidateCount: 2,
     averageScore: null,
     createdAt: '2026-04-04T10:00:00Z',
@@ -103,8 +119,12 @@ const challenges: ChallengeDetailDto[] = [
       'Set up CI/CD pipeline with Docker and Kubernetes deployment manifests.',
     specialty: 'Infra',
     codeRepository: 'https://github.com/prosigliere/challenge-infra',
-    referenceRepository: asRefRepo('https://github.com/prosigliere/solution-infra'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check Docker best practices\n- Verify K8s manifests'),
+    referenceRepository: asRefRepo(
+      'https://github.com/prosigliere/solution-infra',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check Docker best practices\n- Verify K8s manifests',
+    ),
     candidateCount: 2,
     averageScore: 78.0,
     createdAt: '2026-04-05T10:00:00Z',
@@ -116,8 +136,12 @@ const challenges: ChallengeDetailDto[] = [
       'Build a real-time chat application with WebSocket support and message persistence.',
     specialty: 'Full-stack',
     codeRepository: 'https://github.com/prosigliere/challenge-fullstack',
-    referenceRepository: asRefRepo('https://github.com/prosigliere/solution-fullstack'),
-    reviewGuidelineMd: asGuideline('## Review Guidelines\n\n- Check WebSocket implementation\n- Verify message persistence'),
+    referenceRepository: asRefRepo(
+      'https://github.com/prosigliere/solution-fullstack',
+    ),
+    reviewGuidelineMd: asGuideline(
+      '## Review Guidelines\n\n- Check WebSocket implementation\n- Verify message persistence',
+    ),
     candidateCount: 3,
     averageScore: 85.0,
     createdAt: '2026-04-06T10:00:00Z',
@@ -134,7 +158,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u1',
         candidateName: 'John Smith',
         submissionRepo: 'https://github.com/jsmith/prosigliere-frontend',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 89,
         createdAt: '2026-04-14T09:00:00Z',
       },
@@ -142,7 +166,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u2',
         candidateName: 'Emily Chen',
         submissionRepo: 'https://github.com/echen/prosigliere-frontend',
-        status: 'in_progress' as SubmissionStatus,
+        status: 'in_progress',
         score: null,
         createdAt: '2026-04-14T10:00:00Z',
       },
@@ -150,7 +174,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u3',
         candidateName: 'David Kim',
         submissionRepo: 'https://github.com/dkim/prosigliere-frontend',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 92,
         createdAt: '2026-04-14T11:00:00Z',
       },
@@ -163,7 +187,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u4',
         candidateName: 'Sofia Rossi',
         submissionRepo: 'https://github.com/srossi/prosigliere-backend',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 58,
         createdAt: '2026-04-15T09:00:00Z',
       },
@@ -171,7 +195,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u5',
         candidateName: 'James Wilson',
         submissionRepo: 'https://github.com/jwilson/prosigliere-backend',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 75,
         createdAt: '2026-04-15T10:00:00Z',
       },
@@ -184,7 +208,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u6',
         candidateName: 'Aisha Patel',
         submissionRepo: 'https://github.com/apatel/prosigliere-data',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 81,
         createdAt: '2026-04-16T09:00:00Z',
       },
@@ -192,7 +216,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u7',
         candidateName: 'Marcus Brown',
         submissionRepo: 'https://github.com/mbrown/prosigliere-data',
-        status: 'pending' as SubmissionStatus,
+        status: 'pending',
         score: null,
         createdAt: '2026-04-16T10:00:00Z',
       },
@@ -205,7 +229,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u8',
         candidateName: 'Lena Müller',
         submissionRepo: 'https://github.com/lmuller/prosigliere-mobile',
-        status: 'in_progress' as SubmissionStatus,
+        status: 'in_progress',
         score: null,
         createdAt: '2026-04-17T09:00:00Z',
       },
@@ -213,7 +237,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u9',
         candidateName: 'Carlos Garcia',
         submissionRepo: 'https://github.com/cgarcia/prosigliere-mobile',
-        status: 'pending' as SubmissionStatus,
+        status: 'pending',
         score: null,
         createdAt: '2026-04-17T10:00:00Z',
       },
@@ -226,7 +250,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u10',
         candidateName: 'Yuki Tanaka',
         submissionRepo: 'https://github.com/ytanaka/prosigliere-infra',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 78,
         createdAt: '2026-04-18T09:00:00Z',
       },
@@ -234,7 +258,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u11',
         candidateName: 'Olivia Martinez',
         submissionRepo: 'https://github.com/omartinez/prosigliere-infra',
-        status: 'pending' as SubmissionStatus,
+        status: 'pending',
         score: null,
         createdAt: '2026-04-18T10:00:00Z',
       },
@@ -247,7 +271,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u12',
         candidateName: 'Daniel Lee',
         submissionRepo: 'https://github.com/dlee/prosigliere-fullstack',
-        status: 'complete' as SubmissionStatus,
+        status: 'complete',
         score: 85,
         createdAt: '2026-04-19T09:00:00Z',
       },
@@ -255,7 +279,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u13',
         candidateName: 'Anna Kowalski',
         submissionRepo: 'https://github.com/akowalski/prosigliere-fullstack',
-        status: 'pending' as SubmissionStatus,
+        status: 'pending',
         score: null,
         createdAt: '2026-04-19T10:00:00Z',
       },
@@ -263,7 +287,7 @@ const submissions = new Map<string, SubmissionDto[]>([
         id: 's-u14',
         candidateName: "Ryan O'Brien",
         submissionRepo: 'https://github.com/robrien/prosigliere-fullstack',
-        status: 'pending' as SubmissionStatus,
+        status: 'pending',
         score: null,
         createdAt: '2026-04-19T11:00:00Z',
       },
@@ -427,7 +451,9 @@ export const db: Database = {
 
 // ─── Transform helpers ───────────────────────────────────────
 
-export const toChallengeListItem = (c: ChallengeDetailDto): ChallengeListItemDto => ({
+export const toChallengeListItem = (
+  c: ChallengeDetailDto,
+): ChallengeListItemDto => ({
   id: c.id,
   name: c.name,
   description: c.description,
@@ -446,7 +472,9 @@ export const toSubmissionDetail = (s: SubmissionDto): SubmissionDetailDto => ({
 let idCounter = 100;
 export const nextId = (prefix: string) => `${prefix}-${++idCounter}`;
 
-export const findSubmissionById = (submissionId: string): { submission: SubmissionDto; challengeId: string } | undefined => {
+export const findSubmissionById = (
+  submissionId: string,
+): { submission: SubmissionDto; challengeId: string } | undefined => {
   for (const [challengeId, subs] of db.submissions) {
     const submission = subs.find((s) => s.id === submissionId);
     if (submission) return { submission, challengeId };
@@ -476,22 +504,34 @@ export const generateReport = (_submissionId: string): ReportDto => {
   };
 };
 
-export const triggerEvaluation = (submissionId: string): EvaluateResponseDto => {
+export const triggerEvaluation = (
+  submissionId: string,
+): EvaluateResponseDto => {
   const found = findSubmissionById(submissionId);
-  if (!found) return { status: 'error' as EvaluateResponseDto['status'], message: 'Submission not found' };
+  if (!found)
+    return {
+      status: 'error',
+      message: 'Submission not found',
+    };
 
   const { submission } = found;
 
   if (submission.status === ('in_progress' as SubmissionStatus)) {
-    return { status: 'error' as EvaluateResponseDto['status'], message: 'Evaluation already in progress' };
+    return {
+      status: 'error',
+      message: 'Evaluation already in progress',
+    };
   }
 
-  submission.status = 'in_progress' as SubmissionStatus;
+  submission.status = 'in_progress';
   submission.score = null;
 
   setTimeout(() => {
     const result = findSubmissionById(submissionId);
-    if (result && result.submission.status === ('in_progress' as SubmissionStatus)) {
+    if (
+      result &&
+      result.submission.status === ('in_progress' as SubmissionStatus)
+    ) {
       const report = generateReport(submissionId);
       db.reports.set(submissionId, report);
 
@@ -503,10 +543,13 @@ export const triggerEvaluation = (submissionId: string): EvaluateResponseDto => 
           report.rubricScore.problemSolving) /
         5;
 
-      result.submission.status = 'complete' as SubmissionStatus;
+      result.submission.status = 'complete';
       result.submission.score = Math.round(avg);
     }
   }, 3000);
 
-  return { status: 'started' as EvaluateResponseDto['status'], message: 'Evaluation started successfully' };
+  return {
+    status: 'started',
+    message: 'Evaluation started successfully',
+  };
 };
