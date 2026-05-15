@@ -21,6 +21,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
+import { MiniSpinner } from '@/components/ui/mini-spinner';
 
 const formSchema = z.object({
   candidateName: z.string().min(1, 'Candidate name is required'),
@@ -99,6 +100,7 @@ function AddCandidateDialog() {
               <Input
                 placeholder="e.g. Jane Doe"
                 {...register('candidateName')}
+                aria-invalid={!!errors.candidateName}
               />
             </Field>
             <Field
@@ -108,6 +110,7 @@ function AddCandidateDialog() {
               <Input
                 placeholder="https://github.com/user/repo"
                 {...register('submissionRepo')}
+                aria-invalid={!!errors.submissionRepo}
               />
             </Field>
           </DialogBody>
@@ -124,6 +127,7 @@ function AddCandidateDialog() {
               variant="primary"
               disabled={isSubmitting || createMutation.isPending}
             >
+              {createMutation.isPending && <MiniSpinner />}
               {createMutation.isPending ? 'Adding…' : 'Add candidate'}
             </Button>
           </DialogFooter>

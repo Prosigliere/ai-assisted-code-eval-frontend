@@ -275,6 +275,22 @@ function ReviewDrawer() {
   );
 }
 
+function ReviewDrawerError({ error }: { error: Error }) {
+  return (
+    <Sheet open>
+      <SheetContent side="right" className="w-[560px] sm:max-w-[560px] flex flex-col" showCloseButton>
+        <SheetHeader className="gap-1 p-[--spacing-drawer] pb-0">
+          <SheetTitle>Review</SheetTitle>
+          <SheetDescription>Unable to load submission</SheetDescription>
+        </SheetHeader>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+          <p className="text-sm text-destructive">{error.message || 'An unexpected error occurred.'}</p>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
 export const Route = createFileRoute(
   '/challenges/$challengeId/submissions/$submissionId',
 )({
@@ -283,4 +299,5 @@ export const Route = createFileRoute(
       getGetSubmissionQueryOptions(params.submissionId),
     ),
   component: ReviewDrawer,
+  errorComponent: ({ error }) => <ReviewDrawerError error={error as Error} />,
 });

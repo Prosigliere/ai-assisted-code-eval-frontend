@@ -129,6 +129,7 @@ function CreateChallengeDialog() {
                 placeholder="Describe the challenge..."
                 rows={3}
                 {...register('description')}
+                aria-invalid={!!errors.description}
               />
             </Field>
 
@@ -136,6 +137,7 @@ function CreateChallengeDialog() {
               <Input
                 placeholder="e.g. Frontend, Backend, Data"
                 {...register('specialty')}
+                aria-invalid={!!errors.specialty}
               />
             </Field>
 
@@ -158,6 +160,7 @@ function CreateChallengeDialog() {
               <Input
                 placeholder="https://github.com/org/solution-repo"
                 {...register('referenceRepository')}
+                aria-invalid={!!errors.referenceRepository}
               />
             </Field>
 

@@ -16,6 +16,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { pollWhilePending } from '@/lib/usePollWhilePending';
 import { toPillStatus } from '@/lib/submission-status';
+import { formatDate } from '@/lib/format';
+import { RouteError } from '@/components/route-error';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
 import { Button } from '@/components/ui/button';
@@ -25,6 +27,7 @@ import { ScorePill } from '@/components/ui/score-pill';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Icon } from '@/components/ui/icon';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -47,14 +50,6 @@ const searchSchema = z.object({
   sortBy: z.enum(['createdAt', 'score', 'candidateName', 'status']).optional().default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
 });
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
 
 function SubmissionRowMenu({ submission, challengeId }: { submission: SubmissionDto; challengeId: string }) {
   const queryClient = useQueryClient();
@@ -300,13 +295,39 @@ function SubmissionsTable({ challengeId, params }: { challengeId: string; params
   );
 }
 
+function ChallengeDetailSkeleton() {
+  return (
+    <div className="mx-auto max-w-5xl px-6 py-8">
+      <Skeleton className="mb-6 h-4 w-32" />
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-7 w-56" />
+            <Skeleton className="h-5 w-20 rounded-full" />
+          </div>
+          <Skeleton className="h-5 w-80" />
+        </div>
+      </div>
+      <div className="mb-8 flex gap-3">
+        <Skeleton className="h-8 w-36 rounded-md" />
+      </div>
+      <Skeleton className="mb-4 h-6 w-40" />
+      <div className="flex flex-col gap-2">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <Skeleton key={i} className="h-12 w-full" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ChallengeDetailPage() {
   const { challengeId } = Route.useParams();
   const search = Route.useSearch();
   const result = useGetChallenge(challengeId);
   const challenge = result.data?.data as ChallengeDetailDto | undefined;
 
-  if (!challenge) return null;
+  if (!challenge) return <ChallengeDetailSkeleton />;
 
   const refRepo = challenge.referenceRepository as unknown as string | null;
   const reviewMd = challenge.reviewGuidelineMd as unknown as string | null;
@@ -391,4 +412,10 @@ export const Route = createFileRoute('/challenges/$challengeId')({
       ),
     ]),
   component: ChallengeDetailPage,
+  pendingComponent: ChallengeDetailSkeleton,
+  errorComponent: ({ error }) => (
+    <div className="mx-auto max-w-5xl px-6 py-8">
+      <RouteError error={error as Error} />
+    </div>
+  ),
 });
