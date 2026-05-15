@@ -17,6 +17,8 @@ import {
 import { Icon } from '@/components/ui/icon';
 import { RouteError } from '@/components/route-error';
 import { isTerminal } from '@/lib/submission-status';
+import { useRouteModal } from '@/lib/useRouteModal';
+import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ReviewHeader } from './-components/review-header';
 import { ReviewBody } from './-components/review-body';
 import { ReviewFooter } from './-components/review-footer';
@@ -24,7 +26,7 @@ import { ReviewFooter } from './-components/review-footer';
 const POLL_INTERVAL = 3_000;
 
 const DRAWER_CONTENT_CLASS =
-  'flex w-140! max-w-140! flex-col gap-0 border-0! p-0 shadow-drawer';
+  'flex w-full! max-w-full! sm:w-140! sm:max-w-140! flex-col gap-0 border-0! p-0 shadow-drawer';
 
 function ReviewDrawer() {
   const { challengeId, submissionId } = Route.useParams();
@@ -43,11 +45,15 @@ function ReviewDrawer() {
 
   const submission = result.data?.status === 200 ? result.data.data : undefined;
 
+  useDocumentTitle(
+    submission ? `Review: ${submission.candidateName}` : 'Review',
+  );
+
   const evaluateMutation = useEvaluateSubmission();
 
-  const handleClose = () => {
+  const modal = useRouteModal(() => {
     void navigate({ to: '/challenges/$challengeId', params: { challengeId } });
-  };
+  });
 
   const handleRerun = () => {
     evaluateMutation.mutate(
@@ -74,19 +80,14 @@ function ReviewDrawer() {
   };
 
   return (
-    <Sheet
-      open
-      onOpenChange={(open) => {
-        if (!open) handleClose();
-      }}
-    >
+    <Sheet {...modal.rootProps}>
       <SheetContent
         side="right"
         showCloseButton={false}
         className={DRAWER_CONTENT_CLASS}
       >
-        <ReviewHeader submission={submission} onClose={handleClose} />
-        <div className="min-h-0 flex-1 overflow-y-auto px-8 pt-6 pb-7">
+        <ReviewHeader submission={submission} onClose={modal.close} />
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-6 pb-7 sm:px-8">
           <ReviewBody submission={submission} />
         </div>
         <ReviewFooter
@@ -103,28 +104,23 @@ function ReviewDrawerError({ error }: { error: Error }) {
   const { challengeId } = Route.useParams();
   const navigate = useNavigate();
 
-  const handleClose = () => {
+  const modal = useRouteModal(() => {
     void navigate({ to: '/challenges/$challengeId', params: { challengeId } });
-  };
+  });
 
   return (
-    <Sheet
-      open
-      onOpenChange={(open) => {
-        if (!open) handleClose();
-      }}
-    >
+    <Sheet {...modal.rootProps}>
       <SheetContent
         side="right"
         showCloseButton={false}
         className={DRAWER_CONTENT_CLASS}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border-soft px-8 pt-7 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-border-soft px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
           <div>
             <span className="mb-1.5 block text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
               Review
             </span>
-            <SheetTitle className="text-3xl font-semibold leading-normal tracking-[-0.22px] text-fg">
+            <SheetTitle className="text-2xl font-semibold leading-normal tracking-[-0.22px] text-fg sm:text-3xl">
               Unable to load submission
             </SheetTitle>
             <SheetDescription className="sr-only">
@@ -134,13 +130,13 @@ function ReviewDrawerError({ error }: { error: Error }) {
           <button
             type="button"
             aria-label="Close"
-            onClick={handleClose}
+            onClick={modal.close}
             className="flex size-8 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-subtle-bg hover:text-fg"
           >
             <Icon name="x" className="size-4.5" />
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 items-center overflow-y-auto px-8">
+        <div className="flex min-h-0 flex-1 items-center overflow-y-auto px-5 sm:px-8">
           <RouteError error={error} />
         </div>
       </SheetContent>

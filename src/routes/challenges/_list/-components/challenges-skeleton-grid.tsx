@@ -3,7 +3,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 function ChallengesSkeletonGrid() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      role="status"
+      aria-busy="true"
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <span className="sr-only">Loading challenges…</span>
       {Array.from({ length: 6 }).map((_, i) => (
         <Card key={i} className="h-full">
           <CardHeader>

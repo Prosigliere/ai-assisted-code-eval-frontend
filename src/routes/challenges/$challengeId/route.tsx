@@ -12,6 +12,7 @@ import { ResourceChip } from '@/components/ui/resource-chip';
 import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RouteError } from '@/components/route-error';
+import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { SubmissionsTable } from './-components/submissions-table';
 
 const searchSchema = z.object({
@@ -26,7 +27,8 @@ const searchSchema = z.object({
 
 function ChallengeDetailSkeleton() {
   return (
-    <>
+    <div role="status" aria-busy="true">
+      <span className="sr-only">Loading challenge…</span>
       <Skeleton className="mb-6 h-4 w-32" />
       <div className="mb-6 flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
@@ -46,7 +48,7 @@ function ChallengeDetailSkeleton() {
           <Skeleton key={i} className="h-12 w-full" />
         ))}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -55,6 +57,8 @@ function ChallengeDetailPage() {
   const search = Route.useSearch();
   const result = useGetChallenge(challengeId);
   const challenge = result.data?.data as ChallengeDetailDto | undefined;
+
+  useDocumentTitle(challenge?.name);
 
   if (!challenge) return <ChallengeDetailSkeleton />;
 
@@ -73,7 +77,7 @@ function ChallengeDetailPage() {
 
       <div className="mb-6 flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-semibold text-fg">{challenge.name}</h1>
             <Badge variant="secondary">{challenge.specialty}</Badge>
           </div>
@@ -99,7 +103,7 @@ function ChallengeDetailPage() {
         )}
       </div>
 
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-fg">
           Candidates · {challenge.candidateCount}
         </h2>

@@ -12,12 +12,12 @@ interface ReviewHeaderProps {
 
 export function ReviewHeader({ submission, onClose }: ReviewHeaderProps) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-border-soft px-8 pt-7 pb-5">
-      <div>
+    <div className="flex items-start justify-between gap-4 border-b border-border-soft px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
+      <div className="min-w-0">
         <span className="mb-1.5 block text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
           Review
         </span>
-        <SheetTitle className="text-3xl font-semibold leading-normal tracking-[-0.22px] text-fg">
+        <SheetTitle className="text-2xl font-semibold leading-normal tracking-[-0.22px] text-fg sm:text-3xl">
           {submission ? (
             submission.candidateName
           ) : (
@@ -28,7 +28,7 @@ export function ReviewHeader({ submission, onClose }: ReviewHeaderProps) {
           AI-assisted review details for this submission.
         </SheetDescription>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {submission && submission.score != null && (
           <div
             className={cn(
@@ -36,10 +36,21 @@ export function ReviewHeader({ submission, onClose }: ReviewHeaderProps) {
               scoreToneColor(submission.score),
             )}
           >
-            <span className="text-hero leading-11">
+            <span className="sr-only">
+              Overall score {(submission.score / 10).toFixed(1)} out of 10
+            </span>
+            <span
+              aria-hidden="true"
+              className="text-display leading-none sm:text-hero sm:leading-11"
+            >
               {(submission.score / 10).toFixed(1)}
             </span>
-            <span className="text-xl leading-normal text-fg-faint">/10</span>
+            <span
+              aria-hidden="true"
+              className="text-base leading-normal text-fg-subtle sm:text-xl"
+            >
+              /10
+            </span>
           </div>
         )}
         <button

@@ -36,12 +36,17 @@ function ScorePill({
   const tone = getTone(value, scale);
   const label =
     value == null ? '—' : scale === 100 ? String(value) : value.toFixed(1);
+  const srLabel =
+    value == null
+      ? 'No score yet'
+      : `Score ${(scale === 100 ? value / 10 : value).toFixed(1)} out of 10`;
   return (
     <Badge
       variant={toneVariantMap[tone]}
       className={cn('tabular-nums', className)}
     >
-      {label}
+      <span className="sr-only">{srLabel}</span>
+      <span aria-hidden="true">{label}</span>
     </Badge>
   );
 }

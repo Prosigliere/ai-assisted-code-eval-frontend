@@ -7,21 +7,17 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { CreateChallengeForm } from './-components/create-challenge-form';
+import { useRouteModal } from '@/lib/useRouteModal';
 
 function CreateChallengeDialog() {
   const navigate = useNavigate();
 
-  const close = () => {
+  const modal = useRouteModal(() => {
     void navigate({ to: '/challenges' });
-  };
+  });
 
   return (
-    <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open) close();
-      }}
-    >
+    <Dialog {...modal.rootProps}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Create challenge</DialogTitle>
@@ -30,7 +26,7 @@ function CreateChallengeDialog() {
           </DialogDescription>
         </DialogHeader>
 
-        <CreateChallengeForm onClose={close} />
+        <CreateChallengeForm onClose={modal.close} />
       </DialogContent>
     </Dialog>
   );

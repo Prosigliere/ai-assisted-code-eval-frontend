@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
+import { useRouteModal } from '@/lib/useRouteModal';
 
 const formSchema = z.object({
   candidateName: z.string().min(1, 'Candidate name is required'),
@@ -48,12 +49,12 @@ function AddCandidateDialog() {
     },
   });
 
-  function handleClose() {
+  const modal = useRouteModal(() => {
     void navigate({
       to: '/challenges/$challengeId',
       params: { challengeId },
     });
-  }
+  });
 
   function onSubmit(values: FormValues) {
     createMutation.mutate(
@@ -73,7 +74,7 @@ function AddCandidateDialog() {
             queryKey: getGetChallengeQueryKey(challengeId),
           });
           toast.success('AI review started');
-          handleClose();
+          modal.close();
         },
         onError: () => {
           toast.error('Failed to add candidate');
@@ -83,12 +84,7 @@ function AddCandidateDialog() {
   }
 
   return (
-    <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open) handleClose();
-      }}
-    >
+    <Dialog {...modal.rootProps}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add candidate</DialogTitle>
@@ -121,7 +117,7 @@ function AddCandidateDialog() {
             </Field>
           </DialogBody>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={handleClose}>
+            <Button type="button" variant="outline" onClick={modal.close}>
               Cancel
             </Button>
             <Button

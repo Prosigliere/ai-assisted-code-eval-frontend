@@ -55,7 +55,17 @@ interface IconProps extends Omit<LucideProps, 'ref'> {
 
 function Icon({ name, strokeWidth = 1.75, ...props }: IconProps) {
   const LucideIcon = iconMap[name];
-  return <LucideIcon strokeWidth={strokeWidth} {...props} />;
+  // Decorative unless the caller gave it an accessible name.
+  const labelled =
+    props['aria-label'] != null || props['aria-labelledby'] != null;
+  return (
+    <LucideIcon
+      strokeWidth={strokeWidth}
+      focusable={false}
+      {...props}
+      aria-hidden={labelled ? undefined : true}
+    />
+  );
 }
 
 export { Icon, iconMap };

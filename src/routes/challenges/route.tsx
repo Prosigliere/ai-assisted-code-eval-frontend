@@ -7,7 +7,12 @@ import { Card, CardHeader, CardContent } from '@/components/ui/card';
 
 function ChallengesLoadingSkeleton() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div
+      role="status"
+      aria-busy="true"
+      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+    >
+      <span className="sr-only">Loading…</span>
       <div className="mb-6 flex items-center justify-between">
         <div>
           <Skeleton className="h-7 w-40" />

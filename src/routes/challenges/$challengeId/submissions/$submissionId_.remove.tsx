@@ -10,30 +10,26 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { useRouteModal } from '@/lib/useRouteModal';
 
 function RemoveCandidateConfirmation() {
   const { challengeId } = Route.useParams();
   const navigate = useNavigate();
 
-  function handleClose() {
+  const modal = useRouteModal(() => {
     void navigate({
       to: '/challenges/$challengeId',
       params: { challengeId },
     });
-  }
+  });
 
   function handleConfirm() {
     toast.info('Candidate removal is not yet supported by the API');
-    handleClose();
+    modal.close();
   }
 
   return (
-    <AlertDialog
-      open
-      onOpenChange={(open) => {
-        if (!open) handleClose();
-      }}
-    >
+    <AlertDialog {...modal.rootProps}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Remove candidate</AlertDialogTitle>
@@ -43,7 +39,7 @@ function RemoveCandidateConfirmation() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={handleClose}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel onClick={modal.close}>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={handleConfirm}>
             Remove
           </AlertDialogAction>
