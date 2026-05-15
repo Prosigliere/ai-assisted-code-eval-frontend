@@ -138,7 +138,5 @@ export const Route = createFileRoute('/challenges/$challengeId')({
     ]),
   component: ChallengeDetailPage,
   pendingComponent: ChallengeDetailSkeleton,
-  errorComponent: ({ error }) => (
-    <RouteError error={error as Error} />
-  ),
+  errorComponent: ({ error }) => <RouteError error={error} />,
 });

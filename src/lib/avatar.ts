@@ -1,12 +1,12 @@
-const colors = [
-  { bg: '#DBEAFE', fg: '#1D4ED8' },
-  { bg: '#DCFCE7', fg: '#15803D' },
-  { bg: '#FEF3C7', fg: '#92400E' },
-  { bg: '#FEE2E2', fg: '#B91C1C' },
-  { bg: '#F3E8FF', fg: '#7C3AED' },
-  { bg: '#FFEDD5', fg: '#C2410C' },
-  { bg: '#CFFAFE', fg: '#0E7490' },
-  { bg: '#FCE7F3', fg: '#BE185D' },
+const AVATAR_COLORS = [
+  'bg-blue-100 text-blue-700',
+  'bg-green-100 text-green-700',
+  'bg-amber-100 text-amber-700',
+  'bg-red-100 text-red-700',
+  'bg-purple-100 text-purple-700',
+  'bg-orange-100 text-orange-700',
+  'bg-cyan-100 text-cyan-700',
+  'bg-pink-100 text-pink-700',
 ];
 
 export function getAvatarColor(name: string) {
@@ -14,7 +14,7 @@ export function getAvatarColor(name: string) {
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  return colors[Math.abs(hash) % colors.length];
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 }
 
 export function getInitials(name: string) {

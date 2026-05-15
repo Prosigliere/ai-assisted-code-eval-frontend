@@ -43,7 +43,7 @@ export const Route = createFileRoute('/challenges')({
   pendingComponent: ChallengesLoadingSkeleton,
   errorComponent: ({ error }) => (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <RouteError error={error as Error} />
+      <RouteError error={error} />
     </div>
   ),
 });
