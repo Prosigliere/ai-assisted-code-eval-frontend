@@ -8,6 +8,7 @@ import { pollWhilePending } from '@/lib/usePollWhilePending';
 import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScorePill } from '@/components/ui/score-pill';
 import { StatusPill } from '@/components/ui/status-pill';
@@ -130,8 +131,7 @@ export function SubmissionsTable({
                   <div className="flex items-center gap-3">
                     <Avatar size="sm">
                       <AvatarFallback
-                        style={{ backgroundColor: color.bg, color: color.fg }}
-                        className="text-xs font-medium"
+                        className={cn('text-xs font-medium', color)}
                       >
                         {getInitials(sub.candidateName)}
                       </AvatarFallback>

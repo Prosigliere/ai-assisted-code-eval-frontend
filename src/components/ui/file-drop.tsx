@@ -42,7 +42,7 @@ function FileDrop({
   return (
     <div
       className={cn(
-        'relative flex min-h-[80px] cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-border transition-colors',
+        'relative flex min-h-20 cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-border transition-colors',
         dragOver && 'border-primary-500 bg-primary-50',
         !value && 'hover:border-fg-faint',
         className,

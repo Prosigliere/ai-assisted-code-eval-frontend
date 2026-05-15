@@ -275,9 +275,7 @@ function DesignShowcase() {
                 <Card key={name} className="max-w-sm">
                   <CardHeader className="flex-row items-center gap-3">
                     <Avatar>
-                      <AvatarFallback
-                        style={{ background: color.bg, color: color.fg }}
-                      >
+                      <AvatarFallback className={color}>
                         {getInitials(name)}
                       </AvatarFallback>
                     </Avatar>
@@ -358,7 +356,7 @@ function DesignShowcase() {
               <Icon name="eye" />
               Open Review
             </SheetTrigger>
-            <SheetContent side="right" className="w-[420px]">
+            <SheetContent side="right" className="w-105">
               <SheetHeader>
                 <SheetTitle>Code Review</SheetTitle>
                 <SheetDescription>Rubric evaluation scores</SheetDescription>
@@ -418,7 +416,7 @@ function DesignShowcase() {
                 <TableHead>Challenge</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Score</TableHead>
-                <TableHead className="w-[80px]" />
+                <TableHead className="w-20" />
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -487,7 +485,7 @@ function DesignShowcase() {
               render={
                 <a
                   href="https://github.com/very-long-org/very-long-repository-name"
-                  className="inline-block max-w-[200px] truncate text-sm text-primary-600 underline"
+                  className="inline-block max-w-50 truncate text-sm text-primary-600 underline"
                 />
               }
             >
