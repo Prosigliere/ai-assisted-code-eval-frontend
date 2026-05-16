@@ -18,9 +18,7 @@ function CreateChallengeForm({
   onCreated,
 }: {
   form: UseFormReturn<CreateChallengeFormValues>;
-  /** Guarded close (Cancel / overlay). */
   onClose: () => void;
-  /** Unguarded close after a successful create (form is still dirty). */
   onCreated: () => void;
 }) {
   const queryClient = useQueryClient();
@@ -31,6 +29,7 @@ function CreateChallengeForm({
     handleSubmit,
     setValue,
     watch,
+    reset,
     formState: { errors },
   } = form;
 
@@ -59,6 +58,7 @@ function CreateChallengeForm({
             queryKey: getListChallengesQueryKey(),
           });
           toast.success('Challenge created');
+          reset();
           onCreated();
         },
         onError: (err) => {

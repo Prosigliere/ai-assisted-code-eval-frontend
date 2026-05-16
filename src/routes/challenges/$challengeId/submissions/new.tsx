@@ -41,6 +41,7 @@ function AddCandidateDialog() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<FormValues>({
     resolver: standardSchemaResolver(formSchema),
@@ -80,6 +81,7 @@ function AddCandidateDialog() {
             queryKey: getGetChallengeQueryKey(challengeId),
           });
           toast.success('AI review started');
+          reset();
           routeModal.close();
         },
         onError: () => {
