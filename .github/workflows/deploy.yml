@@ -1,0 +1,33 @@
+name: Deploy
+
+# Gated deploy: runs ONLY after the CI workflow finishes successfully on main.
+# `workflow_run` waits for ALL of CI's jobs (validate + e2e), so typecheck,
+# lint, unit tests, build, and e2e must all be green before we ship.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Only deploy when the triggering CI run succeeded.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Pin to the exact commit CI validated, not just latest main.
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      # NOTE: The Render Deploy Hook makes Render pull `main` and run ITS OWN
+      # build command, so the mock-vs-real switch (VITE_MOCK /
+      # VITE_API_BASE_URL) MUST be configured as environment variables on the
+      # Render Static Site, not here — a build produced in this job would be
+      # discarded and never shipped. See CI_CD_PLAN.md §3.
+      - name: Trigger Render deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
