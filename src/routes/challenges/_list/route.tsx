@@ -1,6 +1,6 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useListChallenges } from '@/api/generated';
-import { Button } from '@/components/ui/button';
+import { LinkButton } from '@/components/ui/link-button';
 import { Icon } from '@/components/ui/icon';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ChallengesListContent } from './-components/challenges-list-content';
@@ -21,14 +21,10 @@ function ChallengesListPage() {
             Manage technical challenges and review candidate submissions.
           </p>
         </div>
-        <Button
-          variant="primary"
-          nativeButton={false}
-          render={<Link to="/challenges/new" />}
-        >
+        <LinkButton to="/challenges/new" variant="primary">
           <Icon name="plus" className="size-4" />
           Create challenge
-        </Button>
+        </LinkButton>
       </div>
 
       <ChallengesListContent

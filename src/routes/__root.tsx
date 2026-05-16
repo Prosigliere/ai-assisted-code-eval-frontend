@@ -9,6 +9,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
+import { LinkButton } from '@/components/ui/link-button';
 import { Icon } from '@/components/ui/icon';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 
@@ -73,9 +74,9 @@ function NotFound() {
         <p className="text-sm text-fg-muted">
           The page you're looking for doesn't exist or has been moved.
         </p>
-        <Button variant="secondary" render={<a href="/challenges" />}>
+        <LinkButton to="/challenges" variant="secondary">
           Go to challenges
-        </Button>
+        </LinkButton>
       </div>
     </main>
   );

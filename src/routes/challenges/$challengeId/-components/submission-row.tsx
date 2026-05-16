@@ -4,7 +4,7 @@ import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -90,19 +90,15 @@ export function SubmissionRow({
       </TableCell>
       <TableCell className="hidden sm:table-cell">
         {isComplete && (
-          <Button
+          <LinkButton
+            to="/challenges/$challengeId/submissions/$submissionId"
+            params={{ challengeId, submissionId: submission.id }}
+            onClick={(e) => e.stopPropagation()}
             variant="review"
-            render={
-              <Link
-                to="/challenges/$challengeId/submissions/$submissionId"
-                params={{ challengeId, submissionId: submission.id }}
-                onClick={(e) => e.stopPropagation()}
-              />
-            }
           >
             <Icon name="eye" className="size-3" />
             Review
-          </Button>
+          </LinkButton>
         )}
       </TableCell>
       <TableCell onClick={(e) => e.stopPropagation()}>
