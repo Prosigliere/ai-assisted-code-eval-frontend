@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { useRouteModal } from '@/lib/useRouteModal';
+import { useUnsavedChangesGuard } from '@/lib/useUnsavedChangesGuard';
 
 const formSchema = z.object({
   candidateName: z.string().min(1, 'Candidate name is required'),
@@ -40,7 +41,7 @@ function AddCandidateDialog() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<FormValues>({
     resolver: standardSchemaResolver(formSchema),
     defaultValues: {
@@ -49,11 +50,16 @@ function AddCandidateDialog() {
     },
   });
 
-  const modal = useRouteModal(() => {
+  const routeModal = useRouteModal(() => {
     void navigate({
       to: '/challenges/$challengeId',
       params: { challengeId },
     });
+  });
+
+  const modal = useUnsavedChangesGuard({
+    modal: routeModal,
+    hasUnsavedChanges: () => isDirty,
   });
 
   function onSubmit(values: FormValues) {
@@ -74,7 +80,7 @@ function AddCandidateDialog() {
             queryKey: getGetChallengeQueryKey(challengeId),
           });
           toast.success('AI review started');
-          modal.close();
+          routeModal.close();
         },
         onError: () => {
           toast.error('Failed to add candidate');
