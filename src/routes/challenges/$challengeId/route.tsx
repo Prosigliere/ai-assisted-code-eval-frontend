@@ -7,7 +7,7 @@ import {
   type ChallengeDetailDto,
 } from '@/api/generated';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { LinkButton } from '@/components/ui/link-button';
 import { ResourceChip } from '@/components/ui/resource-chip';
 import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -107,19 +107,15 @@ function ChallengeDetailPage() {
         <h2 className="text-lg font-semibold text-fg">
           Candidates · {challenge.candidateCount}
         </h2>
-        <Button
+        <LinkButton
+          to="/challenges/$challengeId/submissions/new"
+          params={{ challengeId }}
           variant="secondary"
           size="sm"
-          render={
-            <Link
-              to="/challenges/$challengeId/submissions/new"
-              params={{ challengeId }}
-            />
-          }
         >
           <Icon name="plus" className="size-3.5" />
           Add candidate
-        </Button>
+        </LinkButton>
       </div>
 
       <SubmissionsTable challengeId={challengeId} params={search} />
