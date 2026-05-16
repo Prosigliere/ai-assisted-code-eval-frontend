@@ -1,6 +1,4 @@
-import { useForm } from 'react-hook-form';
-import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
-import { z } from 'zod';
+import type { UseFormReturn } from 'react-hook-form';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useCreateChallenge, getListChallengesQueryKey } from '@/api/generated';
@@ -12,22 +10,19 @@ import { Textarea } from '@/components/ui/textarea';
 import { Field } from '@/components/ui/field';
 import { FileDrop } from '@/components/ui/file-drop';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
+import type { CreateChallengeFormValues } from './create-challenge-form-options';
 
-const schema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  description: z.string(),
-  specialty: z.string(),
-  codeRepository: z.string().url('Must be a valid URL'),
-  referenceRepository: z.union([
-    z.string().url('Must be a valid URL'),
-    z.literal(''),
-  ]),
-  reviewGuidelineFile: z.instanceof(File).nullable(),
-});
-
-type FormValues = z.infer<typeof schema>;
-
-function CreateChallengeForm({ onClose }: { onClose: () => void }) {
+function CreateChallengeForm({
+  form,
+  onClose,
+  onCreated,
+}: {
+  form: UseFormReturn<CreateChallengeFormValues>;
+  /** Guarded close (Cancel / overlay). */
+  onClose: () => void;
+  /** Unguarded close after a successful create (form is still dirty). */
+  onCreated: () => void;
+}) {
   const queryClient = useQueryClient();
   const createMutation = useCreateChallenge();
 
@@ -37,21 +32,11 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
     setValue,
     watch,
     formState: { errors },
-  } = useForm<FormValues>({
-    resolver: standardSchemaResolver(schema),
-    defaultValues: {
-      name: '',
-      description: '',
-      specialty: '',
-      codeRepository: '',
-      referenceRepository: '',
-      reviewGuidelineFile: null,
-    },
-  });
+  } = form;
 
   const reviewGuidelineFile = watch('reviewGuidelineFile');
 
-  const onSubmit = async (values: FormValues) => {
+  const onSubmit = async (values: CreateChallengeFormValues) => {
     let reviewGuidelineMd: string | undefined;
     if (values.reviewGuidelineFile) {
       reviewGuidelineMd = await values.reviewGuidelineFile.text();
@@ -74,7 +59,7 @@ function CreateChallengeForm({ onClose }: { onClose: () => void }) {
             queryKey: getListChallengesQueryKey(),
           });
           toast.success('Challenge created');
-          onClose();
+          onCreated();
         },
         onError: (err) => {
           toast.error(

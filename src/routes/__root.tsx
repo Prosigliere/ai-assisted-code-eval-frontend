@@ -8,6 +8,7 @@ import {
 import type { QueryClient } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { ConfirmProvider } from '@/components/ui/confirm';
 import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { Icon } from '@/components/ui/icon';
@@ -51,10 +52,12 @@ function RouteAnnouncer() {
 function Root() {
   return (
     <TooltipProvider>
-      <SkipLink />
-      <Outlet />
-      <RouteAnnouncer />
-      <Toaster />
+      <ConfirmProvider>
+        <SkipLink />
+        <Outlet />
+        <RouteAnnouncer />
+        <Toaster />
+      </ConfirmProvider>
     </TooltipProvider>
   );
 }
