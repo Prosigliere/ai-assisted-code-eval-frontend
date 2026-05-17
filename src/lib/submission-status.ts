@@ -1,5 +1,5 @@
 import type { SubmissionStatus } from '@/api/generated';
-import type { Status } from '@/components/ui/status-pill';
+import { statusLabels, type Status } from '@/components/ui/status-pill';
 
 const statusMap: Record<SubmissionStatus, Status> = {
   pending: 'pending',
@@ -8,19 +8,12 @@ const statusMap: Record<SubmissionStatus, Status> = {
   error: 'failed',
 };
 
-const labelMap: Record<SubmissionStatus, string> = {
-  pending: 'Pending',
-  in_progress: 'In progress',
-  complete: 'Complete',
-  error: 'Failed',
-};
-
 export function toPillStatus(status: SubmissionStatus): Status {
   return statusMap[status];
 }
 
 export function statusLabel(status: SubmissionStatus): string {
-  return labelMap[status];
+  return statusLabels[statusMap[status]];
 }
 
 const terminalStatuses: ReadonlySet<SubmissionStatus> = new Set([

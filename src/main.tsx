@@ -4,8 +4,23 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
+import { ApiError } from '@/api/custom-fetch';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Treat loader-primed cache as fresh so navigation doesn't double-fetch.
+      staleTime: 30_000,
+      // Retry transient server/network errors only — never 4xx.
+      retry: (failureCount, error) => {
+        const status = error instanceof ApiError ? error.status : undefined;
+        if (status && status < 500) return false;
+        return failureCount < 2;
+      },
+    },
+    mutations: { retry: false },
+  },
+});
 
 const router = createRouter({
   routeTree,
@@ -20,7 +35,7 @@ declare module '@tanstack/react-router' {
 }
 
 async function bootstrap() {
-  if (import.meta.env.VITE_MOCK === 'true') {
+  if (import.meta.env.DEV && import.meta.env.MODE === 'mock') {
     const { worker } = await import('./mocks/browser');
     await worker.start({ onUnhandledRequest: 'warn' });
   }

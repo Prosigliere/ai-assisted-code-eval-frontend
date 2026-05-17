@@ -1,7 +1,6 @@
 import { Badge } from '@/components/ui/badge';
+import { scoreTone, type ScoreTone } from '@/lib/scoreTone';
 import { cn } from '@/lib/utils';
-
-type ScoreTone = 'green' | 'amber' | 'red' | 'gray';
 
 const toneVariantMap: Record<
   ScoreTone,
@@ -13,17 +12,6 @@ const toneVariantMap: Record<
   gray: 'score-gray',
 };
 
-function getTone(
-  value: number | null | undefined,
-  scale: 10 | 100 = 10,
-): ScoreTone {
-  if (value == null) return 'gray';
-  const normalized = scale === 100 ? value / 10 : value;
-  if (normalized >= 8.0) return 'green';
-  if (normalized >= 6.5) return 'amber';
-  return 'red';
-}
-
 function ScorePill({
   value,
   scale = 10,
@@ -33,13 +21,14 @@ function ScorePill({
   scale?: 10 | 100;
   className?: string;
 }) {
-  const tone = getTone(value, scale);
-  const label =
-    value == null ? '—' : scale === 100 ? String(value) : value.toFixed(1);
+  const tone = scoreTone(value, scale);
+  // Display on the 0–10 scale so the visible label matches the a11y label.
+  const normalized = value == null ? null : scale === 100 ? value / 10 : value;
+  const label = normalized == null ? '—' : normalized.toFixed(1);
   const srLabel =
-    value == null
+    normalized == null
       ? 'No score yet'
-      : `Score ${(scale === 100 ? value / 10 : value).toFixed(1)} out of 10`;
+      : `Score ${normalized.toFixed(1)} out of 10`;
   return (
     <Badge
       variant={toneVariantMap[tone]}
@@ -51,5 +40,4 @@ function ScorePill({
   );
 }
 
-export { ScorePill, getTone };
-export type { ScoreTone };
+export { ScorePill };

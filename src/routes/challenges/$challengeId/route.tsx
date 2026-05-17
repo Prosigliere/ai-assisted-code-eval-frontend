@@ -13,7 +13,9 @@ import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RouteError } from '@/components/route-error';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
+import { asNullableString } from '@/lib/utils';
 import { SubmissionsTable } from './-components/submissions-table';
+import { ReviewGuidelineDialog } from './-components/review-guideline-dialog';
 
 const searchSchema = z.object({
   limit: z.coerce.number().min(1).max(50).optional().default(10),
@@ -60,10 +62,28 @@ function ChallengeDetailPage() {
 
   useDocumentTitle(challenge?.name);
 
-  if (!challenge) return <ChallengeDetailSkeleton />;
+  // Don't spin forever on an empty/404 response.
+  if (result.isPending) return <ChallengeDetailSkeleton />;
 
-  const refRepo = challenge.referenceRepository as unknown as string | null;
-  const reviewMd = challenge.reviewGuidelineMd as unknown as string | null;
+  if (result.isError) {
+    const error =
+      result.error instanceof Error
+        ? result.error
+        : new Error('Failed to load this challenge.');
+    return <RouteError error={error} />;
+  }
+
+  if (!challenge) {
+    return (
+      <RouteError
+        error={new Error('This challenge could not be found.')}
+        reset={() => void result.refetch()}
+      />
+    );
+  }
+
+  const refRepo = asNullableString(challenge.referenceRepository);
+  const reviewMd = asNullableString(challenge.reviewGuidelineMd);
 
   return (
     <>
@@ -98,9 +118,7 @@ function ChallengeDetailPage() {
             href={refRepo}
           />
         )}
-        {reviewMd && (
-          <ResourceChip icon="book" label="Review guideline" href={reviewMd} />
-        )}
+        {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
       </div>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -127,13 +145,14 @@ function ChallengeDetailPage() {
 
 export const Route = createFileRoute('/challenges/$challengeId')({
   validateSearch: searchSchema,
-  loader: ({ context, params }) =>
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, params, deps }) =>
     Promise.all([
       context.queryClient.ensureQueryData(
         getGetChallengeQueryOptions(params.challengeId),
       ),
       context.queryClient.ensureQueryData(
-        getListChallengeSubmissionsQueryOptions(params.challengeId),
+        getListChallengeSubmissionsQueryOptions(params.challengeId, deps),
       ),
     ]),
   component: ChallengeDetailPage,

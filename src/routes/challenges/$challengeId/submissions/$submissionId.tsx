@@ -16,14 +16,12 @@ import {
 } from '@/components/ui/sheet';
 import { Icon } from '@/components/ui/icon';
 import { RouteError } from '@/components/route-error';
-import { isTerminal } from '@/lib/submission-status';
+import { pollWhileSubmissionPending } from '@/lib/poll-while-pending';
 import { useRouteModal } from '@/lib/useRouteModal';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ReviewHeader } from './-components/review-header';
 import { ReviewBody } from './-components/review-body';
 import { ReviewFooter } from './-components/review-footer';
-
-const POLL_INTERVAL = 3_000;
 
 const DRAWER_CONTENT_CLASS =
   'flex w-full! max-w-full! sm:w-140! sm:max-w-140! flex-col gap-0 border-0! p-0 shadow-drawer';
@@ -37,8 +35,8 @@ function ReviewDrawer() {
     query: {
       refetchInterval: (query) => {
         const resp = query.state.data;
-        if (resp?.status === 200 && isTerminal(resp.data.status)) return false;
-        return POLL_INTERVAL;
+        const status = resp?.status === 200 ? resp.data.status : undefined;
+        return pollWhileSubmissionPending(status);
       },
     },
   });
