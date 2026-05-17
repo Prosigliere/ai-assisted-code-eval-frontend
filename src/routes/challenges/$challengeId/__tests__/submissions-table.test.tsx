@@ -1,49 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { screen, waitFor } from '@testing-library/react';
+import { renderComponent } from '@/test/render';
 import { SubmissionsTable } from '../-components/submissions-table';
-import {
-  createMemoryHistory,
-  createRootRoute,
-  createRoute,
-  createRouter,
-  RouterProvider,
-} from '@tanstack/react-router';
+import type { ListChallengeSubmissionsParams } from '@/api/generated';
 
-function renderTable(challengeId: string, params = {}) {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
-
-  const rootRoute = createRootRoute({
-    component: () => (
-      <SubmissionsTable
-        challengeId={challengeId}
-        params={{
-          limit: 10,
-          offset: 0,
-          sortBy: 'createdAt',
-          sortOrder: 'desc',
-          ...params,
-        }}
-      />
-    ),
-  });
-
-  const indexRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/',
-    component: () => null,
-  });
-
-  const routeTree = rootRoute.addChildren([indexRoute]);
-  const history = createMemoryHistory({ initialEntries: ['/'] });
-  const router = createRouter({ routeTree, context: { queryClient }, history });
-
-  return render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router as never} />
-    </QueryClientProvider>,
+function renderTable(
+  challengeId: string,
+  params: Partial<ListChallengeSubmissionsParams> = {},
+) {
+  return renderComponent(
+    <SubmissionsTable
+      challengeId={challengeId}
+      params={{
+        limit: 10,
+        offset: 0,
+        sortBy: 'createdAt',
+        sortOrder: 'desc',
+        ...params,
+      }}
+    />,
   );
 }
 
@@ -69,21 +44,21 @@ describe('SubmissionsTable', () => {
     expect(screen.getByText('In progress')).toBeInTheDocument();
   });
 
-  it('renders score pills', async () => {
+  it('renders score pills normalized to the 0–10 scale', async () => {
     renderTable('c1');
 
+    // Scores come back on the 100 scale; the pill displays them as /10.
     await waitFor(() => {
-      expect(screen.getByText('89')).toBeInTheDocument();
+      expect(screen.getByText('8.9')).toBeInTheDocument();
     });
-    expect(screen.getByText('92')).toBeInTheDocument();
+    expect(screen.getByText('9.2')).toBeInTheDocument();
   });
 
-  it('shows empty message when challenge has no submissions', async () => {
+  it('shows the empty message when a challenge has no submissions', async () => {
     renderTable('nonexistent');
 
     await waitFor(() => {
-      const table = document.querySelector('table');
-      expect(table).toBeTruthy();
+      expect(screen.getByText('No submissions yet')).toBeInTheDocument();
     });
   });
 });

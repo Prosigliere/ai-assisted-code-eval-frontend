@@ -18,3 +18,4 @@ playwright.config.js
 .turbo
 test-results/
 playwright-report/
+coverage/

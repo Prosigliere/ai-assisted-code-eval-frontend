@@ -1,8 +1,9 @@
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import type { SubmissionDto } from '@/api/generated';
 import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
+import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
@@ -12,14 +13,6 @@ import { Icon } from '@/components/ui/icon';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { SubmissionRowMenu } from './submission-row-menu';
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
-
 export function SubmissionRow({
   submission,
   challengeId,
@@ -27,22 +20,11 @@ export function SubmissionRow({
   submission: SubmissionDto;
   challengeId: string;
 }) {
-  const navigate = useNavigate();
   const isComplete = submission.status === 'complete';
   const color = getAvatarColor(submission.candidateName);
 
   return (
-    <TableRow
-      className={isComplete ? 'cursor-pointer' : undefined}
-      onClick={() => {
-        if (isComplete) {
-          void navigate({
-            to: '/challenges/$challengeId/submissions/$submissionId',
-            params: { challengeId, submissionId: submission.id },
-          });
-        }
-      }}
-    >
+    <TableRow>
       <TableCell>
         <div className="flex items-center gap-3">
           <Avatar size="sm" aria-hidden="true">
@@ -54,7 +36,6 @@ export function SubmissionRow({
             <Link
               to="/challenges/$challengeId/submissions/$submissionId"
               params={{ challengeId, submissionId: submission.id }}
-              onClick={(e) => e.stopPropagation()}
               className="rounded font-medium text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {submission.candidateName}
@@ -73,7 +54,6 @@ export function SubmissionRow({
           target="_blank"
           rel="noopener noreferrer"
           className="rounded text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          onClick={(e) => e.stopPropagation()}
         >
           {truncateMiddle(stripProtocol(submission.submissionRepo), 35)}
           <span className="sr-only"> (opens in a new tab)</span>
@@ -93,7 +73,6 @@ export function SubmissionRow({
           <LinkButton
             to="/challenges/$challengeId/submissions/$submissionId"
             params={{ challengeId, submissionId: submission.id }}
-            onClick={(e) => e.stopPropagation()}
             variant="review"
           >
             <Icon name="eye" className="size-3" />
@@ -101,7 +80,7 @@ export function SubmissionRow({
           </LinkButton>
         )}
       </TableCell>
-      <TableCell onClick={(e) => e.stopPropagation()}>
+      <TableCell>
         <SubmissionRowMenu submission={submission} challengeId={challengeId} />
       </TableCell>
     </TableRow>

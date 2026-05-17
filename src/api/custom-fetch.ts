@@ -1,24 +1,54 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000';
+import { API_BASE_URL, REQUEST_TIMEOUT_MS } from '@/lib/env';
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly body: unknown,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
 
 export const customFetch = async <T>(
   url: string,
   init?: RequestInit,
 ): Promise<T> => {
-  const response = await fetch(`${BASE_URL}${url}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...init?.headers,
-    },
-  });
+  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  // Combine the caller's signal (React Query passes one for cancellation on
+  // unmount) with our timeout so either can abort the request.
+  const signal = init?.signal
+    ? AbortSignal.any([init.signal, timeout])
+    : timeout;
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${url}`, {
+      ...init,
+      signal,
+      headers: {
+        // Only declare a JSON body when one is actually sent — avoids
+        // unnecessary CORS preflights on GET/poll requests.
+        ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+        ...init?.headers,
+      },
+    });
+  } catch (err) {
+    if (timeout.aborted) {
+      throw new Error(`Request timed out after ${REQUEST_TIMEOUT_MS}ms`);
+    }
+    throw err;
+  }
 
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as {
       message?: string;
     } | null;
-    throw Object.assign(
-      new Error(body?.message ?? `Request failed: ${response.status}`),
-      { status: response.status, body },
+    throw new ApiError(
+      body?.message ?? `Request failed: ${response.status}`,
+      response.status,
+      body,
     );
   }
 

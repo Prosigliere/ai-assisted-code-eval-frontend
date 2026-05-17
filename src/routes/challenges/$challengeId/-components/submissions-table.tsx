@@ -1,10 +1,11 @@
 import { useNavigate } from '@tanstack/react-router';
+import { keepPreviousData } from '@tanstack/react-query';
 import {
   useListChallengeSubmissions,
   type ListChallengeSubmissionsParams,
   type SubmissionSortBy,
 } from '@/api/generated';
-import { pollWhilePending } from '@/lib/usePollWhilePending';
+import { pollWhileListPending } from '@/lib/poll-while-pending';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { SubmissionsTableHeader } from './submissions-table-header';
 import { SubmissionRow } from './submission-row';
@@ -20,9 +21,10 @@ export function SubmissionsTable({
   const navigate = useNavigate();
   const result = useListChallengeSubmissions(challengeId, params, {
     query: {
+      placeholderData: keepPreviousData,
       refetchInterval: (query) => {
         const items = query.state.data?.data?.items;
-        return pollWhilePending(items);
+        return pollWhileListPending(items);
       },
     },
   });

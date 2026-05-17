@@ -7,4 +7,21 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   server: { port: 5173 },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules\/(react|react-dom)\// },
+            { name: 'tanstack', test: /node_modules\/@tanstack\// },
+            {
+              name: 'markdown',
+              test: /[/](react-markdown|remark-[\w-]+|rehype-[\w-]+|mdast-util-[\w-]+|micromark[\w-]*|hast-util-[\w-]+|unist-util-[\w-]+|vfile|vfile-message|unified|devlop|trough|bail|property-information|space-separated-tokens|comma-separated-tokens|html-url-attributes|decode-named-character-reference|character-entities[\w-]*|stringify-entities|longest-streak|zwitch|ccount|estree-util-[\w-]+)[@/]/,
+            },
+            { name: 'vendor', test: /node_modules\// },
+          ],
+        },
+      },
+    },
+  },
 });

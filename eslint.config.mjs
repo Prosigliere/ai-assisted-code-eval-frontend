@@ -3,6 +3,7 @@ import eslint from '@eslint/js';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -19,6 +20,7 @@ export default tseslint.config(
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
+  jsxA11y.flatConfigs.recommended,
   eslintPluginPrettierRecommended,
   {
     languageOptions: {
@@ -64,9 +66,20 @@ export default tseslint.config(
   {
     // Design-system primitives intentionally co-export variants/types
     // alongside their component (shadcn pattern); Fast Refresh is irrelevant.
+    // Label/anchor content & control association are wired by consumers
+    // (e.g. `Field`), so those a11y checks belong at the call site, not here.
     files: ['src/components/ui/**'],
     rules: {
       'react-refresh/only-export-components': 'off',
+      'jsx-a11y/label-has-associated-control': 'off',
+      'jsx-a11y/anchor-has-content': 'off',
+    },
+  },
+  {
+    // Component gallery / showcase, not shipped UI.
+    files: ['src/routes/design.tsx'],
+    rules: {
+      'jsx-a11y/anchor-has-content': 'off',
     },
   },
   {

@@ -67,4 +67,10 @@ describe('formatDateTime', () => {
   it('returns — for invalid date', () => {
     expect(formatDateTime('garbage')).toBe('—');
   });
+
+  it('formats a Date object', () => {
+    const result = formatDateTime(new Date('2026-04-01T10:00:00Z'));
+    expect(result).toContain('Apr');
+    expect(result).toContain('2026');
+  });
 });

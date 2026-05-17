@@ -1,0 +1,53 @@
+# Render static-site infrastructure-as-code (Render Blueprint).
+#
+# This file is the single source of truth for the production service: build,
+# routing, headers, and env vars. Created once via Render → New → Blueprint
+# (see README "Deployment"). autoDeploy is off so the only path to production
+# is the CI-gated deploy hook in .github/workflows/deploy.yml — nothing here
+# is redundant with that workflow.
+services:
+  - type: web
+    runtime: static
+    name: ai-assisted-code-eval-frontend
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: ./dist
+    # Deploys are triggered only by the post-CI deploy hook, never on raw push.
+    autoDeploy: false
+    envVars:
+      # Declared here so it's tracked/required by the Blueprint; the value is
+      # entered once in the Render dashboard (not committed).
+      - key: VITE_API_BASE_URL
+        sync: false
+    # SPA fallback so client-side routes (TanStack Router) deep-link correctly.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /*
+        name: Content-Security-Policy
+        value: >-
+          default-src 'self';
+          script-src 'self';
+          style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+          font-src 'self' https://fonts.gstatic.com;
+          img-src 'self' data:;
+          connect-src 'self' https:;
+          frame-ancestors 'none';
+          base-uri 'self';
+          form-action 'self'

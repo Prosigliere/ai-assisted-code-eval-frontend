@@ -1,4 +1,4 @@
-import type { ScoreTone } from '@/components/ui/score-pill';
+export type ScoreTone = 'green' | 'amber' | 'red' | 'gray';
 
 export function scoreTone(
   value: number | null | undefined,

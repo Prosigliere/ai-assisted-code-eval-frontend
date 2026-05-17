@@ -14,8 +14,13 @@ describe('rubricTone', () => {
     expect(rubricTone(50)).toBe('red');
   });
 
-  it('collapses gray to red (value 0 on 100 scale would be red)', () => {
+  it('returns red for zero score', () => {
     expect(rubricTone(0)).toBe('red');
+  });
+
+  it('collapses gray to red when score is missing', () => {
+    // scoreTone returns 'gray' only for null/undefined; rubricTone maps it to red
+    expect(rubricTone(null as unknown as number)).toBe('red');
   });
 });
 

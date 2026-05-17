@@ -43,5 +43,5 @@ function StatusPill({
   );
 }
 
-export { StatusPill };
+export { StatusPill, statusLabels };
 export type { Status };
