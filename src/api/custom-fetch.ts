@@ -43,13 +43,13 @@ export const customFetch = async <T>(
 
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as {
-      message?: string;
+      message?: string | string[];
     } | null;
-    throw new ApiError(
-      body?.message ?? `Request failed: ${response.status}`,
-      response.status,
-      body,
-    );
+    const rawMessage = body?.message;
+    const message = Array.isArray(rawMessage)
+      ? rawMessage.join('. ')
+      : (rawMessage ?? `Request failed: ${response.status}`);
+    throw new ApiError(message, response.status, body);
   }
 
   const data: unknown = await response.json();

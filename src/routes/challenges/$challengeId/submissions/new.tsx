@@ -24,6 +24,7 @@ import { Field } from '@/components/ui/field';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { useRouteModal } from '@/lib/useRouteModal';
 import { useUnsavedChangesGuard } from '@/lib/useUnsavedChangesGuard';
+import { handleFormError } from '@/lib/form-errors';
 
 const formSchema = z.object({
   candidateName: z.string().min(1, 'Candidate name is required'),
@@ -38,18 +39,20 @@ function AddCandidateDialog() {
   const queryClient = useQueryClient();
   const createMutation = useCreateChallengeSubmission();
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting, isDirty },
-  } = useForm<FormValues>({
+  const form = useForm<FormValues>({
     resolver: standardSchemaResolver(formSchema),
     defaultValues: {
       candidateName: '',
       submissionRepo: '',
     },
   });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isDirty },
+  } = form;
 
   const routeModal = useRouteModal(() => {
     void navigate({
@@ -84,8 +87,11 @@ function AddCandidateDialog() {
           reset();
           routeModal.close();
         },
-        onError: () => {
-          toast.error('Failed to add candidate');
+        onError: (err) => {
+          handleFormError(err, {
+            form,
+            toastPrefix: 'Failed to add candidate',
+          });
         },
       },
     );

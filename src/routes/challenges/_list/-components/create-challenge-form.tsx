@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Field } from '@/components/ui/field';
 import { FileDrop } from '@/components/ui/file-drop';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
+import { handleFormError } from '@/lib/form-errors';
 import type { CreateChallengeFormValues } from './create-challenge-form-options';
 
 function CreateChallengeForm({
@@ -62,9 +63,10 @@ function CreateChallengeForm({
           onCreated();
         },
         onError: (err) => {
-          toast.error(
-            `Failed to create challenge: ${(err as Error)?.message ?? 'Unknown error'}`,
-          );
+          handleFormError(err, {
+            form,
+            toastPrefix: 'Failed to create challenge',
+          });
         },
       },
     );
