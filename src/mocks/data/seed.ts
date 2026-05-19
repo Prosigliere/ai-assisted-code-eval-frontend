@@ -316,6 +316,8 @@ const reports = new Map<string, ReportDto>([
         'Describe your approach to state management in complex React apps.',
         'How do you handle error boundaries in production?',
       ],
+      createdAt: '2026-04-15T09:00:00Z',
+      updatedAt: '2026-04-15T09:00:00Z',
     },
   ],
   [
@@ -336,6 +338,8 @@ const reports = new Map<string, ReportDto>([
         'How would you approach micro-frontend architecture?',
         'What trade-offs did you consider for the state management approach?',
       ],
+      createdAt: '2026-04-15T11:00:00Z',
+      updatedAt: '2026-04-15T11:00:00Z',
     },
   ],
   [
@@ -356,6 +360,8 @@ const reports = new Map<string, ReportDto>([
         'What authentication strategy would you use in production?',
         'How would you handle rate limiting at scale?',
       ],
+      createdAt: '2026-04-16T09:00:00Z',
+      updatedAt: '2026-04-16T09:00:00Z',
     },
   ],
   [
@@ -376,6 +382,8 @@ const reports = new Map<string, ReportDto>([
         'Describe your database indexing strategy.',
         'How do you approach API versioning?',
       ],
+      createdAt: '2026-04-16T10:00:00Z',
+      updatedAt: '2026-04-16T10:00:00Z',
     },
   ],
   [
@@ -396,6 +404,8 @@ const reports = new Map<string, ReportDto>([
         'Describe your approach to data quality monitoring.',
         'How would you make this pipeline real-time?',
       ],
+      createdAt: '2026-04-17T09:00:00Z',
+      updatedAt: '2026-04-17T09:00:00Z',
     },
   ],
   [
@@ -416,6 +426,8 @@ const reports = new Map<string, ReportDto>([
         'Describe your approach to secrets management in K8s.',
         'How do you handle rollback scenarios?',
       ],
+      createdAt: '2026-04-19T09:00:00Z',
+      updatedAt: '2026-04-19T09:00:00Z',
     },
   ],
   [
@@ -436,6 +448,8 @@ const reports = new Map<string, ReportDto>([
         'Describe your approach to message ordering guarantees.',
         'How would you scale the real-time infrastructure?',
       ],
+      createdAt: '2026-04-20T09:00:00Z',
+      updatedAt: '2026-04-20T09:00:00Z',
     },
   ],
 ]);
@@ -508,6 +522,7 @@ export const generateReport = (_submissionId: string): ReportDto => {
     problemSolving: Math.round(Math.random() * 40 + 60),
   };
 
+  const now = new Date().toISOString();
   return {
     id: nextId('r'),
     summary:
@@ -518,6 +533,8 @@ export const generateReport = (_submissionId: string): ReportDto => {
       'How would you improve this solution given more time?',
       'What trade-offs did you consider?',
     ],
+    createdAt: now,
+    updatedAt: now,
   };
 };
 

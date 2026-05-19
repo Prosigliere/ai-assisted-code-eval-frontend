@@ -22,9 +22,9 @@ import type {
 } from '@tanstack/react-query';
 
 import { customFetch } from './custom-fetch';
-export interface HelloDto {
-  /** Greeting message from the API */
-  message: string;
+export interface HealthDto {
+  /** Health status of the API */
+  status: string;
 }
 
 export interface CreateUserDto {
@@ -143,6 +143,21 @@ export interface ChallengeListItemDto {
   averageScore: number | null;
 }
 
+export interface UpdateChallengeDto {
+  /** Name of the challenge */
+  name?: string;
+  /** Detailed description of the challenge */
+  description?: string;
+  /** URL of the challenge code repository */
+  codeRepository?: string;
+  /** URL of the reference solution repository */
+  referenceRepository?: string;
+  /** Markdown content of the review guideline */
+  reviewGuidelineMd?: string;
+  /** Technical specialty or domain of the challenge */
+  specialty?: string;
+}
+
 export interface CreateSubmissionDto {
   /** Name of the candidate */
   candidateName: string;
@@ -251,6 +266,10 @@ export interface ReportDto {
   rubricScore: RubricScoresDto;
   /** Follow-up questions generated from the evaluation */
   followUpQuestions: string[];
+  /** Timestamp when the report was created */
+  createdAt: string;
+  /** Timestamp when the report was last updated */
+  updatedAt: string;
 }
 
 export interface SubmissionDetailDto {
@@ -319,7 +338,7 @@ export type ListChallengeSubmissionsParams = {
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 export type healthCheckResponse200 = {
-  data: HelloDto;
+  data: HealthDto;
   status: 200;
 };
 
@@ -329,7 +348,7 @@ export type healthCheckResponseSuccess = healthCheckResponse200 & {
 export type healthCheckResponse = healthCheckResponseSuccess;
 
 export const getHealthCheckUrl = () => {
-  return `/hello`;
+  return `/health`;
 };
 
 /**
@@ -345,7 +364,7 @@ export const healthCheck = async (
 };
 
 export const getHealthCheckQueryKey = () => {
-  return [`/hello`] as const;
+  return [`/health`] as const;
 };
 
 export const getHealthCheckQueryOptions = <
@@ -1280,6 +1299,225 @@ export function useGetChallenge<
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
+export type updateChallengeResponse200 = {
+  data: ChallengeDetailDto;
+  status: 200;
+};
+
+export type updateChallengeResponse404 = {
+  data: ErrorDto;
+  status: 404;
+};
+
+export type updateChallengeResponseSuccess = updateChallengeResponse200 & {
+  headers: Headers;
+};
+export type updateChallengeResponseError = updateChallengeResponse404 & {
+  headers: Headers;
+};
+
+export type updateChallengeResponse =
+  | updateChallengeResponseSuccess
+  | updateChallengeResponseError;
+
+export const getUpdateChallengeUrl = (challengeId: string) => {
+  return `/challenges/${challengeId}`;
+};
+
+/**
+ * @summary Update a challenge
+ */
+export const updateChallenge = async (
+  challengeId: string,
+  updateChallengeDto: UpdateChallengeDto,
+  options?: RequestInit,
+): Promise<updateChallengeResponse> => {
+  return customFetch<updateChallengeResponse>(
+    getUpdateChallengeUrl(challengeId),
+    {
+      ...options,
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...options?.headers },
+      body: JSON.stringify(updateChallengeDto),
+    },
+  );
+};
+
+export const getUpdateChallengeMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateChallenge>>,
+    TError,
+    { challengeId: string; data: UpdateChallengeDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateChallenge>>,
+  TError,
+  { challengeId: string; data: UpdateChallengeDto },
+  TContext
+> => {
+  const mutationKey = ['updateChallenge'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateChallenge>>,
+    { challengeId: string; data: UpdateChallengeDto }
+  > = (props) => {
+    const { challengeId, data } = props ?? {};
+
+    return updateChallenge(challengeId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateChallengeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateChallenge>>
+>;
+export type UpdateChallengeMutationBody = UpdateChallengeDto;
+export type UpdateChallengeMutationError = ErrorDto;
+
+/**
+ * @summary Update a challenge
+ */
+export const useUpdateChallenge = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof updateChallenge>>,
+      TError,
+      { challengeId: string; data: UpdateChallengeDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof updateChallenge>>,
+  TError,
+  { challengeId: string; data: UpdateChallengeDto },
+  TContext
+> => {
+  return useMutation(getUpdateChallengeMutationOptions(options), queryClient);
+};
+
+export type deleteChallengeResponse200 = {
+  data: ChallengeDetailDto;
+  status: 200;
+};
+
+export type deleteChallengeResponse404 = {
+  data: ErrorDto;
+  status: 404;
+};
+
+export type deleteChallengeResponseSuccess = deleteChallengeResponse200 & {
+  headers: Headers;
+};
+export type deleteChallengeResponseError = deleteChallengeResponse404 & {
+  headers: Headers;
+};
+
+export type deleteChallengeResponse =
+  | deleteChallengeResponseSuccess
+  | deleteChallengeResponseError;
+
+export const getDeleteChallengeUrl = (challengeId: string) => {
+  return `/challenges/${challengeId}`;
+};
+
+/**
+ * @summary Soft-delete a challenge
+ */
+export const deleteChallenge = async (
+  challengeId: string,
+  options?: RequestInit,
+): Promise<deleteChallengeResponse> => {
+  return customFetch<deleteChallengeResponse>(
+    getDeleteChallengeUrl(challengeId),
+    {
+      ...options,
+      method: 'DELETE',
+    },
+  );
+};
+
+export const getDeleteChallengeMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteChallenge>>,
+    TError,
+    { challengeId: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteChallenge>>,
+  TError,
+  { challengeId: string },
+  TContext
+> => {
+  const mutationKey = ['deleteChallenge'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteChallenge>>,
+    { challengeId: string }
+  > = (props) => {
+    const { challengeId } = props ?? {};
+
+    return deleteChallenge(challengeId, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteChallengeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteChallenge>>
+>;
+
+export type DeleteChallengeMutationError = ErrorDto;
+
+/**
+ * @summary Soft-delete a challenge
+ */
+export const useDeleteChallenge = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof deleteChallenge>>,
+      TError,
+      { challengeId: string },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof deleteChallenge>>,
+  TError,
+  { challengeId: string },
+  TContext
+> => {
+  return useMutation(getDeleteChallengeMutationOptions(options), queryClient);
+};
+
 export type createChallengeSubmissionResponse201 = {
   data: SubmissionDto;
   status: 201;
@@ -1777,6 +2015,114 @@ export function useGetSubmission<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+export type deleteSubmissionResponse200 = {
+  data: SubmissionDto;
+  status: 200;
+};
+
+export type deleteSubmissionResponse404 = {
+  data: ErrorDto;
+  status: 404;
+};
+
+export type deleteSubmissionResponseSuccess = deleteSubmissionResponse200 & {
+  headers: Headers;
+};
+export type deleteSubmissionResponseError = deleteSubmissionResponse404 & {
+  headers: Headers;
+};
+
+export type deleteSubmissionResponse =
+  | deleteSubmissionResponseSuccess
+  | deleteSubmissionResponseError;
+
+export const getDeleteSubmissionUrl = (submissionId: string) => {
+  return `/submissions/${submissionId}`;
+};
+
+/**
+ * @summary Soft-delete a submission
+ */
+export const deleteSubmission = async (
+  submissionId: string,
+  options?: RequestInit,
+): Promise<deleteSubmissionResponse> => {
+  return customFetch<deleteSubmissionResponse>(
+    getDeleteSubmissionUrl(submissionId),
+    {
+      ...options,
+      method: 'DELETE',
+    },
+  );
+};
+
+export const getDeleteSubmissionMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteSubmission>>,
+    TError,
+    { submissionId: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  const mutationKey = ['deleteSubmission'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteSubmission>>,
+    { submissionId: string }
+  > = (props) => {
+    const { submissionId } = props ?? {};
+
+    return deleteSubmission(submissionId, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteSubmissionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteSubmission>>
+>;
+
+export type DeleteSubmissionMutationError = ErrorDto;
+
+/**
+ * @summary Soft-delete a submission
+ */
+export const useDeleteSubmission = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof deleteSubmission>>,
+      TError,
+      { submissionId: string },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof deleteSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  return useMutation(getDeleteSubmissionMutationOptions(options), queryClient);
+};
 
 export type evaluateSubmissionResponse200 = {
   data: EvaluateResponseDto;
