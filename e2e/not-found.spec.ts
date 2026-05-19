@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { loginAsMockUser } from './helpers/login';
 
 test('Not-found: navigate to bogus challenge URL → graceful error, no white-screen', async ({
   page,
 }) => {
+  await loginAsMockUser(page);
   await page.goto('/challenges/nonexistent-id-12345');
 
   await expect(
