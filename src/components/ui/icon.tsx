@@ -21,6 +21,7 @@ import {
   Check,
   Copy,
   Clock,
+  LogOut,
 } from 'lucide-react';
 
 const iconMap = {
@@ -45,6 +46,7 @@ const iconMap = {
   check: Check,
   copy: Copy,
   clock: Clock,
+  'log-out': LogOut,
 } as const;
 
 export type IconName = keyof typeof iconMap;

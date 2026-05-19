@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { useListChallenges } from '@/api/generated';
+import { useListChallenges, type ChallengeListItemDto } from '@/api/generated';
 import { LinkButton } from '@/components/ui/link-button';
 import { Icon } from '@/components/ui/icon';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
@@ -8,7 +8,7 @@ import { ChallengesListContent } from './-components/challenges-list-content';
 function ChallengesListPage() {
   useDocumentTitle('Code Challenges');
   const { data: result, isLoading, isError, error } = useListChallenges();
-  const challenges = result?.data;
+  const challenges = result?.data as ChallengeListItemDto[] | undefined;
 
   return (
     <>

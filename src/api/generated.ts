@@ -27,6 +27,39 @@ export interface HealthDto {
   status: string;
 }
 
+export interface RegisterDto {
+  /** User email address */
+  email: string;
+  /**
+   * User password (min 8 characters)
+   * @minLength 8
+   */
+  password: string;
+  /** Username */
+  username: string;
+}
+
+export interface AuthResponseDto {
+  /** JWT access token */
+  accessToken: string;
+}
+
+export interface ErrorDto {
+  /** HTTP status code */
+  statusCode: number;
+  /** Error message describing what went wrong */
+  message: string;
+  /** Short error type identifier */
+  error: string;
+}
+
+export interface LoginDto {
+  /** User email address */
+  email: string;
+  /** User password */
+  password: string;
+}
+
 export interface CreateUserDto {
   /** User email address */
   email: string;
@@ -51,15 +84,6 @@ export interface UserDto {
   createdAt: string;
   /** Timestamp when the user was last updated */
   updatedAt: string;
-}
-
-export interface ErrorDto {
-  /** HTTP status code */
-  statusCode: number;
-  /** Error message describing what went wrong */
-  message: string;
-  /** Short error type identifier */
-  error: string;
 }
 
 export interface CreateChallengeDto {
@@ -482,6 +506,216 @@ export function useHealthCheck<
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
+export type registerResponse201 = {
+  data: AuthResponseDto;
+  status: 201;
+};
+
+export type registerResponse409 = {
+  data: ErrorDto;
+  status: 409;
+};
+
+export type registerResponseSuccess = registerResponse201 & {
+  headers: Headers;
+};
+export type registerResponseError = registerResponse409 & {
+  headers: Headers;
+};
+
+export type registerResponse = registerResponseSuccess | registerResponseError;
+
+export const getRegisterUrl = () => {
+  return `/auth/register`;
+};
+
+/**
+ * @summary Register a new account
+ */
+export const register = async (
+  registerDto: RegisterDto,
+  options?: RequestInit,
+): Promise<registerResponse> => {
+  return customFetch<registerResponse>(getRegisterUrl(), {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(registerDto),
+  });
+};
+
+export const getRegisterMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof register>>,
+    TError,
+    { data: RegisterDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof register>>,
+  TError,
+  { data: RegisterDto },
+  TContext
+> => {
+  const mutationKey = ['register'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof register>>,
+    { data: RegisterDto }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return register(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RegisterMutationResult = NonNullable<
+  Awaited<ReturnType<typeof register>>
+>;
+export type RegisterMutationBody = RegisterDto;
+export type RegisterMutationError = ErrorDto;
+
+/**
+ * @summary Register a new account
+ */
+export const useRegister = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof register>>,
+      TError,
+      { data: RegisterDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof register>>,
+  TError,
+  { data: RegisterDto },
+  TContext
+> => {
+  return useMutation(getRegisterMutationOptions(options), queryClient);
+};
+
+export type loginResponse200 = {
+  data: AuthResponseDto;
+  status: 200;
+};
+
+export type loginResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
+export type loginResponseSuccess = loginResponse200 & {
+  headers: Headers;
+};
+export type loginResponseError = loginResponse401 & {
+  headers: Headers;
+};
+
+export type loginResponse = loginResponseSuccess | loginResponseError;
+
+export const getLoginUrl = () => {
+  return `/auth/login`;
+};
+
+/**
+ * @summary Login with email and password
+ */
+export const login = async (
+  loginDto: LoginDto,
+  options?: RequestInit,
+): Promise<loginResponse> => {
+  return customFetch<loginResponse>(getLoginUrl(), {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(loginDto),
+  });
+};
+
+export const getLoginMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof login>>,
+    TError,
+    { data: LoginDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof login>>,
+  TError,
+  { data: LoginDto },
+  TContext
+> => {
+  const mutationKey = ['login'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof login>>,
+    { data: LoginDto }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return login(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type LoginMutationResult = NonNullable<
+  Awaited<ReturnType<typeof login>>
+>;
+export type LoginMutationBody = LoginDto;
+export type LoginMutationError = ErrorDto;
+
+/**
+ * @summary Login with email and password
+ */
+export const useLogin = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof login>>,
+      TError,
+      { data: LoginDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof login>>,
+  TError,
+  { data: LoginDto },
+  TContext
+> => {
+  return useMutation(getLoginMutationOptions(options), queryClient);
+};
+
 export type createUserResponse201 = {
   data: UserDto;
   status: 201;
@@ -893,10 +1127,21 @@ export type createChallengeResponse201 = {
   status: 201;
 };
 
+export type createChallengeResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type createChallengeResponseSuccess = createChallengeResponse201 & {
   headers: Headers;
 };
-export type createChallengeResponse = createChallengeResponseSuccess;
+export type createChallengeResponseError = createChallengeResponse401 & {
+  headers: Headers;
+};
+
+export type createChallengeResponse =
+  | createChallengeResponseSuccess
+  | createChallengeResponseError;
 
 export const getCreateChallengeUrl = () => {
   return `/challenges`;
@@ -918,7 +1163,7 @@ export const createChallenge = async (
 };
 
 export const getCreateChallengeMutationOptions = <
-  TError = unknown,
+  TError = ErrorDto,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -959,12 +1204,12 @@ export type CreateChallengeMutationResult = NonNullable<
   Awaited<ReturnType<typeof createChallenge>>
 >;
 export type CreateChallengeMutationBody = CreateChallengeDto;
-export type CreateChallengeMutationError = unknown;
+export type CreateChallengeMutationError = ErrorDto;
 
 /**
  * @summary Create a new challenge
  */
-export const useCreateChallenge = <TError = unknown, TContext = unknown>(
+export const useCreateChallenge = <TError = ErrorDto, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof createChallenge>>,
@@ -989,10 +1234,21 @@ export type listChallengesResponse200 = {
   status: 200;
 };
 
+export type listChallengesResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type listChallengesResponseSuccess = listChallengesResponse200 & {
   headers: Headers;
 };
-export type listChallengesResponse = listChallengesResponseSuccess;
+export type listChallengesResponseError = listChallengesResponse401 & {
+  headers: Headers;
+};
+
+export type listChallengesResponse =
+  | listChallengesResponseSuccess
+  | listChallengesResponseError;
 
 export const getListChallengesUrl = () => {
   return `/challenges`;
@@ -1016,7 +1272,7 @@ export const getListChallengesQueryKey = () => {
 
 export const getListChallengesQueryOptions = <
   TData = Awaited<ReturnType<typeof listChallenges>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(options?: {
   query?: Partial<
     UseQueryOptions<Awaited<ReturnType<typeof listChallenges>>, TError, TData>
@@ -1041,11 +1297,11 @@ export const getListChallengesQueryOptions = <
 export type ListChallengesQueryResult = NonNullable<
   Awaited<ReturnType<typeof listChallenges>>
 >;
-export type ListChallengesQueryError = unknown;
+export type ListChallengesQueryError = ErrorDto;
 
 export function useListChallenges<
   TData = Awaited<ReturnType<typeof listChallenges>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options: {
     query: Partial<
@@ -1067,7 +1323,7 @@ export function useListChallenges<
 };
 export function useListChallenges<
   TData = Awaited<ReturnType<typeof listChallenges>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -1089,7 +1345,7 @@ export function useListChallenges<
 };
 export function useListChallenges<
   TData = Awaited<ReturnType<typeof listChallenges>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -1107,7 +1363,7 @@ export function useListChallenges<
 
 export function useListChallenges<
   TData = Awaited<ReturnType<typeof listChallenges>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -1134,6 +1390,11 @@ export type getChallengeResponse200 = {
   status: 200;
 };
 
+export type getChallengeResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type getChallengeResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -1142,7 +1403,10 @@ export type getChallengeResponse404 = {
 export type getChallengeResponseSuccess = getChallengeResponse200 & {
   headers: Headers;
 };
-export type getChallengeResponseError = getChallengeResponse404 & {
+export type getChallengeResponseError = (
+  | getChallengeResponse401
+  | getChallengeResponse404
+) & {
   headers: Headers;
 };
 
@@ -1304,6 +1568,11 @@ export type updateChallengeResponse200 = {
   status: 200;
 };
 
+export type updateChallengeResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type updateChallengeResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -1312,7 +1581,10 @@ export type updateChallengeResponse404 = {
 export type updateChallengeResponseSuccess = updateChallengeResponse200 & {
   headers: Headers;
 };
-export type updateChallengeResponseError = updateChallengeResponse404 & {
+export type updateChallengeResponseError = (
+  | updateChallengeResponse401
+  | updateChallengeResponse404
+) & {
   headers: Headers;
 };
 
@@ -1415,6 +1687,11 @@ export type deleteChallengeResponse200 = {
   status: 200;
 };
 
+export type deleteChallengeResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type deleteChallengeResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -1423,7 +1700,10 @@ export type deleteChallengeResponse404 = {
 export type deleteChallengeResponseSuccess = deleteChallengeResponse200 & {
   headers: Headers;
 };
-export type deleteChallengeResponseError = deleteChallengeResponse404 & {
+export type deleteChallengeResponseError = (
+  | deleteChallengeResponse401
+  | deleteChallengeResponse404
+) & {
   headers: Headers;
 };
 
@@ -1523,12 +1803,23 @@ export type createChallengeSubmissionResponse201 = {
   status: 201;
 };
 
+export type createChallengeSubmissionResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type createChallengeSubmissionResponseSuccess =
   createChallengeSubmissionResponse201 & {
     headers: Headers;
   };
+export type createChallengeSubmissionResponseError =
+  createChallengeSubmissionResponse401 & {
+    headers: Headers;
+  };
+
 export type createChallengeSubmissionResponse =
-  createChallengeSubmissionResponseSuccess;
+  | createChallengeSubmissionResponseSuccess
+  | createChallengeSubmissionResponseError;
 
 export const getCreateChallengeSubmissionUrl = (challengeId: string) => {
   return `/challenges/${challengeId}/submissions`;
@@ -1554,7 +1845,7 @@ export const createChallengeSubmission = async (
 };
 
 export const getCreateChallengeSubmissionMutationOptions = <
-  TError = unknown,
+  TError = ErrorDto,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -1595,13 +1886,13 @@ export type CreateChallengeSubmissionMutationResult = NonNullable<
   Awaited<ReturnType<typeof createChallengeSubmission>>
 >;
 export type CreateChallengeSubmissionMutationBody = CreateSubmissionDto;
-export type CreateChallengeSubmissionMutationError = unknown;
+export type CreateChallengeSubmissionMutationError = ErrorDto;
 
 /**
  * @summary Create a submission for a challenge
  */
 export const useCreateChallengeSubmission = <
-  TError = unknown,
+  TError = ErrorDto,
   TContext = unknown,
 >(
   options?: {
@@ -1631,12 +1922,23 @@ export type listChallengeSubmissionsResponse200 = {
   status: 200;
 };
 
+export type listChallengeSubmissionsResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type listChallengeSubmissionsResponseSuccess =
   listChallengeSubmissionsResponse200 & {
     headers: Headers;
   };
+export type listChallengeSubmissionsResponseError =
+  listChallengeSubmissionsResponse401 & {
+    headers: Headers;
+  };
+
 export type listChallengeSubmissionsResponse =
-  listChallengeSubmissionsResponseSuccess;
+  | listChallengeSubmissionsResponseSuccess
+  | listChallengeSubmissionsResponseError;
 
 export const getListChallengeSubmissionsUrl = (
   challengeId: string,
@@ -1686,7 +1988,7 @@ export const getListChallengeSubmissionsQueryKey = (
 
 export const getListChallengeSubmissionsQueryOptions = <
   TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
@@ -1730,11 +2032,11 @@ export const getListChallengeSubmissionsQueryOptions = <
 export type ListChallengeSubmissionsQueryResult = NonNullable<
   Awaited<ReturnType<typeof listChallengeSubmissions>>
 >;
-export type ListChallengeSubmissionsQueryError = unknown;
+export type ListChallengeSubmissionsQueryError = ErrorDto;
 
 export function useListChallengeSubmissions<
   TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   challengeId: string,
   params: undefined | ListChallengeSubmissionsParams,
@@ -1762,7 +2064,7 @@ export function useListChallengeSubmissions<
 };
 export function useListChallengeSubmissions<
   TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
@@ -1790,7 +2092,7 @@ export function useListChallengeSubmissions<
 };
 export function useListChallengeSubmissions<
   TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
@@ -1814,7 +2116,7 @@ export function useListChallengeSubmissions<
 
 export function useListChallengeSubmissions<
   TData = Awaited<ReturnType<typeof listChallengeSubmissions>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
@@ -1851,6 +2153,11 @@ export type getSubmissionResponse200 = {
   status: 200;
 };
 
+export type getSubmissionResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type getSubmissionResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -1859,7 +2166,10 @@ export type getSubmissionResponse404 = {
 export type getSubmissionResponseSuccess = getSubmissionResponse200 & {
   headers: Headers;
 };
-export type getSubmissionResponseError = getSubmissionResponse404 & {
+export type getSubmissionResponseError = (
+  | getSubmissionResponse401
+  | getSubmissionResponse404
+) & {
   headers: Headers;
 };
 
@@ -2021,6 +2331,11 @@ export type deleteSubmissionResponse200 = {
   status: 200;
 };
 
+export type deleteSubmissionResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type deleteSubmissionResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -2029,7 +2344,10 @@ export type deleteSubmissionResponse404 = {
 export type deleteSubmissionResponseSuccess = deleteSubmissionResponse200 & {
   headers: Headers;
 };
-export type deleteSubmissionResponseError = deleteSubmissionResponse404 & {
+export type deleteSubmissionResponseError = (
+  | deleteSubmissionResponse401
+  | deleteSubmissionResponse404
+) & {
   headers: Headers;
 };
 
@@ -2129,6 +2447,11 @@ export type evaluateSubmissionResponse200 = {
   status: 200;
 };
 
+export type evaluateSubmissionResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
 export type evaluateSubmissionResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -2138,7 +2461,10 @@ export type evaluateSubmissionResponseSuccess =
   evaluateSubmissionResponse200 & {
     headers: Headers;
   };
-export type evaluateSubmissionResponseError = evaluateSubmissionResponse404 & {
+export type evaluateSubmissionResponseError = (
+  | evaluateSubmissionResponse401
+  | evaluateSubmissionResponse404
+) & {
   headers: Headers;
 };
 

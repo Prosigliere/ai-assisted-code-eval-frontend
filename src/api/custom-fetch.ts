@@ -1,4 +1,5 @@
 import { API_BASE_URL, REQUEST_TIMEOUT_MS } from '@/lib/env';
+import { getToken } from '@/lib/auth';
 
 export class ApiError extends Error {
   constructor(
@@ -31,6 +32,7 @@ export const customFetch = async <T>(
         // Only declare a JSON body when one is actually sent — avoids
         // unnecessary CORS preflights on GET/poll requests.
         ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
         ...init?.headers,
       },
     });

@@ -4,6 +4,7 @@ import {
   useListChallengeSubmissions,
   type ListChallengeSubmissionsParams,
   type SubmissionSortBy,
+  type PaginatedSubmissionsDto,
 } from '@/api/generated';
 import { pollWhileListPending } from '@/lib/poll-while-pending';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
@@ -23,13 +24,15 @@ export function SubmissionsTable({
     query: {
       placeholderData: keepPreviousData,
       refetchInterval: (query) => {
-        const items = query.state.data?.data?.items;
-        return pollWhileListPending(items);
+        const data = query.state.data?.data as
+          | PaginatedSubmissionsDto
+          | undefined;
+        return pollWhileListPending(data?.items);
       },
     },
   });
 
-  const paginated = result.data?.data;
+  const paginated = result.data?.data as PaginatedSubmissionsDto | undefined;
   const submissions = paginated?.items ?? [];
   const total = paginated?.total ?? 0;
 

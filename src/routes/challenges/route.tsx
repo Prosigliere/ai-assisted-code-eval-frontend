@@ -1,5 +1,6 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { getListChallengesQueryOptions } from '@/api/generated';
+import { isAuthenticated } from '@/lib/auth';
 import { RouteError } from '@/components/route-error';
 import { PageContainer } from '@/components/page-container';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -38,6 +39,11 @@ function ChallengesLoadingSkeleton() {
 }
 
 export const Route = createFileRoute('/challenges')({
+  beforeLoad: () => {
+    if (!isAuthenticated()) {
+      throw redirect({ to: '/login' });
+    }
+  },
   loader: ({ context }) =>
     context.queryClient.ensureQueryData(getListChallengesQueryOptions()),
   component: () => (
