@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw';
-import type {
-  CreateSubmissionDto,
-  PaginatedSubmissionsDto,
-  SubmissionDto,
+import {
+  SubmissionStatus,
+  type CreateSubmissionDto,
+  type PaginatedSubmissionsDto,
+  type SubmissionDto,
 } from '../../api/generated';
 import { apiUrl } from '../config';
 import {
@@ -35,7 +36,7 @@ export const submissionHandlers = [
         id: nextId('s'),
         candidateName: body.candidateName,
         submissionRepo: body.submissionRepo,
-        status: 'pending',
+        status: SubmissionStatus.pending,
         score: null,
         createdAt: new Date().toISOString(),
       };

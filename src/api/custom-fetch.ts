@@ -1,5 +1,5 @@
 import { API_BASE_URL, REQUEST_TIMEOUT_MS } from '@/lib/env';
-import { getToken } from '@/lib/auth';
+import { getToken, clearToken } from '@/lib/auth';
 
 export class ApiError extends Error {
   constructor(
@@ -44,6 +44,14 @@ export const customFetch = async <T>(
   }
 
   if (!response.ok) {
+    // 401 with a token: session expired — drop it and bounce. 401
+    // without a token: failed sign-in — let the caller surface it.
+    if (response.status === 401 && getToken()) {
+      clearToken();
+      if (window.location.pathname !== '/login') {
+        window.location.assign('/login');
+      }
+    }
     const body = (await response.json().catch(() => null)) as {
       message?: string | string[];
     } | null;
