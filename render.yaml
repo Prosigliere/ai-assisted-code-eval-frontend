@@ -43,11 +43,12 @@ services:
         name: Content-Security-Policy
         value: >-
           default-src 'self';
-          script-src 'self';
+          script-src 'self' https://accounts.google.com/gsi/client;
           style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
           font-src 'self' https://fonts.gstatic.com;
-          img-src 'self' data:;
+          img-src 'self' data: https://*.googleusercontent.com;
           connect-src 'self' https:;
+          frame-src https://accounts.google.com/gsi/;
           frame-ancestors 'none';
           base-uri 'self';
           form-action 'self'
