@@ -6,7 +6,7 @@ import {
   getGetSubmissionQueryKey,
   getListChallengeSubmissionsQueryKey,
   useGetSubmission,
-  useEvaluateSubmission,
+  useReEvaluateSubmission,
 } from '@/api/generated';
 import {
   Sheet,
@@ -45,14 +45,14 @@ function ReviewDrawer() {
     submission ? `Review: ${submission.candidateName}` : 'Review',
   );
 
-  const evaluateMutation = useEvaluateSubmission();
+  const reEvaluateMutation = useReEvaluateSubmission();
 
   const modal = useRouteModal(() => {
     void navigate({ to: '/challenges/$challengeId', params: { challengeId } });
   });
 
   const handleRerun = () => {
-    evaluateMutation.mutate(
+    reEvaluateMutation.mutate(
       { submissionId },
       {
         onSuccess: () => {
@@ -89,7 +89,7 @@ function ReviewDrawer() {
         <ReviewFooter
           onRerun={handleRerun}
           onExportPdf={handleExportPdf}
-          isRerunning={evaluateMutation.isPending}
+          isRerunning={reEvaluateMutation.isPending}
         />
       </SheetContent>
     </Sheet>

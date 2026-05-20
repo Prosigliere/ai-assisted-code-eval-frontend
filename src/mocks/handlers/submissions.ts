@@ -115,4 +115,21 @@ export const submissionHandlers = [
     }
     return HttpResponse.json(triggerEvaluation(submissionId));
   }),
+
+  http.post(apiUrl('/submissions/:submissionId/re-evaluate'), ({ params }) => {
+    const submissionId = String(params.submissionId);
+    const found = findSubmissionById(submissionId);
+    if (!found) {
+      return HttpResponse.json(
+        {
+          statusCode: 404,
+          message: 'Submission not found',
+          error: 'Not Found',
+        },
+        { status: 404 },
+      );
+    }
+    db.reports.delete(submissionId);
+    return HttpResponse.json(triggerEvaluation(submissionId));
+  }),
 ];
