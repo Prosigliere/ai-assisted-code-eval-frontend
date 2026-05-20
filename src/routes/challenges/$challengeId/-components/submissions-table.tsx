@@ -23,8 +23,7 @@ export function SubmissionsTable({
     query: {
       placeholderData: keepPreviousData,
       refetchInterval: (query) => {
-        const items = query.state.data?.data?.items;
-        return pollWhileListPending(items);
+        return pollWhileListPending(query.state.data?.data.items);
       },
     },
   });

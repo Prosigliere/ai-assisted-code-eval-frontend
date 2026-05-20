@@ -1,4 +1,4 @@
-import type { SubmissionDetailDto } from '@/api/generated';
+import { SubmissionStatus, type SubmissionDetailDto } from '@/api/generated';
 import { ResourceChip } from '@/components/ui/resource-chip';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -24,7 +24,7 @@ function PendingState({ submission }: { submission: SubmissionDetailDto }) {
     <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
       <StatusPill status={toPillStatus(submission.status)} />
       <p className="text-sm text-fg-muted">
-        {submission.status === 'error'
+        {submission.status === SubmissionStatus.error
           ? 'The evaluation encountered an error.'
           : 'Evaluation is in progress. Results will appear here once complete.'}
       </p>
@@ -40,7 +40,7 @@ export function ReviewBody({
   if (!submission) return <LoadingState />;
 
   const report = submission.report;
-  if (report == null || submission.status !== 'complete') {
+  if (report == null || submission.status !== SubmissionStatus.complete) {
     return <PendingState submission={submission} />;
   }
 

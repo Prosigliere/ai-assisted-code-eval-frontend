@@ -34,14 +34,12 @@ function ReviewDrawer() {
   const result = useGetSubmission(submissionId, {
     query: {
       refetchInterval: (query) => {
-        const resp = query.state.data;
-        const status = resp?.status === 200 ? resp.data.status : undefined;
-        return pollWhileSubmissionPending(status);
+        return pollWhileSubmissionPending(query.state.data?.data.status);
       },
     },
   });
 
-  const submission = result.data?.status === 200 ? result.data.data : undefined;
+  const submission = result.data?.data;
 
   useDocumentTitle(
     submission ? `Review: ${submission.candidateName}` : 'Review',

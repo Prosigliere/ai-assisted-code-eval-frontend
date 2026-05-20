@@ -27,30 +27,14 @@ export interface HealthDto {
   status: string;
 }
 
-export interface CreateUserDto {
-  /** User email address */
-  email: string;
-  /** User password */
-  password: string;
-  /** Username of the user */
-  username: string;
-  /** Role identifier for the user */
-  roleId: number;
+export interface GoogleAuthDto {
+  /** Google Identity Services ID token (a signed JWT) from the frontend. */
+  credential: string;
 }
 
-export interface UserDto {
-  /** Unique user identifier */
-  id: string;
-  /** User email address */
-  email: string;
-  /** Username of the user */
-  username: string;
-  /** Role identifier for the user */
-  roleId: number;
-  /** Timestamp when the user was created */
-  createdAt: string;
-  /** Timestamp when the user was last updated */
-  updatedAt: string;
+export interface AuthResponseDto {
+  /** JWT access token */
+  accessToken: string;
 }
 
 export interface ErrorDto {
@@ -60,6 +44,34 @@ export interface ErrorDto {
   message: string;
   /** Short error type identifier */
   error: string;
+}
+
+/**
+ * Role identifier for the user
+ */
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];
+
+export const UserRole = {
+  NUMBER_1: 1,
+  NUMBER_2: 2,
+} as const;
+
+export interface UserDto {
+  /** Unique user identifier */
+  id: string;
+  /** User email address */
+  email: string;
+  /**
+   * Display name from the identity provider
+   * @nullable
+   */
+  name?: string | null;
+  /** Role identifier for the user */
+  roleId: UserRole;
+  /** Timestamp when the user was created */
+  createdAt: string;
+  /** Timestamp when the user was last updated */
+  updatedAt: string;
 }
 
 export interface CreateChallengeDto {
@@ -345,8 +357,6 @@ export type healthCheckResponse200 = {
 export type healthCheckResponseSuccess = healthCheckResponse200 & {
   headers: Headers;
 };
-export type healthCheckResponse = healthCheckResponseSuccess;
-
 export const getHealthCheckUrl = () => {
   return `/health`;
 };
@@ -356,8 +366,8 @@ export const getHealthCheckUrl = () => {
  */
 export const healthCheck = async (
   options?: RequestInit,
-): Promise<healthCheckResponse> => {
-  return customFetch<healthCheckResponse>(getHealthCheckUrl(), {
+): Promise<healthCheckResponseSuccess> => {
+  return customFetch<healthCheckResponseSuccess>(getHealthCheckUrl(), {
     ...options,
     method: 'GET',
   });
@@ -482,53 +492,64 @@ export function useHealthCheck<
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-export type createUserResponse201 = {
-  data: UserDto;
-  status: 201;
+export type signInWithGoogleResponse200 = {
+  data: AuthResponseDto;
+  status: 200;
 };
 
-export type createUserResponseSuccess = createUserResponse201 & {
+export type signInWithGoogleResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
+export type signInWithGoogleResponseSuccess = signInWithGoogleResponse200 & {
   headers: Headers;
 };
-export type createUserResponse = createUserResponseSuccess;
+export type signInWithGoogleResponseError = signInWithGoogleResponse401 & {
+  headers: Headers;
+};
 
-export const getCreateUserUrl = () => {
-  return `/users`;
+export const getSignInWithGoogleUrl = () => {
+  return `/auth/google`;
 };
 
 /**
- * @summary Register a new user
+ * Verifies a Google Identity Services credential, enforces the allowed email domain, and returns an app JWT access token.
+ * @summary Sign in with Google
  */
-export const createUser = async (
-  createUserDto: CreateUserDto,
+export const signInWithGoogle = async (
+  googleAuthDto: GoogleAuthDto,
   options?: RequestInit,
-): Promise<createUserResponse> => {
-  return customFetch<createUserResponse>(getCreateUserUrl(), {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createUserDto),
-  });
+): Promise<signInWithGoogleResponseSuccess> => {
+  return customFetch<signInWithGoogleResponseSuccess>(
+    getSignInWithGoogleUrl(),
+    {
+      ...options,
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...options?.headers },
+      body: JSON.stringify(googleAuthDto),
+    },
+  );
 };
 
-export const getCreateUserMutationOptions = <
-  TError = unknown,
+export const getSignInWithGoogleMutationOptions = <
+  TError = ErrorDto,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof createUser>>,
+    Awaited<ReturnType<typeof signInWithGoogle>>,
     TError,
-    { data: CreateUserDto },
+    { data: GoogleAuthDto },
     TContext
   >;
   request?: SecondParameter<typeof customFetch>;
 }): UseMutationOptions<
-  Awaited<ReturnType<typeof createUser>>,
+  Awaited<ReturnType<typeof signInWithGoogle>>,
   TError,
-  { data: CreateUserDto },
+  { data: GoogleAuthDto },
   TContext
 > => {
-  const mutationKey = ['createUser'];
+  const mutationKey = ['signInWithGoogle'];
   const { mutation: mutationOptions, request: requestOptions } = options
     ? options.mutation &&
       'mutationKey' in options.mutation &&
@@ -538,44 +559,44 @@ export const getCreateUserMutationOptions = <
     : { mutation: { mutationKey }, request: undefined };
 
   const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof createUser>>,
-    { data: CreateUserDto }
+    Awaited<ReturnType<typeof signInWithGoogle>>,
+    { data: GoogleAuthDto }
   > = (props) => {
     const { data } = props ?? {};
 
-    return createUser(data, requestOptions);
+    return signInWithGoogle(data, requestOptions);
   };
 
   return { mutationFn, ...mutationOptions };
 };
 
-export type CreateUserMutationResult = NonNullable<
-  Awaited<ReturnType<typeof createUser>>
+export type SignInWithGoogleMutationResult = NonNullable<
+  Awaited<ReturnType<typeof signInWithGoogle>>
 >;
-export type CreateUserMutationBody = CreateUserDto;
-export type CreateUserMutationError = unknown;
+export type SignInWithGoogleMutationBody = GoogleAuthDto;
+export type SignInWithGoogleMutationError = ErrorDto;
 
 /**
- * @summary Register a new user
+ * @summary Sign in with Google
  */
-export const useCreateUser = <TError = unknown, TContext = unknown>(
+export const useSignInWithGoogle = <TError = ErrorDto, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof createUser>>,
+      Awaited<ReturnType<typeof signInWithGoogle>>,
       TError,
-      { data: CreateUserDto },
+      { data: GoogleAuthDto },
       TContext
     >;
     request?: SecondParameter<typeof customFetch>;
   },
   queryClient?: QueryClient,
 ): UseMutationResult<
-  Awaited<ReturnType<typeof createUser>>,
+  Awaited<ReturnType<typeof signInWithGoogle>>,
   TError,
-  { data: CreateUserDto },
+  { data: GoogleAuthDto },
   TContext
 > => {
-  return useMutation(getCreateUserMutationOptions(options), queryClient);
+  return useMutation(getSignInWithGoogleMutationOptions(options), queryClient);
 };
 
 export type listUsersResponse200 = {
@@ -586,8 +607,6 @@ export type listUsersResponse200 = {
 export type listUsersResponseSuccess = listUsersResponse200 & {
   headers: Headers;
 };
-export type listUsersResponse = listUsersResponseSuccess;
-
 export const getListUsersUrl = () => {
   return `/users`;
 };
@@ -597,8 +616,8 @@ export const getListUsersUrl = () => {
  */
 export const listUsers = async (
   options?: RequestInit,
-): Promise<listUsersResponse> => {
-  return customFetch<listUsersResponse>(getListUsersUrl(), {
+): Promise<listUsersResponseSuccess> => {
+  return customFetch<listUsersResponseSuccess>(getListUsersUrl(), {
     ...options,
     method: 'GET',
   });
@@ -740,8 +759,6 @@ export type getUserResponseError = getUserResponse404 & {
   headers: Headers;
 };
 
-export type getUserResponse = getUserResponseSuccess | getUserResponseError;
-
 export const getGetUserUrl = (userId: string) => {
   return `/users/${userId}`;
 };
@@ -752,8 +769,8 @@ export const getGetUserUrl = (userId: string) => {
 export const getUser = async (
   userId: string,
   options?: RequestInit,
-): Promise<getUserResponse> => {
-  return customFetch<getUserResponse>(getGetUserUrl(userId), {
+): Promise<getUserResponseSuccess> => {
+  return customFetch<getUserResponseSuccess>(getGetUserUrl(userId), {
     ...options,
     method: 'GET',
   });
@@ -896,8 +913,6 @@ export type createChallengeResponse201 = {
 export type createChallengeResponseSuccess = createChallengeResponse201 & {
   headers: Headers;
 };
-export type createChallengeResponse = createChallengeResponseSuccess;
-
 export const getCreateChallengeUrl = () => {
   return `/challenges`;
 };
@@ -908,8 +923,8 @@ export const getCreateChallengeUrl = () => {
 export const createChallenge = async (
   createChallengeDto: CreateChallengeDto,
   options?: RequestInit,
-): Promise<createChallengeResponse> => {
-  return customFetch<createChallengeResponse>(getCreateChallengeUrl(), {
+): Promise<createChallengeResponseSuccess> => {
+  return customFetch<createChallengeResponseSuccess>(getCreateChallengeUrl(), {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
@@ -992,8 +1007,6 @@ export type listChallengesResponse200 = {
 export type listChallengesResponseSuccess = listChallengesResponse200 & {
   headers: Headers;
 };
-export type listChallengesResponse = listChallengesResponseSuccess;
-
 export const getListChallengesUrl = () => {
   return `/challenges`;
 };
@@ -1003,8 +1016,8 @@ export const getListChallengesUrl = () => {
  */
 export const listChallenges = async (
   options?: RequestInit,
-): Promise<listChallengesResponse> => {
-  return customFetch<listChallengesResponse>(getListChallengesUrl(), {
+): Promise<listChallengesResponseSuccess> => {
+  return customFetch<listChallengesResponseSuccess>(getListChallengesUrl(), {
     ...options,
     method: 'GET',
   });
@@ -1146,10 +1159,6 @@ export type getChallengeResponseError = getChallengeResponse404 & {
   headers: Headers;
 };
 
-export type getChallengeResponse =
-  | getChallengeResponseSuccess
-  | getChallengeResponseError;
-
 export const getGetChallengeUrl = (challengeId: string) => {
   return `/challenges/${challengeId}`;
 };
@@ -1160,11 +1169,14 @@ export const getGetChallengeUrl = (challengeId: string) => {
 export const getChallenge = async (
   challengeId: string,
   options?: RequestInit,
-): Promise<getChallengeResponse> => {
-  return customFetch<getChallengeResponse>(getGetChallengeUrl(challengeId), {
-    ...options,
-    method: 'GET',
-  });
+): Promise<getChallengeResponseSuccess> => {
+  return customFetch<getChallengeResponseSuccess>(
+    getGetChallengeUrl(challengeId),
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
 };
 
 export const getGetChallengeQueryKey = (challengeId: string) => {
@@ -1316,10 +1328,6 @@ export type updateChallengeResponseError = updateChallengeResponse404 & {
   headers: Headers;
 };
 
-export type updateChallengeResponse =
-  | updateChallengeResponseSuccess
-  | updateChallengeResponseError;
-
 export const getUpdateChallengeUrl = (challengeId: string) => {
   return `/challenges/${challengeId}`;
 };
@@ -1331,8 +1339,8 @@ export const updateChallenge = async (
   challengeId: string,
   updateChallengeDto: UpdateChallengeDto,
   options?: RequestInit,
-): Promise<updateChallengeResponse> => {
-  return customFetch<updateChallengeResponse>(
+): Promise<updateChallengeResponseSuccess> => {
+  return customFetch<updateChallengeResponseSuccess>(
     getUpdateChallengeUrl(challengeId),
     {
       ...options,
@@ -1427,10 +1435,6 @@ export type deleteChallengeResponseError = deleteChallengeResponse404 & {
   headers: Headers;
 };
 
-export type deleteChallengeResponse =
-  | deleteChallengeResponseSuccess
-  | deleteChallengeResponseError;
-
 export const getDeleteChallengeUrl = (challengeId: string) => {
   return `/challenges/${challengeId}`;
 };
@@ -1441,8 +1445,8 @@ export const getDeleteChallengeUrl = (challengeId: string) => {
 export const deleteChallenge = async (
   challengeId: string,
   options?: RequestInit,
-): Promise<deleteChallengeResponse> => {
-  return customFetch<deleteChallengeResponse>(
+): Promise<deleteChallengeResponseSuccess> => {
+  return customFetch<deleteChallengeResponseSuccess>(
     getDeleteChallengeUrl(challengeId),
     {
       ...options,
@@ -1527,9 +1531,6 @@ export type createChallengeSubmissionResponseSuccess =
   createChallengeSubmissionResponse201 & {
     headers: Headers;
   };
-export type createChallengeSubmissionResponse =
-  createChallengeSubmissionResponseSuccess;
-
 export const getCreateChallengeSubmissionUrl = (challengeId: string) => {
   return `/challenges/${challengeId}/submissions`;
 };
@@ -1541,8 +1542,8 @@ export const createChallengeSubmission = async (
   challengeId: string,
   createSubmissionDto: CreateSubmissionDto,
   options?: RequestInit,
-): Promise<createChallengeSubmissionResponse> => {
-  return customFetch<createChallengeSubmissionResponse>(
+): Promise<createChallengeSubmissionResponseSuccess> => {
+  return customFetch<createChallengeSubmissionResponseSuccess>(
     getCreateChallengeSubmissionUrl(challengeId),
     {
       ...options,
@@ -1635,9 +1636,6 @@ export type listChallengeSubmissionsResponseSuccess =
   listChallengeSubmissionsResponse200 & {
     headers: Headers;
   };
-export type listChallengeSubmissionsResponse =
-  listChallengeSubmissionsResponseSuccess;
-
 export const getListChallengeSubmissionsUrl = (
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
@@ -1664,8 +1662,8 @@ export const listChallengeSubmissions = async (
   challengeId: string,
   params?: ListChallengeSubmissionsParams,
   options?: RequestInit,
-): Promise<listChallengeSubmissionsResponse> => {
-  return customFetch<listChallengeSubmissionsResponse>(
+): Promise<listChallengeSubmissionsResponseSuccess> => {
+  return customFetch<listChallengeSubmissionsResponseSuccess>(
     getListChallengeSubmissionsUrl(challengeId, params),
     {
       ...options,
@@ -1863,10 +1861,6 @@ export type getSubmissionResponseError = getSubmissionResponse404 & {
   headers: Headers;
 };
 
-export type getSubmissionResponse =
-  | getSubmissionResponseSuccess
-  | getSubmissionResponseError;
-
 export const getGetSubmissionUrl = (submissionId: string) => {
   return `/submissions/${submissionId}`;
 };
@@ -1877,11 +1871,14 @@ export const getGetSubmissionUrl = (submissionId: string) => {
 export const getSubmission = async (
   submissionId: string,
   options?: RequestInit,
-): Promise<getSubmissionResponse> => {
-  return customFetch<getSubmissionResponse>(getGetSubmissionUrl(submissionId), {
-    ...options,
-    method: 'GET',
-  });
+): Promise<getSubmissionResponseSuccess> => {
+  return customFetch<getSubmissionResponseSuccess>(
+    getGetSubmissionUrl(submissionId),
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
 };
 
 export const getGetSubmissionQueryKey = (submissionId: string) => {
@@ -2033,10 +2030,6 @@ export type deleteSubmissionResponseError = deleteSubmissionResponse404 & {
   headers: Headers;
 };
 
-export type deleteSubmissionResponse =
-  | deleteSubmissionResponseSuccess
-  | deleteSubmissionResponseError;
-
 export const getDeleteSubmissionUrl = (submissionId: string) => {
   return `/submissions/${submissionId}`;
 };
@@ -2047,8 +2040,8 @@ export const getDeleteSubmissionUrl = (submissionId: string) => {
 export const deleteSubmission = async (
   submissionId: string,
   options?: RequestInit,
-): Promise<deleteSubmissionResponse> => {
-  return customFetch<deleteSubmissionResponse>(
+): Promise<deleteSubmissionResponseSuccess> => {
+  return customFetch<deleteSubmissionResponseSuccess>(
     getDeleteSubmissionUrl(submissionId),
     {
       ...options,
@@ -2142,10 +2135,6 @@ export type evaluateSubmissionResponseError = evaluateSubmissionResponse404 & {
   headers: Headers;
 };
 
-export type evaluateSubmissionResponse =
-  | evaluateSubmissionResponseSuccess
-  | evaluateSubmissionResponseError;
-
 export const getEvaluateSubmissionUrl = (submissionId: string) => {
   return `/submissions/${submissionId}/evaluate`;
 };
@@ -2156,8 +2145,8 @@ export const getEvaluateSubmissionUrl = (submissionId: string) => {
 export const evaluateSubmission = async (
   submissionId: string,
   options?: RequestInit,
-): Promise<evaluateSubmissionResponse> => {
-  return customFetch<evaluateSubmissionResponse>(
+): Promise<evaluateSubmissionResponseSuccess> => {
+  return customFetch<evaluateSubmissionResponseSuccess>(
     getEvaluateSubmissionUrl(submissionId),
     {
       ...options,

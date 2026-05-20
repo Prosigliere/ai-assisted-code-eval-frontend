@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { loginAsMockUser } from './helpers/login';
 
 test('Create challenge journey: open dialog → fill form → submit → new card appears', async ({
   page,
 }) => {
+  await loginAsMockUser(page);
   await page.goto('/challenges');
 
   await expect(page.getByText('Senior Frontend Engineer')).toBeVisible({

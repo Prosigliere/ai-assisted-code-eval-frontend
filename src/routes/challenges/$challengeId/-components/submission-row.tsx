@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import type { SubmissionDto } from '@/api/generated';
+import { SubmissionStatus, type SubmissionDto } from '@/api/generated';
 import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
@@ -20,7 +20,7 @@ export function SubmissionRow({
   submission: SubmissionDto;
   challengeId: string;
 }) {
-  const isComplete = submission.status === 'complete';
+  const isComplete = submission.status === SubmissionStatus.complete;
   const color = getAvatarColor(submission.candidateName);
 
   return (

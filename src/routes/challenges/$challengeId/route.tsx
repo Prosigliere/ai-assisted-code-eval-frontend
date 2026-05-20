@@ -4,7 +4,6 @@ import {
   getGetChallengeQueryOptions,
   getListChallengeSubmissionsQueryOptions,
   useGetChallenge,
-  type ChallengeDetailDto,
 } from '@/api/generated';
 import { Badge } from '@/components/ui/badge';
 import { LinkButton } from '@/components/ui/link-button';
@@ -58,7 +57,7 @@ function ChallengeDetailPage() {
   const { challengeId } = Route.useParams();
   const search = Route.useSearch();
   const result = useGetChallenge(challengeId);
-  const challenge = result.data?.data as ChallengeDetailDto | undefined;
+  const challenge = result.data?.data;
 
   useDocumentTitle(challenge?.name);
 
