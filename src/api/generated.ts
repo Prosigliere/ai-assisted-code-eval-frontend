@@ -52,8 +52,8 @@ export interface ErrorDto {
 export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
 export const UserRole = {
-  NUMBER_1: 1,
-  NUMBER_2: 2,
+  Admin: 1,
+  Member: 2,
 } as const;
 
 export interface UserDto {
@@ -2221,6 +2221,115 @@ export const useEvaluateSubmission = <TError = ErrorDto, TContext = unknown>(
 > => {
   return useMutation(
     getEvaluateSubmissionMutationOptions(options),
+    queryClient,
+  );
+};
+
+export type reEvaluateSubmissionResponse200 = {
+  data: EvaluateResponseDto;
+  status: 200;
+};
+
+export type reEvaluateSubmissionResponse404 = {
+  data: ErrorDto;
+  status: 404;
+};
+
+export type reEvaluateSubmissionResponseSuccess =
+  reEvaluateSubmissionResponse200 & {
+    headers: Headers;
+  };
+export type reEvaluateSubmissionResponseError =
+  reEvaluateSubmissionResponse404 & {
+    headers: Headers;
+  };
+
+export const getReEvaluateSubmissionUrl = (submissionId: string) => {
+  return `/submissions/${submissionId}/re-evaluate`;
+};
+
+/**
+ * @summary Delete existing report and re-trigger evaluation
+ */
+export const reEvaluateSubmission = async (
+  submissionId: string,
+  options?: RequestInit,
+): Promise<reEvaluateSubmissionResponseSuccess> => {
+  return customFetch<reEvaluateSubmissionResponseSuccess>(
+    getReEvaluateSubmissionUrl(submissionId),
+    {
+      ...options,
+      method: 'POST',
+    },
+  );
+};
+
+export const getReEvaluateSubmissionMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof reEvaluateSubmission>>,
+    TError,
+    { submissionId: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof reEvaluateSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  const mutationKey = ['reEvaluateSubmission'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof reEvaluateSubmission>>,
+    { submissionId: string }
+  > = (props) => {
+    const { submissionId } = props ?? {};
+
+    return reEvaluateSubmission(submissionId, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ReEvaluateSubmissionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof reEvaluateSubmission>>
+>;
+
+export type ReEvaluateSubmissionMutationError = ErrorDto;
+
+/**
+ * @summary Delete existing report and re-trigger evaluation
+ */
+export const useReEvaluateSubmission = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof reEvaluateSubmission>>,
+      TError,
+      { submissionId: string },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof reEvaluateSubmission>>,
+  TError,
+  { submissionId: string },
+  TContext
+> => {
+  return useMutation(
+    getReEvaluateSubmissionMutationOptions(options),
     queryClient,
   );
 };
