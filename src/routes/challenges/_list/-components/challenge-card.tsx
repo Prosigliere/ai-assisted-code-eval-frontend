@@ -15,7 +15,7 @@ function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
   return (
     <Link
       to="/challenges/$challengeId"
-      params={{ challengeId: challenge.id }}
+      params={{ challengeId: challenge.slug }}
       className="block"
     >
       <Card className="h-full transition-shadow hover:shadow-md">

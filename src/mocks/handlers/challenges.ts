@@ -14,7 +14,8 @@ export const challengeHandlers = [
   }),
 
   http.get(apiUrl('/challenges/:challengeId'), ({ params }) => {
-    const challenge = db.challenges.find((c) => c.id === params.challengeId);
+    const key = String(params.challengeId);
+    const challenge = db.challenges.find((c) => c.id === key || c.slug === key);
     if (!challenge) {
       return HttpResponse.json(
         { statusCode: 404, message: 'Challenge not found', error: 'Not Found' },
@@ -26,8 +27,15 @@ export const challengeHandlers = [
 
   http.post(apiUrl('/challenges'), async ({ request }) => {
     const body = (await request.json()) as CreateChallengeDto;
+    const id = nextId('c');
+    const slug =
+      body.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || id;
     const challenge: ChallengeDetailDto = {
-      id: nextId('c'),
+      id,
+      slug,
       name: body.name,
       description: body.description,
       specialty: body.specialty,

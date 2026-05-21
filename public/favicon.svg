@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Assisted Code Eval">
+  <rect width="64" height="64" rx="12" fill="#2563eb"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 20 L12 32 L22 44"/>
+    <path d="M42 20 L52 32 L42 44"/>
+    <path d="M25 33 L30 38 L39 26"/>
+  </g>
+</svg>
