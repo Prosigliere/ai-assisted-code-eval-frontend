@@ -3,7 +3,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
   getListChallengeSubmissionsQueryKey,
-  useEvaluateSubmission,
+  getGetSubmissionQueryKey,
+  useReEvaluateSubmission,
   type SubmissionDto,
 } from '@/api/generated';
 import { Button } from '@/components/ui/button';
@@ -24,7 +25,7 @@ export function SubmissionRowMenu({
   challengeId: string;
 }) {
   const queryClient = useQueryClient();
-  const evaluateMutation = useEvaluateSubmission();
+  const reEvaluateMutation = useReEvaluateSubmission();
 
   return (
     <DropdownMenu>
@@ -41,13 +42,16 @@ export function SubmissionRowMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">
         <DropdownMenuItem
-          onSelect={() => {
-            evaluateMutation.mutate(
+          onClick={() => {
+            reEvaluateMutation.mutate(
               { submissionId: submission.id },
               {
                 onSuccess: () => {
                   void queryClient.invalidateQueries({
                     queryKey: getListChallengeSubmissionsQueryKey(challengeId),
+                  });
+                  void queryClient.invalidateQueries({
+                    queryKey: getGetSubmissionQueryKey(submission.id),
                   });
                   toast.success('Re-running review…');
                 },
@@ -62,7 +66,7 @@ export function SubmissionRowMenu({
           Re-run review
         </DropdownMenuItem>
         <DropdownMenuItem
-          onSelect={() => {
+          onClick={() => {
             void navigator.clipboard.writeText(submission.submissionRepo);
             toast.success('Repo URL copied to clipboard');
           }}
