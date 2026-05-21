@@ -28,25 +28,26 @@ describe('pollWhileListPending', () => {
     expect(pollWhileListPending([sub('complete'), sub('error')])).toBe(false);
   });
 
-  it('returns the interval when any is pending', () => {
-    expect(pollWhileListPending([sub('pending'), sub('complete')])).toBe(
-      POLL_INTERVAL,
-    );
+  it('returns false when only pending submissions are present', () => {
+    expect(pollWhileListPending([sub('pending'), sub('complete')])).toBe(false);
   });
 
   it('returns the interval when any is in_progress', () => {
     expect(pollWhileListPending([sub('in_progress')])).toBe(POLL_INTERVAL);
+    expect(pollWhileListPending([sub('pending'), sub('in_progress')])).toBe(
+      POLL_INTERVAL,
+    );
   });
 });
 
 describe('pollWhileSubmissionPending', () => {
-  it('keeps polling while status is unknown', () => {
-    expect(pollWhileSubmissionPending(undefined)).toBe(POLL_INTERVAL);
+  it('stops polling while status is unknown', () => {
+    expect(pollWhileSubmissionPending(undefined)).toBe(false);
   });
 
-  it('keeps polling for non-terminal statuses', () => {
-    expect(pollWhileSubmissionPending('pending')).toBe(POLL_INTERVAL);
+  it('polls only while in_progress', () => {
     expect(pollWhileSubmissionPending('in_progress')).toBe(POLL_INTERVAL);
+    expect(pollWhileSubmissionPending('pending')).toBe(false);
   });
 
   it('stops polling for terminal statuses', () => {
