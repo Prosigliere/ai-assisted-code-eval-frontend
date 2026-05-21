@@ -14,12 +14,16 @@ import {
   triggerEvaluation,
 } from '../data/seed';
 
+function resolveChallenge(idOrSlug: string) {
+  return db.challenges.find((c) => c.id === idOrSlug || c.slug === idOrSlug);
+}
+
 export const submissionHandlers = [
   http.post(
     apiUrl('/challenges/:challengeId/submissions'),
     async ({ params, request }) => {
-      const challengeId = String(params.challengeId);
-      const challenge = db.challenges.find((c) => c.id === challengeId);
+      const key = String(params.challengeId);
+      const challenge = resolveChallenge(key);
       if (!challenge) {
         return HttpResponse.json(
           {
@@ -41,9 +45,9 @@ export const submissionHandlers = [
         createdAt: new Date().toISOString(),
       };
 
-      const existing = db.submissions.get(challengeId) ?? [];
+      const existing = db.submissions.get(challenge.id) ?? [];
       existing.push(submission);
-      db.submissions.set(challengeId, existing);
+      db.submissions.set(challenge.id, existing);
 
       challenge.candidateCount = existing.length;
 
@@ -54,8 +58,9 @@ export const submissionHandlers = [
   http.get(
     apiUrl('/challenges/:challengeId/submissions'),
     ({ params, request }) => {
-      const challengeId = String(params.challengeId);
-      const subs = db.submissions.get(challengeId) ?? [];
+      const key = String(params.challengeId);
+      const challenge = resolveChallenge(key);
+      const subs = challenge ? (db.submissions.get(challenge.id) ?? []) : [];
 
       const url = new URL(request.url);
       const limit = Math.min(

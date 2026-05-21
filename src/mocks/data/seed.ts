@@ -47,6 +47,7 @@ const users: UserDto[] = [
 const challenges: ChallengeDetailDto[] = [
   {
     id: 'c1',
+    slug: 'senior-frontend-engineer',
     name: 'Senior Frontend Engineer',
     description:
       'Fix rendering bugs and add a filter feature to a React + TypeScript dashboard.',
@@ -64,6 +65,7 @@ const challenges: ChallengeDetailDto[] = [
   },
   {
     id: 'c2',
+    slug: 'backend-engineer',
     name: 'Backend Engineer',
     description:
       'Build a REST API with authentication and rate limiting using Node.js.',
@@ -81,6 +83,7 @@ const challenges: ChallengeDetailDto[] = [
   },
   {
     id: 'c3',
+    slug: 'data-engineer',
     name: 'Data Engineer',
     description:
       'Design and implement an ETL pipeline for processing large CSV datasets.',
@@ -98,6 +101,7 @@ const challenges: ChallengeDetailDto[] = [
   },
   {
     id: 'c4',
+    slug: 'mobile-developer',
     name: 'Mobile Developer',
     description:
       'Create a cross-platform mobile app with offline-first architecture.',
@@ -115,6 +119,7 @@ const challenges: ChallengeDetailDto[] = [
   },
   {
     id: 'c5',
+    slug: 'infrastructure-engineer',
     name: 'Infrastructure Engineer',
     description:
       'Set up CI/CD pipeline with Docker and Kubernetes deployment manifests.',
@@ -132,6 +137,7 @@ const challenges: ChallengeDetailDto[] = [
   },
   {
     id: 'c6',
+    slug: 'full-stack-developer',
     name: 'Full-stack Developer',
     description:
       'Build a real-time chat application with WebSocket support and message persistence.',
@@ -487,6 +493,7 @@ export const toChallengeListItem = (
   c: ChallengeDetailDto,
 ): ChallengeListItemDto => ({
   id: c.id,
+  slug: c.slug,
   name: c.name,
   description: c.description,
   specialty: c.specialty,

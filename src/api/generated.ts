@@ -52,8 +52,8 @@ export interface ErrorDto {
 export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
 export const UserRole = {
-  NUMBER_1: 1,
-  NUMBER_2: 2,
+  Admin: 1,
+  Member: 2,
 } as const;
 
 export interface UserDto {
@@ -108,6 +108,8 @@ export type ChallengeDetailDtoReviewGuidelineMd = {
 export interface ChallengeDetailDto {
   /** Unique challenge identifier */
   id: string;
+  /** URL-safe identifier derived from the name; stable across renames */
+  slug: string;
   /** Name of the challenge */
   name: string;
   /** Detailed description of the challenge */
@@ -140,6 +142,8 @@ export interface ChallengeDetailDto {
 export interface ChallengeListItemDto {
   /** Unique challenge identifier */
   id: string;
+  /** URL-safe identifier derived from the name; stable across renames */
+  slug: string;
   /** Name of the challenge */
   name: string;
   /** Detailed description of the challenge */
@@ -1164,7 +1168,7 @@ export const getGetChallengeUrl = (challengeId: string) => {
 };
 
 /**
- * @summary Get challenge by ID
+ * @summary Get challenge by id or slug
  */
 export const getChallenge = async (
   challengeId: string,
@@ -1283,7 +1287,7 @@ export function useGetChallenge<
   queryKey: DataTag<QueryKey, TData, TError>;
 };
 /**
- * @summary Get challenge by ID
+ * @summary Get challenge by id or slug
  */
 
 export function useGetChallenge<

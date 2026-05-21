@@ -1,4 +1,9 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  stripSearchParams,
+} from '@tanstack/react-router';
 import { z } from 'zod';
 import {
   getGetChallengeQueryOptions,
@@ -16,14 +21,29 @@ import { asNullableString } from '@/lib/utils';
 import { SubmissionsTable } from './-components/submissions-table';
 import { ReviewGuidelineDialog } from './-components/review-guideline-dialog';
 
+const SEARCH_DEFAULTS = {
+  limit: 10,
+  offset: 0,
+  sortBy: 'createdAt',
+  sortOrder: 'desc',
+} as const;
+
 const searchSchema = z.object({
-  limit: z.coerce.number().min(1).max(50).optional().default(10),
-  offset: z.coerce.number().min(0).optional().default(0),
+  limit: z.coerce
+    .number()
+    .min(1)
+    .max(50)
+    .optional()
+    .default(SEARCH_DEFAULTS.limit),
+  offset: z.coerce.number().min(0).optional().default(SEARCH_DEFAULTS.offset),
   sortBy: z
     .enum(['createdAt', 'score', 'candidateName', 'status'])
     .optional()
-    .default('createdAt'),
-  sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
+    .default(SEARCH_DEFAULTS.sortBy),
+  sortOrder: z
+    .enum(['asc', 'desc'])
+    .optional()
+    .default(SEARCH_DEFAULTS.sortOrder),
 });
 
 function ChallengeDetailSkeleton() {
@@ -144,6 +164,7 @@ function ChallengeDetailPage() {
 
 export const Route = createFileRoute('/challenges/$challengeId')({
   validateSearch: searchSchema,
+  search: { middlewares: [stripSearchParams(SEARCH_DEFAULTS)] },
   loaderDeps: ({ search }) => search,
   loader: ({ context, params, deps }) =>
     Promise.all([
