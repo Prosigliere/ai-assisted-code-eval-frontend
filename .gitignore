@@ -16,6 +16,9 @@ playwright.config.js
 orval.config.d.ts
 orval.config.js
 
+# generated PDF reports (client-side downloads / jsPDF Node fs fallback in tests)
+code-review-*.pdf
+
 # turbo daemon logs
 .turbo
 test-results/
