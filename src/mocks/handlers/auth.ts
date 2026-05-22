@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { apiUrl } from '../config';
+import { db } from '../data/seed';
 
 const MOCK_TOKEN =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LTEiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIn0.mock';
@@ -58,5 +59,20 @@ export const authHandlers = [
       }
     }
     return HttpResponse.json({ accessToken: MOCK_TOKEN });
+  }),
+
+  http.get(apiUrl('/auth/me'), () => {
+    const currentUser = db.users[0];
+    if (!currentUser) {
+      return HttpResponse.json(
+        {
+          statusCode: 401,
+          message: 'Not authenticated',
+          error: 'Unauthorized',
+        },
+        { status: 401 },
+      );
+    }
+    return HttpResponse.json(currentUser);
   }),
 ];

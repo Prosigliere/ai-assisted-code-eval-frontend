@@ -110,4 +110,35 @@ describe('handleFormError', () => {
       'Something went wrong. Please try again.',
     );
   });
+
+  it('skips empty segments from a trailing period', () => {
+    const { form, setError } = makeForm({ candidateName: '' });
+
+    handleFormError(
+      new ApiError('candidateName should not be empty. ', 400, null),
+      { form },
+    );
+
+    expect(setError).toHaveBeenCalledWith('candidateName', {
+      type: 'server',
+      message: 'Candidate name should not be empty',
+    });
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('only maps a repeated field once', () => {
+    const { form, setError } = makeForm({ submissionRepo: '' });
+
+    handleFormError(
+      new ApiError(
+        'submissionRepo must be a URL address. submissionRepo is invalid',
+        400,
+        null,
+      ),
+      { form },
+    );
+
+    expect(setError).toHaveBeenCalledTimes(1);
+    expect(toast.error).not.toHaveBeenCalled();
+  });
 });

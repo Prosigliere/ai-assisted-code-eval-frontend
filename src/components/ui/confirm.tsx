@@ -29,18 +29,18 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   const [options, setOptions] = React.useState<ConfirmOptions | null>(null);
   const resolverRef = React.useRef<((value: boolean) => void) | null>(null);
 
-  const settle = React.useCallback((value: boolean) => {
+  const settle = (value: boolean) => {
     resolverRef.current?.(value);
     resolverRef.current = null;
     setOptions(null);
-  }, []);
+  };
 
-  const confirm = React.useCallback<ConfirmFn>((opts) => {
+  const confirm: ConfirmFn = (opts) => {
     return new Promise<boolean>((resolve) => {
       resolverRef.current = resolve;
       setOptions(opts);
     });
-  }, []);
+  };
 
   return (
     <ConfirmContext.Provider value={confirm}>

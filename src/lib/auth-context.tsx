@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   getToken,
@@ -21,20 +21,17 @@ function emitChange() {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const token = useSyncExternalStore(subscribe, getToken, () => null);
 
-  const login = useCallback((t: string) => {
+  const login = (t: string) => {
     persistToken(t);
     emitChange();
-  }, []);
+  };
 
-  const logout = useCallback(() => {
+  const logout = () => {
     removeToken();
     emitChange();
-  }, []);
+  };
 
-  const value = useMemo(
-    () => ({ token, login, logout }),
-    [token, login, logout],
-  );
+  const value = { token, login, logout };
 
   return <AuthContext value={value}>{children}</AuthContext>;
 }

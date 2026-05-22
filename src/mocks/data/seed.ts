@@ -40,6 +40,30 @@ const users: UserDto[] = [
     createdAt: '2026-01-01T00:00:00Z',
     updatedAt: '2026-01-01T00:00:00Z',
   },
+  {
+    id: 'u2',
+    email: 'maria.santos@prosigliere.com',
+    name: 'Maria Santos',
+    roleId: 2,
+    createdAt: '2026-01-05T00:00:00Z',
+    updatedAt: '2026-01-05T00:00:00Z',
+  },
+  {
+    id: 'u3',
+    email: 'tom.becker@prosigliere.com',
+    name: 'Tom Becker',
+    roleId: 2,
+    createdAt: '2026-01-09T00:00:00Z',
+    updatedAt: '2026-01-09T00:00:00Z',
+  },
+  {
+    id: 'u4',
+    email: 'priya.nair@prosigliere.com',
+    name: 'Priya Nair',
+    roleId: 1,
+    createdAt: '2026-01-12T00:00:00Z',
+    updatedAt: '2026-01-12T00:00:00Z',
+  },
 ];
 
 // ─── Challenges ──────────────────────────────────────────────

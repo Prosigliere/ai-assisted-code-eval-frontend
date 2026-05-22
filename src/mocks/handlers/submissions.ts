@@ -51,7 +51,9 @@ export const submissionHandlers = [
 
       challenge.candidateCount = existing.length;
 
-      return HttpResponse.json(submission, { status: 201 });
+      const response = HttpResponse.json({ ...submission }, { status: 201 });
+      triggerEvaluation(submission.id);
+      return response;
     },
   ),
 
@@ -105,7 +107,7 @@ export const submissionHandlers = [
     return HttpResponse.json(toSubmissionDetail(found.submission));
   }),
 
-  http.post(apiUrl('/submissions/:submissionId/evaluate'), ({ params }) => {
+  http.delete(apiUrl('/submissions/:submissionId'), ({ params }) => {
     const submissionId = String(params.submissionId);
     const found = findSubmissionById(submissionId);
     if (!found) {
@@ -118,7 +120,18 @@ export const submissionHandlers = [
         { status: 404 },
       );
     }
-    return HttpResponse.json(triggerEvaluation(submissionId));
+
+    const { submission, challengeId } = found;
+    const remaining = (db.submissions.get(challengeId) ?? []).filter(
+      (s) => s.id !== submissionId,
+    );
+    db.submissions.set(challengeId, remaining);
+    db.reports.delete(submissionId);
+
+    const challenge = db.challenges.find((c) => c.id === challengeId);
+    if (challenge) challenge.candidateCount = remaining.length;
+
+    return HttpResponse.json(submission);
   }),
 
   http.post(apiUrl('/submissions/:submissionId/re-evaluate'), ({ params }) => {

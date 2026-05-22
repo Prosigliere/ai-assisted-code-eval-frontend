@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Bridges route-driven Base UI overlays with their open/close animations:
@@ -18,7 +18,7 @@ export function useRouteModal(navigateAway: () => void) {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = () => setOpen(false);
 
   return {
     open,

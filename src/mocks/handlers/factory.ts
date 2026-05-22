@@ -58,6 +58,7 @@ export function createCrudHandlers<T extends { id: string }>({
           {
             statusCode: 404,
             message: `${resourceName} not found`,
+            error: 'Not Found',
           },
           { status: 404 },
         );

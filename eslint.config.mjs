@@ -84,7 +84,7 @@ export default tseslint.config(
   },
   {
     // Test files use Vitest globals and patterns that trigger false positives.
-    files: ['src/**/__tests__/**', 'src/test/**'],
+    files: ['src/**/__tests__/**', 'src/test/**', 'e2e/**'],
     rules: {
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/no-unsafe-assignment': 'off',
