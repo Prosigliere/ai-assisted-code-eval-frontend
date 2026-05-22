@@ -1,17 +1,19 @@
 import { Button } from '@/components/ui/button';
 
 export function SubmissionsPagination({
-  page,
-  totalPages,
+  rangeStart,
+  rangeEnd,
   total,
+  totalPages,
   canGoPrevious,
   canGoNext,
   onPrevious,
   onNext,
 }: {
-  page: number;
-  totalPages: number;
+  rangeStart: number;
+  rangeEnd: number;
   total: number;
+  totalPages: number;
   canGoPrevious: boolean;
   canGoNext: boolean;
   onPrevious: () => void;
@@ -22,7 +24,7 @@ export function SubmissionsPagination({
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
       <span className="text-sm text-fg-subtle">
-        Page {page} of {totalPages} · {total} total
+        Showing {rangeStart}–{rangeEnd} of {total}
       </span>
       <div className="flex gap-2">
         <Button

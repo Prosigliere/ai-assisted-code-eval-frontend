@@ -48,7 +48,11 @@ function ReviewDrawer() {
   const reEvaluateMutation = useReEvaluateSubmission();
 
   const modal = useRouteModal(() => {
-    void navigate({ to: '/challenges/$challengeId', params: { challengeId } });
+    void navigate({
+      to: '/challenges/$challengeId',
+      params: { challengeId },
+      search: (prev) => prev,
+    });
   });
 
   const handleRerun = () => {
@@ -97,7 +101,11 @@ function ReviewDrawerError({ error }: { error: Error }) {
   const navigate = useNavigate();
 
   const modal = useRouteModal(() => {
-    void navigate({ to: '/challenges/$challengeId', params: { challengeId } });
+    void navigate({
+      to: '/challenges/$challengeId',
+      params: { challengeId },
+      search: (prev) => prev,
+    });
   });
 
   return (

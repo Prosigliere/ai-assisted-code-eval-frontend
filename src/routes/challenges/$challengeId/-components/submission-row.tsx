@@ -38,6 +38,7 @@ export function SubmissionRow({
             <Link
               to="/challenges/$challengeId/submissions/$submissionId"
               params={{ challengeId, submissionId: submission.id }}
+              search={(prev) => prev}
               className="rounded font-medium text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {submission.candidateName}
@@ -89,6 +90,7 @@ export function SubmissionRow({
           <LinkButton
             to="/challenges/$challengeId/submissions/$submissionId"
             params={{ challengeId, submissionId: submission.id }}
+            search={(prev) => prev}
             variant="review"
           >
             <Icon name="eye" className="size-3" />

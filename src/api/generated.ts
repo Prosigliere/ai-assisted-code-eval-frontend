@@ -234,6 +234,16 @@ export const SortOrder = {
   desc: 'desc',
 } as const;
 
+export type SubmissionScoreFilter =
+  (typeof SubmissionScoreFilter)[keyof typeof SubmissionScoreFilter];
+
+export const SubmissionScoreFilter = {
+  strong: 'strong',
+  mid: 'mid',
+  weak: 'weak',
+  unscored: 'unscored',
+} as const;
+
 export interface PaginatedSubmissionsDto {
   /** List of submissions for the current page */
   items: SubmissionDto[];
@@ -334,6 +344,17 @@ export interface EvaluateResponseDto {
   message: string;
 }
 
+/**
+ * Minimum stored score (0–100) for each score band; the single source of truth for band boundaries. Display thresholds are these ÷ 10.
+ */
+export type ScoreBandThreshold =
+  (typeof ScoreBandThreshold)[keyof typeof ScoreBandThreshold];
+
+export const ScoreBandThreshold = {
+  STRONG: 80,
+  MID: 65,
+} as const;
+
 export type ListChallengeSubmissionsParams = {
   /**
    * Maximum number of items to return
@@ -354,6 +375,19 @@ export type ListChallengeSubmissionsParams = {
    * Sort direction
    */
   sortOrder?: SortOrder;
+  /**
+   * Case-insensitive substring match against candidate name or submission repository
+   * @maxLength 200
+   */
+  search?: string;
+  /**
+   * Filter by submission status
+   */
+  status?: SubmissionStatus;
+  /**
+   * Filter by score band
+   */
+  score?: SubmissionScoreFilter;
 };
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
