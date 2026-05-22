@@ -28,7 +28,6 @@ export function ChallengeActionsMenu({
         }
       >
         <Icon name="dots" className="size-4" />
-        Actions
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">
         <DropdownMenuItem

@@ -4,7 +4,6 @@ import {
   Outlet,
   stripSearchParams,
 } from '@tanstack/react-router';
-import { z } from 'zod';
 import {
   getGetChallengeQueryOptions,
   getListChallengeSubmissionsQueryOptions,
@@ -19,33 +18,13 @@ import { RouteError } from '@/components/route-error';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { asNullableString } from '@/lib/utils';
 import { SubmissionsTable } from './-components/submissions-table';
+import {
+  SUBMISSIONS_SEARCH_DEFAULTS,
+  submissionsSearchSchema,
+  toListParams,
+} from './-components/submissions-search';
 import { ReviewGuidelineDialog } from './-components/review-guideline-dialog';
 import { ChallengeActionsMenu } from './-components/challenge-actions-menu';
-
-const SEARCH_DEFAULTS = {
-  limit: 10,
-  offset: 0,
-  sortBy: 'createdAt',
-  sortOrder: 'desc',
-} as const;
-
-const searchSchema = z.object({
-  limit: z.coerce
-    .number()
-    .min(1)
-    .max(50)
-    .optional()
-    .default(SEARCH_DEFAULTS.limit),
-  offset: z.coerce.number().min(0).optional().default(SEARCH_DEFAULTS.offset),
-  sortBy: z
-    .enum(['createdAt', 'score', 'candidateName', 'status'])
-    .optional()
-    .default(SEARCH_DEFAULTS.sortBy),
-  sortOrder: z
-    .enum(['asc', 'desc'])
-    .optional()
-    .default(SEARCH_DEFAULTS.sortOrder),
-});
 
 function ChallengeDetailSkeleton() {
   return (
@@ -160,7 +139,7 @@ function ChallengeDetailPage() {
         </LinkButton>
       </div>
 
-      <SubmissionsTable challengeId={challengeId} params={search} />
+      <SubmissionsTable challengeId={challengeId} search={search} />
 
       <Outlet />
     </>
@@ -168,8 +147,8 @@ function ChallengeDetailPage() {
 }
 
 export const Route = createFileRoute('/challenges/$challengeId')({
-  validateSearch: searchSchema,
-  search: { middlewares: [stripSearchParams(SEARCH_DEFAULTS)] },
+  validateSearch: submissionsSearchSchema,
+  search: { middlewares: [stripSearchParams(SUBMISSIONS_SEARCH_DEFAULTS)] },
   loaderDeps: ({ search }) => search,
   loader: ({ context, params, deps }) =>
     Promise.all([
@@ -177,7 +156,10 @@ export const Route = createFileRoute('/challenges/$challengeId')({
         getGetChallengeQueryOptions(params.challengeId),
       ),
       context.queryClient.ensureQueryData(
-        getListChallengeSubmissionsQueryOptions(params.challengeId, deps),
+        getListChallengeSubmissionsQueryOptions(
+          params.challengeId,
+          toListParams(deps),
+        ),
       ),
     ]),
   component: ChallengeDetailPage,
