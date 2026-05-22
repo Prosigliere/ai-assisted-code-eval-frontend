@@ -71,10 +71,6 @@ function ReviewDrawer() {
     );
   };
 
-  const handleExportPdf = () => {
-    toast.info('PDF export coming soon');
-  };
-
   return (
     <Sheet {...modal.rootProps}>
       <SheetContent
@@ -87,8 +83,8 @@ function ReviewDrawer() {
           <ReviewBody submission={submission} />
         </div>
         <ReviewFooter
+          submission={submission}
           onRerun={handleRerun}
-          onExportPdf={handleExportPdf}
           isRerunning={reEvaluateMutation.isPending}
         />
       </SheetContent>
