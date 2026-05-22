@@ -77,6 +77,14 @@ describe('CreateChallengeForm', () => {
       'New Challenge',
     );
     await user.type(
+      screen.getByPlaceholderText(/describe the challenge/i),
+      'A new challenge',
+    );
+    await user.type(
+      screen.getByPlaceholderText(/frontend, backend, data/i),
+      'Backend',
+    );
+    await user.type(
       screen.getByPlaceholderText(/github\.com\/org\/challenge/i),
       'https://github.com/test/repo',
     );

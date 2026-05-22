@@ -7,7 +7,9 @@ test('Browse → drill in: challenges list → open a challenge → submissions 
   await loginAsMockUser(page);
   await page.goto('/challenges');
 
-  await expect(page.locator('h1', { hasText: 'Code Challenges' })).toBeVisible();
+  await expect(
+    page.locator('h1', { hasText: 'Code Challenges' }),
+  ).toBeVisible();
 
   await expect(page.getByText('Senior Frontend Engineer')).toBeVisible();
 

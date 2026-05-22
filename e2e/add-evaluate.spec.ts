@@ -4,7 +4,9 @@ import { loginAsMockUser } from './helpers/login';
 test('Add candidate → evaluate → result', async ({ page }) => {
   await loginAsMockUser(page);
   await page.goto('/challenges');
-  await expect(page.locator('h1', { hasText: 'Code Challenges' })).toBeVisible();
+  await expect(
+    page.locator('h1', { hasText: 'Code Challenges' }),
+  ).toBeVisible();
 
   await page.getByText('Senior Frontend Engineer').click();
   await expect(page.locator('h2', { hasText: /Candidates/ })).toBeVisible();

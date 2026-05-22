@@ -74,6 +74,11 @@ export interface UserDto {
   updatedAt: string;
 }
 
+export interface UpdateUserRoleDto {
+  /** New role for the user */
+  roleId: UserRole;
+}
+
 export interface CreateChallengeDto {
   /** Name of the challenge */
   name: string;
@@ -603,14 +608,175 @@ export const useSignInWithGoogle = <TError = ErrorDto, TContext = unknown>(
   return useMutation(getSignInWithGoogleMutationOptions(options), queryClient);
 };
 
+export type getCurrentUserResponse200 = {
+  data: UserDto;
+  status: 200;
+};
+
+export type getCurrentUserResponse401 = {
+  data: ErrorDto;
+  status: 401;
+};
+
+export type getCurrentUserResponseSuccess = getCurrentUserResponse200 & {
+  headers: Headers;
+};
+export type getCurrentUserResponseError = getCurrentUserResponse401 & {
+  headers: Headers;
+};
+
+export const getGetCurrentUserUrl = () => {
+  return `/auth/me`;
+};
+
+/**
+ * @summary Get the current authenticated user
+ */
+export const getCurrentUser = async (
+  options?: RequestInit,
+): Promise<getCurrentUserResponseSuccess> => {
+  return customFetch<getCurrentUserResponseSuccess>(getGetCurrentUserUrl(), {
+    ...options,
+    method: 'GET',
+  });
+};
+
+export const getGetCurrentUserQueryKey = () => {
+  return [`/auth/me`] as const;
+};
+
+export const getGetCurrentUserQueryOptions = <
+  TData = Awaited<ReturnType<typeof getCurrentUser>>,
+  TError = ErrorDto,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetCurrentUserQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrentUser>>> = ({
+    signal,
+  }) => getCurrentUser({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getCurrentUser>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetCurrentUserQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getCurrentUser>>
+>;
+export type GetCurrentUserQueryError = ErrorDto;
+
+export function useGetCurrentUser<
+  TData = Awaited<ReturnType<typeof getCurrentUser>>,
+  TError = ErrorDto,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCurrentUser>>,
+          TError,
+          Awaited<ReturnType<typeof getCurrentUser>>
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCurrentUser<
+  TData = Awaited<ReturnType<typeof getCurrentUser>>,
+  TError = ErrorDto,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCurrentUser>>,
+          TError,
+          Awaited<ReturnType<typeof getCurrentUser>>
+        >,
+        'initialData'
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCurrentUser<
+  TData = Awaited<ReturnType<typeof getCurrentUser>>,
+  TError = ErrorDto,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary Get the current authenticated user
+ */
+
+export function useGetCurrentUser<
+  TData = Awaited<ReturnType<typeof getCurrentUser>>,
+  TError = ErrorDto,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetCurrentUserQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
 export type listUsersResponse200 = {
   data: UserDto[];
   status: 200;
 };
 
+export type listUsersResponse403 = {
+  data: ErrorDto;
+  status: 403;
+};
+
 export type listUsersResponseSuccess = listUsersResponse200 & {
   headers: Headers;
 };
+export type listUsersResponseError = listUsersResponse403 & {
+  headers: Headers;
+};
+
 export const getListUsersUrl = () => {
   return `/users`;
 };
@@ -633,7 +799,7 @@ export const getListUsersQueryKey = () => {
 
 export const getListUsersQueryOptions = <
   TData = Awaited<ReturnType<typeof listUsers>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(options?: {
   query?: Partial<
     UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>
@@ -658,11 +824,11 @@ export const getListUsersQueryOptions = <
 export type ListUsersQueryResult = NonNullable<
   Awaited<ReturnType<typeof listUsers>>
 >;
-export type ListUsersQueryError = unknown;
+export type ListUsersQueryError = ErrorDto;
 
 export function useListUsers<
   TData = Awaited<ReturnType<typeof listUsers>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options: {
     query: Partial<
@@ -684,7 +850,7 @@ export function useListUsers<
 };
 export function useListUsers<
   TData = Awaited<ReturnType<typeof listUsers>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -706,7 +872,7 @@ export function useListUsers<
 };
 export function useListUsers<
   TData = Awaited<ReturnType<typeof listUsers>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -724,7 +890,7 @@ export function useListUsers<
 
 export function useListUsers<
   TData = Awaited<ReturnType<typeof listUsers>>,
-  TError = unknown,
+  TError = ErrorDto,
 >(
   options?: {
     query?: Partial<
@@ -751,6 +917,11 @@ export type getUserResponse200 = {
   status: 200;
 };
 
+export type getUserResponse403 = {
+  data: ErrorDto;
+  status: 403;
+};
+
 export type getUserResponse404 = {
   data: ErrorDto;
   status: 404;
@@ -759,7 +930,7 @@ export type getUserResponse404 = {
 export type getUserResponseSuccess = getUserResponse200 & {
   headers: Headers;
 };
-export type getUserResponseError = getUserResponse404 & {
+export type getUserResponseError = (getUserResponse403 | getUserResponse404) & {
   headers: Headers;
 };
 
@@ -908,6 +1079,127 @@ export function useGetUser<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+export type updateUserRoleResponse200 = {
+  data: UserDto;
+  status: 200;
+};
+
+export type updateUserRoleResponse400 = {
+  data: ErrorDto;
+  status: 400;
+};
+
+export type updateUserRoleResponse403 = {
+  data: ErrorDto;
+  status: 403;
+};
+
+export type updateUserRoleResponse404 = {
+  data: ErrorDto;
+  status: 404;
+};
+
+export type updateUserRoleResponseSuccess = updateUserRoleResponse200 & {
+  headers: Headers;
+};
+export type updateUserRoleResponseError = (
+  | updateUserRoleResponse400
+  | updateUserRoleResponse403
+  | updateUserRoleResponse404
+) & {
+  headers: Headers;
+};
+
+export const getUpdateUserRoleUrl = (userId: string) => {
+  return `/users/${userId}/role`;
+};
+
+/**
+ * @summary Update a user's role
+ */
+export const updateUserRole = async (
+  userId: string,
+  updateUserRoleDto: UpdateUserRoleDto,
+  options?: RequestInit,
+): Promise<updateUserRoleResponseSuccess> => {
+  return customFetch<updateUserRoleResponseSuccess>(
+    getUpdateUserRoleUrl(userId),
+    {
+      ...options,
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', ...options?.headers },
+      body: JSON.stringify(updateUserRoleDto),
+    },
+  );
+};
+
+export const getUpdateUserRoleMutationOptions = <
+  TError = ErrorDto,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateUserRole>>,
+    TError,
+    { userId: string; data: UpdateUserRoleDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateUserRole>>,
+  TError,
+  { userId: string; data: UpdateUserRoleDto },
+  TContext
+> => {
+  const mutationKey = ['updateUserRole'];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      'mutationKey' in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateUserRole>>,
+    { userId: string; data: UpdateUserRoleDto }
+  > = (props) => {
+    const { userId, data } = props ?? {};
+
+    return updateUserRole(userId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateUserRoleMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateUserRole>>
+>;
+export type UpdateUserRoleMutationBody = UpdateUserRoleDto;
+export type UpdateUserRoleMutationError = ErrorDto;
+
+/**
+ * @summary Update a user's role
+ */
+export const useUpdateUserRole = <TError = ErrorDto, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof updateUserRole>>,
+      TError,
+      { userId: string; data: UpdateUserRoleDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof updateUserRole>>,
+  TError,
+  { userId: string; data: UpdateUserRoleDto },
+  TContext
+> => {
+  return useMutation(getUpdateUserRoleMutationOptions(options), queryClient);
+};
 
 export type createChallengeResponse201 = {
   data: ChallengeDetailDto;
@@ -2119,114 +2411,6 @@ export const useDeleteSubmission = <TError = ErrorDto, TContext = unknown>(
   TContext
 > => {
   return useMutation(getDeleteSubmissionMutationOptions(options), queryClient);
-};
-
-export type evaluateSubmissionResponse200 = {
-  data: EvaluateResponseDto;
-  status: 200;
-};
-
-export type evaluateSubmissionResponse404 = {
-  data: ErrorDto;
-  status: 404;
-};
-
-export type evaluateSubmissionResponseSuccess =
-  evaluateSubmissionResponse200 & {
-    headers: Headers;
-  };
-export type evaluateSubmissionResponseError = evaluateSubmissionResponse404 & {
-  headers: Headers;
-};
-
-export const getEvaluateSubmissionUrl = (submissionId: string) => {
-  return `/submissions/${submissionId}/evaluate`;
-};
-
-/**
- * @summary Trigger evaluation for a submission
- */
-export const evaluateSubmission = async (
-  submissionId: string,
-  options?: RequestInit,
-): Promise<evaluateSubmissionResponseSuccess> => {
-  return customFetch<evaluateSubmissionResponseSuccess>(
-    getEvaluateSubmissionUrl(submissionId),
-    {
-      ...options,
-      method: 'POST',
-    },
-  );
-};
-
-export const getEvaluateSubmissionMutationOptions = <
-  TError = ErrorDto,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof evaluateSubmission>>,
-    TError,
-    { submissionId: string },
-    TContext
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof evaluateSubmission>>,
-  TError,
-  { submissionId: string },
-  TContext
-> => {
-  const mutationKey = ['evaluateSubmission'];
-  const { mutation: mutationOptions, request: requestOptions } = options
-    ? options.mutation &&
-      'mutationKey' in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, request: undefined };
-
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof evaluateSubmission>>,
-    { submissionId: string }
-  > = (props) => {
-    const { submissionId } = props ?? {};
-
-    return evaluateSubmission(submissionId, requestOptions);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type EvaluateSubmissionMutationResult = NonNullable<
-  Awaited<ReturnType<typeof evaluateSubmission>>
->;
-
-export type EvaluateSubmissionMutationError = ErrorDto;
-
-/**
- * @summary Trigger evaluation for a submission
- */
-export const useEvaluateSubmission = <TError = ErrorDto, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof evaluateSubmission>>,
-      TError,
-      { submissionId: string },
-      TContext
-    >;
-    request?: SecondParameter<typeof customFetch>;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof evaluateSubmission>>,
-  TError,
-  { submissionId: string },
-  TContext
-> => {
-  return useMutation(
-    getEvaluateSubmissionMutationOptions(options),
-    queryClient,
-  );
 };
 
 export type reEvaluateSubmissionResponse200 = {

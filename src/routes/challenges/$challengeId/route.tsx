@@ -20,6 +20,7 @@ import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { asNullableString } from '@/lib/utils';
 import { SubmissionsTable } from './-components/submissions-table';
 import { ReviewGuidelineDialog } from './-components/review-guideline-dialog';
+import { ChallengeActionsMenu } from './-components/challenge-actions-menu';
 
 const SEARCH_DEFAULTS = {
   limit: 10,
@@ -122,6 +123,10 @@ function ChallengeDetailPage() {
           </div>
           <p className="text-base text-fg-muted">{challenge.description}</p>
         </div>
+        <ChallengeActionsMenu
+          challengeId={challengeId}
+          challengeName={challenge.name}
+        />
       </div>
 
       <div className="mb-8 flex flex-wrap items-center gap-3">

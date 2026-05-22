@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 import { useBlocker } from '@tanstack/react-router';
 import { useConfirm } from '@/components/ui/confirm';
 import type { useRouteModal } from '@/lib/useRouteModal';
@@ -20,7 +20,7 @@ export function useUnsavedChangesGuard({ modal, hasUnsavedChanges }: Options) {
   const confirm = useConfirm();
   const discardConfirmed = useRef(false);
 
-  const confirmDiscard = useCallback(async () => {
+  const confirmDiscard = async () => {
     if (discardConfirmed.current || !hasUnsavedChanges()) return true;
 
     const ok = await confirm({
@@ -34,7 +34,7 @@ export function useUnsavedChangesGuard({ modal, hasUnsavedChanges }: Options) {
 
     if (ok) discardConfirmed.current = true;
     return ok;
-  }, [confirm, hasUnsavedChanges]);
+  };
 
   // discardConfirmed keeps the deferred navigate() from useRouteModal from
   // prompting a second time after the overlay has already been confirmed.
@@ -43,28 +43,25 @@ export function useUnsavedChangesGuard({ modal, hasUnsavedChanges }: Options) {
     enableBeforeUnload: hasUnsavedChanges,
   });
 
-  const onOpenChange = useCallback(
-    (next: boolean) => {
-      if (next) {
-        modal.rootProps.onOpenChange(true);
-        return;
-      }
-      if (discardConfirmed.current || !hasUnsavedChanges()) {
-        modal.rootProps.onOpenChange(false);
-        return;
-      }
-      void confirmDiscard().then((ok) => {
-        if (ok) modal.rootProps.onOpenChange(false);
-      });
-    },
-    [modal, hasUnsavedChanges, confirmDiscard],
-  );
+  const onOpenChange = (next: boolean) => {
+    if (next) {
+      modal.rootProps.onOpenChange(true);
+      return;
+    }
+    if (discardConfirmed.current || !hasUnsavedChanges()) {
+      modal.rootProps.onOpenChange(false);
+      return;
+    }
+    void confirmDiscard().then((ok) => {
+      if (ok) modal.rootProps.onOpenChange(false);
+    });
+  };
 
-  const close = useCallback(() => {
+  const close = () => {
     void confirmDiscard().then((ok) => {
       if (ok) modal.close();
     });
-  }, [modal, confirmDiscard]);
+  };
 
   return {
     close,
