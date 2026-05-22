@@ -14,6 +14,7 @@ export default defineConfig({
           groups: [
             { name: 'react', test: /node_modules\/(react|react-dom)\// },
             { name: 'tanstack', test: /node_modules\/@tanstack\// },
+            { name: 'jspdf', test: /node_modules\/jspdf\// },
             {
               name: 'markdown',
               test: /[/](react-markdown|remark-[\w-]+|rehype-[\w-]+|mdast-util-[\w-]+|micromark[\w-]*|hast-util-[\w-]+|unist-util-[\w-]+|vfile|vfile-message|unified|devlop|trough|bail|property-information|space-separated-tokens|comma-separated-tokens|html-url-attributes|decode-named-character-reference|character-entities[\w-]*|stringify-entities|longest-streak|zwitch|ccount|estree-util-[\w-]+)[@/]/,

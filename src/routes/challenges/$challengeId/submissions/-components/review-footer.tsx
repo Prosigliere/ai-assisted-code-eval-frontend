@@ -1,16 +1,18 @@
+import type { SubmissionDetailDto } from '@/api/generated';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
+import { ExportPdfButton } from './export-pdf-button';
 
 interface ReviewFooterProps {
+  submission: SubmissionDetailDto | undefined;
   onRerun: () => void;
-  onExportPdf: () => void;
   isRerunning: boolean;
 }
 
 export function ReviewFooter({
+  submission,
   onRerun,
-  onExportPdf,
   isRerunning,
 }: ReviewFooterProps) {
   return (
@@ -27,14 +29,7 @@ export function ReviewFooter({
         />
         Re-run review
       </Button>
-      <Button
-        variant="primary"
-        onClick={onExportPdf}
-        className="h-10 w-full gap-2 rounded-md px-4 text-base font-semibold sm:w-auto"
-      >
-        <Icon name="download" className="size-3.5" />
-        Export PDF report
-      </Button>
+      <ExportPdfButton submission={submission} />
     </div>
   );
 }
