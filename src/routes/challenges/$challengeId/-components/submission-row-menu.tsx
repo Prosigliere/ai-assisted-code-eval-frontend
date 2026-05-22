@@ -65,15 +65,6 @@ export function SubmissionRowMenu({
           <Icon name="refresh" className="size-4" />
           Re-run review
         </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => {
-            void navigator.clipboard.writeText(submission.submissionRepo);
-            toast.success('Repo URL copied to clipboard');
-          }}
-        >
-          <Icon name="copy" className="size-4" />
-          Copy repo URL
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
