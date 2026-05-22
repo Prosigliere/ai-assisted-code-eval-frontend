@@ -1,10 +1,12 @@
 import { Link } from '@tanstack/react-router';
+import { toast } from 'sonner';
 import { SubmissionStatus, type SubmissionDto } from '@/api/generated';
 import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { stripProtocol, truncateMiddle } from '@/lib/repo';
 import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
 import { StatusPill } from '@/components/ui/status-pill';
@@ -49,15 +51,29 @@ export function SubmissionRow({
         </div>
       </TableCell>
       <TableCell className="hidden md:table-cell">
-        <a
-          href={submission.submissionRepo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          {truncateMiddle(stripProtocol(submission.submissionRepo), 35)}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <div className="group/repo flex items-center gap-1">
+          <a
+            href={submission.submissionRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {truncateMiddle(stripProtocol(submission.submissionRepo), 35)}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Copy repo URL"
+            className="opacity-0 transition-opacity group-hover/repo:opacity-100 focus-visible:opacity-100"
+            onClick={() => {
+              void navigator.clipboard.writeText(submission.submissionRepo);
+              toast.success('Repo URL copied to clipboard');
+            }}
+          >
+            <Icon name="copy" />
+          </Button>
+        </div>
       </TableCell>
       <TableCell>
         <ScorePill value={submission.score} scale={100} />
