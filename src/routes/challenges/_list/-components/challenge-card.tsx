@@ -22,7 +22,13 @@ function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
         <CardHeader>
           <div className="flex items-start justify-between gap-2">
             <CardTitle>{challenge.name}</CardTitle>
-            <Badge variant="secondary">{challenge.specialty}</Badge>
+            <Badge variant="secondary" className="hidden sm:inline-flex">
+              {challenge.specialty}
+            </Badge>
+            <Icon
+              name="chevron-right"
+              className="size-5 shrink-0 text-fg-faint sm:hidden"
+            />
           </div>
           <CardDescription className="line-clamp-2">
             {challenge.description}

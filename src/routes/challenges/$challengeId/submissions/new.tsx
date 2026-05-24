@@ -99,7 +99,7 @@ function AddCandidateDialog() {
 
   return (
     <Dialog {...modal.rootProps}>
-      <DialogContent>
+      <DialogContent onDismiss={modal.confirmClose}>
         <DialogHeader>
           <DialogTitle>Add candidate</DialogTitle>
           <DialogDescription>

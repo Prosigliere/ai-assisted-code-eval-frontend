@@ -57,14 +57,19 @@ export function useUnsavedChangesGuard({ modal, hasUnsavedChanges }: Options) {
     });
   };
 
-  const close = () => {
-    void confirmDiscard().then((ok) => {
+  const confirmClose = () =>
+    confirmDiscard().then((ok) => {
       if (ok) modal.close();
+      return ok;
     });
+
+  const close = () => {
+    void confirmClose();
   };
 
   return {
     close,
+    confirmClose,
     rootProps: {
       ...modal.rootProps,
       onOpenChange,

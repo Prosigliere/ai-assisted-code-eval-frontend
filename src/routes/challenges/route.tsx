@@ -11,13 +11,13 @@ function ChallengesLoadingSkeleton() {
     <div
       role="status"
       aria-busy="true"
-      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"
+      className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8"
     >
       <span className="sr-only">Loading…</span>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2">
           <Skeleton className="h-7 w-40" />
-          <Skeleton className="mt-2 h-4 w-72" />
+          <Skeleton className="h-4 w-72" />
         </div>
         <Skeleton className="h-9 w-36 rounded-md" />
       </div>
@@ -26,7 +26,7 @@ function ChallengesLoadingSkeleton() {
           <Card key={i} className="h-full">
             <CardHeader>
               <Skeleton className="h-5 w-3/4" />
-              <Skeleton className="mt-1 h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
             </CardHeader>
             <CardContent>
               <Skeleton className="h-4 w-1/2" />

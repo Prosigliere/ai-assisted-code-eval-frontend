@@ -4,7 +4,7 @@ export function FollowUpQuestions({ questions }: { questions: string[] }) {
   if (questions.length === 0) return null;
 
   return (
-    <section className="mb-7">
+    <section className="flex flex-col gap-3">
       <SectionHeading>Suggested Follow-up Questions</SectionHeading>
       <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
         {questions.map((q, i) => (

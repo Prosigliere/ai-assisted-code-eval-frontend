@@ -10,14 +10,14 @@ import {
   useGetChallenge,
 } from '@/api/generated';
 import { Badge } from '@/components/ui/badge';
-import { LinkButton } from '@/components/ui/link-button';
+import { PageAction } from '@/components/ui/page-action';
 import { ResourceChip } from '@/components/ui/resource-chip';
 import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RouteError } from '@/components/route-error';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { asNullableString } from '@/lib/utils';
-import { SubmissionsTable } from './-components/submissions-table';
+import { SubmissionsList } from './-components/submissions-list';
 import {
   SUBMISSIONS_SEARCH_DEFAULTS,
   submissionsSearchSchema,
@@ -28,26 +28,34 @@ import { ChallengeActionsMenu } from './-components/challenge-actions-menu';
 
 function ChallengeDetailSkeleton() {
   return (
-    <div role="status" aria-busy="true">
+    <div
+      role="status"
+      aria-busy="true"
+      className="flex flex-col gap-6 sm:gap-8"
+    >
       <span className="sr-only">Loading challenge…</span>
-      <Skeleton className="mb-6 h-4 w-32" />
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-7 w-56" />
-            <Skeleton className="h-5 w-20 rounded-full" />
+      <div className="flex flex-col gap-4 sm:gap-6">
+        <Skeleton className="h-4 w-32" />
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-7 w-56" />
+              <Skeleton className="h-5 w-20 rounded-full" />
+            </div>
+            <Skeleton className="h-5 w-80" />
           </div>
-          <Skeleton className="h-5 w-80" />
+        </div>
+        <div className="flex gap-3">
+          <Skeleton className="h-8 w-36 rounded-md" />
         </div>
       </div>
-      <div className="mb-8 flex gap-3">
-        <Skeleton className="h-8 w-36 rounded-md" />
-      </div>
-      <Skeleton className="mb-4 h-6 w-40" />
-      <div className="flex flex-col gap-2">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <Skeleton key={i} className="h-12 w-full" />
-        ))}
+      <div className="flex flex-col gap-3 sm:gap-4">
+        <Skeleton className="h-6 w-40" />
+        <div className="flex flex-col gap-2">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-12 w-full" />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -86,60 +94,69 @@ function ChallengeDetailPage() {
 
   return (
     <>
-      <Link
-        to="/challenges"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"
-      >
-        <Icon name="arrow-left" className="size-3.5" />
-        Back to challenges
-      </Link>
+      <div className="flex flex-col gap-6 sm:gap-8">
+        <div className="flex flex-col gap-4 sm:gap-6">
+          <Link
+            to="/challenges"
+            className="inline-flex items-center gap-1.5 self-start text-sm text-fg-subtle hover:text-fg"
+          >
+            <Icon name="arrow-left" className="size-3.5" />
+            Back to challenges
+          </Link>
 
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold text-fg">{challenge.name}</h1>
-            <Badge variant="secondary">{challenge.specialty}</Badge>
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-1.5 sm:gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-2xl font-semibold tracking-tight text-fg">
+                  {challenge.name}
+                </h1>
+                <Badge variant="secondary" className="hidden md:inline-flex">
+                  {challenge.specialty}
+                </Badge>
+              </div>
+              <p className="text-sm text-fg-muted sm:text-base">
+                {challenge.description}
+              </p>
+            </div>
+            <ChallengeActionsMenu
+              challengeId={challengeId}
+              challengeName={challenge.name}
+            />
           </div>
-          <p className="text-base text-fg-muted">{challenge.description}</p>
+
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar *:shrink-0 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0">
+            <ResourceChip
+              icon="github"
+              label="Challenge repo"
+              href={challenge.codeRepository}
+            />
+            {refRepo && (
+              <ResourceChip
+                icon="monitor"
+                label="Reference solution"
+                href={refRepo}
+              />
+            )}
+            {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
+          </div>
         </div>
-        <ChallengeActionsMenu
-          challengeId={challengeId}
-          challengeName={challenge.name}
-        />
-      </div>
 
-      <div className="mb-8 flex flex-wrap items-center gap-3">
-        <ResourceChip
-          icon="github"
-          label="Challenge repo"
-          href={challenge.codeRepository}
-        />
-        {refRepo && (
-          <ResourceChip
-            icon="monitor"
-            label="Reference solution"
-            href={refRepo}
-          />
-        )}
-        {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
-      </div>
+        <div className="flex flex-col gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-base font-medium text-fg-subtle sm:text-lg sm:text-fg">
+              Candidates · {challenge.candidateCount}
+            </h2>
+            <PageAction
+              to="/challenges/$challengeId/submissions/new"
+              params={{ challengeId }}
+              icon="plus"
+              label="Add candidate"
+            />
+          </div>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-fg">
-          Candidates · {challenge.candidateCount}
-        </h2>
-        <LinkButton
-          to="/challenges/$challengeId/submissions/new"
-          params={{ challengeId }}
-          variant="secondary"
-          size="sm"
-        >
-          <Icon name="plus" className="size-3.5" />
-          Add candidate
-        </LinkButton>
+          <SubmissionsList challengeId={challengeId} search={search} />
+        </div>
       </div>
-
-      <SubmissionsTable challengeId={challengeId} search={search} />
 
       <Outlet />
     </>

@@ -1,3 +1,4 @@
+import './submissions-grid.css';
 import { useNavigate } from '@tanstack/react-router';
 import { keepPreviousData } from '@tanstack/react-query';
 import {
@@ -5,15 +6,14 @@ import {
   type SubmissionSortBy,
 } from '@/api/generated';
 import { pollWhileListPending } from '@/lib/poll-while-pending';
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { SubmissionsTableHeader } from './submissions-table-header';
-import { SubmissionRow } from './submission-row';
+import { SubmissionsListHeader } from './submissions-list-header';
+import { SubmissionItem } from './submission-item';
 import { SubmissionsPagination } from './submissions-pagination';
 import { SubmissionsFilterBar } from './submissions-filter-bar';
 import { toListParams, type SubmissionsSearch } from './submissions-search';
 
-export function SubmissionsTable({
+export function SubmissionsList({
   challengeId,
   search,
 }: {
@@ -65,6 +65,9 @@ export function SubmissionsTable({
     go({ ...search, search: '', status: '', score: '', offset: 0 }, true);
   }
 
+  const emptyClass =
+    'rounded-lg border border-border-soft bg-card py-12 text-center text-sm text-fg-subtle shadow-card md:rounded-none md:border-0 md:shadow-none';
+
   return (
     <div className="flex flex-col gap-4">
       {hasSubmissions && (
@@ -82,51 +85,44 @@ export function SubmissionsTable({
         />
       )}
 
-      <Table>
-        <SubmissionsTableHeader
+      <div className="md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-card md:shadow-card">
+        <SubmissionsListHeader
           sortBy={sortBy}
           sortOrder={sortOrder}
           onSort={handleSort}
         />
-        <TableBody>
-          {submissions.map((sub) => (
-            <SubmissionRow
-              key={sub.id}
-              submission={sub}
-              challengeId={challengeId}
-            />
-          ))}
-          {!hasSubmissions && (
-            <TableRow>
-              <TableCell
-                colSpan={7}
-                className="text-center text-fg-subtle py-12"
-              >
-                No submissions yet
-              </TableCell>
-            </TableRow>
-          )}
-          {hasSubmissions && submissions.length === 0 && (
-            <TableRow>
-              <TableCell
-                colSpan={7}
-                className="text-center text-fg-subtle py-12"
-              >
-                No submissions match these filters.{' '}
-                <Button
-                  type="button"
-                  variant="link"
-                  size="sm"
-                  onClick={clearFilters}
-                  className="px-0"
-                >
-                  Clear filters
-                </Button>
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+
+        {submissions.length > 0 && (
+          <ul className="flex flex-col gap-3 md:block md:gap-0">
+            {submissions.map((sub) => (
+              <SubmissionItem
+                key={sub.id}
+                submission={sub}
+                challengeId={challengeId}
+              />
+            ))}
+          </ul>
+        )}
+
+        {!hasSubmissions && (
+          <div className={emptyClass}>No submissions yet</div>
+        )}
+
+        {hasSubmissions && submissions.length === 0 && (
+          <div className={emptyClass}>
+            No submissions match these filters.{' '}
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              onClick={clearFilters}
+              className="px-0"
+            >
+              Clear filters
+            </Button>
+          </div>
+        )}
+      </div>
 
       <SubmissionsPagination
         rangeStart={rangeStart}

@@ -30,8 +30,8 @@ export function PageContainer({
   return (
     <>
       {token && (
-        <header className="border-b border-border bg-card">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-border bg-card supports-backdrop-filter:bg-card/80 supports-backdrop-filter:backdrop-blur">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
             <Link
               to="/challenges"
               className="rounded text-sm font-semibold text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -40,14 +40,24 @@ export function PageContainer({
             </Link>
             <div className="flex items-center gap-1">
               <Can I="users:manage">
-                <LinkButton to="/users" variant="ghost" size="sm">
+                <LinkButton
+                  to="/users"
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Manage users"
+                >
                   <Icon name="users" className="size-4" />
-                  Manage users
+                  <span className="hidden md:inline">Manage users</span>
                 </LinkButton>
               </Can>
-              <Button variant="ghost" size="sm" onClick={handleLogout}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLogout}
+                aria-label="Logout"
+              >
                 <Icon name="log-out" className="size-4" />
-                Logout
+                <span className="hidden md:inline">Logout</span>
               </Button>
             </div>
           </div>
@@ -57,7 +67,7 @@ export function PageContainer({
         id="main-content"
         tabIndex={-1}
         className={cn(
-          'mx-auto w-full max-w-7xl px-4 py-8 outline-none sm:px-6 lg:px-8',
+          'mx-auto w-full max-w-7xl px-4 py-4 pb-24 outline-none sm:px-6 sm:py-8 sm:pb-8 lg:px-8',
           className,
         )}
       >

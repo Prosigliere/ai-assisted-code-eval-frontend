@@ -73,7 +73,7 @@ export function SubmissionsFilterBar({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3 shadow-card sm:flex-row sm:flex-wrap sm:items-center">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:rounded-lg sm:border sm:border-border sm:bg-card sm:p-3 sm:shadow-card">
       <div className="relative w-full sm:w-64">
         <Icon
           name="search"
@@ -85,7 +85,7 @@ export function SubmissionsFilterBar({
           onChange={(e) => handleSearchInput(e.target.value)}
           placeholder="Search by name or repo…"
           aria-label="Search submissions by name or repo"
-          className="h-8 border-transparent bg-subtle-bg pl-8 text-sm focus-visible:bg-card"
+          className="h-8 border-transparent sm:bg-subtle-bg bg-black/5 pl-8 text-sm focus-visible:bg-card"
         />
         {draft && (
           <Button
@@ -111,7 +111,7 @@ export function SubmissionsFilterBar({
           onScoreChange(next === ALL ? '' : (next as SubmissionScoreFilter));
         }}
         aria-label="Filter by score"
-        className="rounded-lg bg-subtle-bg p-1"
+        className="w-full flex-nowrap overflow-x-auto rounded-lg bg-subtle-bg p-1 no-scrollbar sm:w-fit sm:flex-wrap sm:overflow-visible"
       >
         <ToggleGroupItem value={ALL}>All</ToggleGroupItem>
         {SCORE_BANDS.map((band) => (
@@ -125,7 +125,7 @@ export function SubmissionsFilterBar({
             />
             {band.label}
             {band.range && (
-              <span className="ml-1 text-fg-faint tabular-nums">
+              <span className="ml-1 hidden text-fg-faint tabular-nums sm:inline">
                 {band.range}
               </span>
             )}
@@ -139,7 +139,7 @@ export function SubmissionsFilterBar({
           variant="ghost"
           size="sm"
           onClick={handleClear}
-          className="sm:ml-auto"
+          className="self-start sm:ml-auto sm:self-auto"
         >
           Clear filters
         </Button>

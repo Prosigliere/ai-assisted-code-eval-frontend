@@ -8,11 +8,13 @@ function ChallengesListContent({
   isLoading,
   isError,
   error,
+  query,
 }: {
   challenges: ChallengeListItemDto[] | undefined;
   isLoading: boolean;
   isError: boolean;
   error: Error | null;
+  query?: string;
 }) {
   if (isLoading) {
     return <ChallengesSkeletonGrid />;
@@ -27,6 +29,15 @@ function ChallengesListContent({
   }
 
   if (!challenges || challenges.length === 0) {
+    if (query) {
+      return (
+        <div className="flex flex-col items-center gap-2 py-16 text-center text-fg-subtle">
+          <Icon name="search" className="size-8 text-fg-faint" />
+          <p className="text-sm font-medium">No challenges match “{query}”.</p>
+        </div>
+      );
+    }
+
     return (
       <div className="flex flex-col items-center gap-2 py-16 text-center text-fg-subtle">
         <Icon name="book" className="size-8 text-fg-faint" />
@@ -39,7 +50,7 @@ function ChallengesListContent({
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
       {challenges.map((c) => (
         <ChallengeCard key={c.id} challenge={c} />
       ))}

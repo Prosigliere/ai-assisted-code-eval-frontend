@@ -10,12 +10,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  ResponsiveMenu,
+  type ResponsiveMenuItem,
+} from '@/components/ui/responsive-menu';
 
 export function SubmissionRowMenu({
   submission,
@@ -27,58 +24,59 @@ export function SubmissionRowMenu({
   const queryClient = useQueryClient();
   const reEvaluateMutation = useReEvaluateSubmission();
 
+  const items: ResponsiveMenuItem[] = [
+    {
+      key: 'rerun',
+      label: 'Re-run review',
+      icon: 'refresh',
+      onClick: () => {
+        reEvaluateMutation.mutate(
+          { submissionId: submission.id },
+          {
+            onSuccess: () => {
+              void queryClient.invalidateQueries({
+                queryKey: getListChallengeSubmissionsQueryKey(challengeId),
+              });
+              void queryClient.invalidateQueries({
+                queryKey: getGetSubmissionQueryKey(submission.id),
+              });
+              toast.success('Re-running review…');
+            },
+            onError: () => {
+              toast.error('Failed to re-run review');
+            },
+          },
+        );
+      },
+    },
+    {
+      key: 'remove',
+      label: 'Remove candidate',
+      icon: 'trash',
+      variant: 'destructive',
+      separatorBefore: true,
+      render: (
+        <Link
+          to="/challenges/$challengeId/submissions/$submissionId/remove"
+          params={{ challengeId, submissionId: submission.id }}
+        />
+      ),
+    },
+  ];
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            aria-label={`Actions for ${submission.candidateName}`}
-          />
-        }
-      >
-        <Icon name="dots" className="size-4" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-auto">
-        <DropdownMenuItem
-          onClick={() => {
-            reEvaluateMutation.mutate(
-              { submissionId: submission.id },
-              {
-                onSuccess: () => {
-                  void queryClient.invalidateQueries({
-                    queryKey: getListChallengeSubmissionsQueryKey(challengeId),
-                  });
-                  void queryClient.invalidateQueries({
-                    queryKey: getGetSubmissionQueryKey(submission.id),
-                  });
-                  toast.success('Re-running review…');
-                },
-                onError: () => {
-                  toast.error('Failed to re-run review');
-                },
-              },
-            );
-          }}
+    <ResponsiveMenu
+      title={submission.candidateName}
+      trigger={
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          aria-label={`Actions for ${submission.candidateName}`}
         >
-          <Icon name="refresh" className="size-4" />
-          Re-run review
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          variant="destructive"
-          render={
-            <Link
-              to="/challenges/$challengeId/submissions/$submissionId/remove"
-              params={{ challengeId, submissionId: submission.id }}
-            />
-          }
-        >
-          <Icon name="trash" className="size-4" />
-          Remove candidate
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <Icon name="dots" className="size-4" />
+        </Button>
+      }
+      items={items}
+    />
   );
 }

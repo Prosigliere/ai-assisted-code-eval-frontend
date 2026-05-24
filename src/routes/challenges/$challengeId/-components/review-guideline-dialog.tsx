@@ -8,14 +8,18 @@ import {
 } from '@/components/ui/dialog';
 import { lazy, Suspense } from 'react';
 import { Icon } from '@/components/ui/icon';
+import {
+  chipClassName,
+  chipIconClassName,
+} from '@/components/ui/resource-chip';
 
 const GuidelineMarkdown = lazy(() => import('./guideline-markdown'));
 
 export function ReviewGuidelineDialog({ content }: { content: string }) {
   return (
     <Dialog>
-      <DialogTrigger className="resource-chip inline-flex items-center gap-2 rounded-pill border border-border bg-card px-3.5 py-2 text-sm font-medium text-fg shadow-card transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        <Icon name="book" className="size-3.5" />
+      <DialogTrigger className={chipClassName}>
+        <Icon name="book" className={chipIconClassName} />
         <span>Review guideline</span>
       </DialogTrigger>
       <DialogContent className="sm:max-w-2xl">

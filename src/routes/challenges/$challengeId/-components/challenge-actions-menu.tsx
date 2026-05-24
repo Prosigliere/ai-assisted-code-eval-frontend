@@ -2,12 +2,9 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  ResponsiveMenu,
+  type ResponsiveMenuItem,
+} from '@/components/ui/responsive-menu';
 
 export function ChallengeActionsMenu({
   challengeId,
@@ -16,42 +13,40 @@ export function ChallengeActionsMenu({
   challengeId: string;
   challengeName: string;
 }) {
+  const items: ResponsiveMenuItem[] = [
+    {
+      key: 'edit',
+      label: 'Edit challenge',
+      icon: 'pencil',
+      render: (
+        <Link to="/challenges/$challengeId/edit" params={{ challengeId }} />
+      ),
+    },
+    {
+      key: 'delete',
+      label: 'Delete challenge',
+      icon: 'trash',
+      variant: 'destructive',
+      separatorBefore: true,
+      render: (
+        <Link to="/challenges/$challengeId/delete" params={{ challengeId }} />
+      ),
+    },
+  ];
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="secondary"
-            size="sm"
-            aria-label={`Actions for ${challengeName}`}
-          />
-        }
-      >
-        <Icon name="dots" className="size-4" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-auto">
-        <DropdownMenuItem
-          render={
-            <Link to="/challenges/$challengeId/edit" params={{ challengeId }} />
-          }
+    <ResponsiveMenu
+      title={challengeName}
+      trigger={
+        <Button
+          variant="secondary"
+          size="sm"
+          aria-label={`Actions for ${challengeName}`}
         >
-          <Icon name="pencil" className="size-4" />
-          Edit challenge
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          variant="destructive"
-          render={
-            <Link
-              to="/challenges/$challengeId/delete"
-              params={{ challengeId }}
-            />
-          }
-        >
-          <Icon name="trash" className="size-4" />
-          Delete challenge
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <Icon name="dots" className="size-4" />
+        </Button>
+      }
+      items={items}
+    />
   );
 }

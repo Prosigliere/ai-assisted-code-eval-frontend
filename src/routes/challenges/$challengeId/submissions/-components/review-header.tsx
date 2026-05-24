@@ -13,8 +13,8 @@ interface ReviewHeaderProps {
 export function ReviewHeader({ submission, onClose }: ReviewHeaderProps) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border-soft px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
-      <div className="min-w-0">
-        <span className="mb-1.5 block text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <span className="text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
           Review
         </span>
         <SheetTitle className="text-2xl font-semibold leading-normal tracking-[-0.22px] text-fg sm:text-3xl">

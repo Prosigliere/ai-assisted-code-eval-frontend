@@ -45,8 +45,8 @@ export function ReviewBody({
   }
 
   return (
-    <>
-      <section className="mb-7">
+    <div className="flex flex-col gap-7">
+      <section className="flex flex-col gap-3">
         <SectionHeading>Summary</SectionHeading>
         <p className="text-base leading-[1.6] text-fg-muted">
           {report.summary}
@@ -57,7 +57,7 @@ export function ReviewBody({
 
       <FollowUpQuestions questions={report.followUpQuestions} />
 
-      <section>
+      <section className="flex flex-col gap-3">
         <SectionHeading>Submission</SectionHeading>
         <ResourceChip
           icon="github"
@@ -65,6 +65,6 @@ export function ReviewBody({
           href={submission.submissionRepo}
         />
       </section>
-    </>
+    </div>
   );
 }

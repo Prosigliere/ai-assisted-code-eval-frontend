@@ -28,7 +28,7 @@ function CreateChallengeDialog() {
 
   return (
     <Dialog {...modal.rootProps}>
-      <DialogContent>
+      <DialogContent onDismiss={modal.confirmClose}>
         <DialogHeader>
           <DialogTitle>Create challenge</DialogTitle>
           <DialogDescription>
