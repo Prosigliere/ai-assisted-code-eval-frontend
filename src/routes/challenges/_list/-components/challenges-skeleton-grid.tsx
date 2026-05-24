@@ -13,7 +13,7 @@ function ChallengesSkeletonGrid() {
         <Card key={i} className="h-full">
           <CardHeader>
             <Skeleton className="h-5 w-3/4" />
-            <Skeleton className="mt-1 h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
           </CardHeader>
           <CardContent>
             <Skeleton className="h-4 w-1/2" />

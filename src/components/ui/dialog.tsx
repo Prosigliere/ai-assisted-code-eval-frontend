@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { DragGrabber } from '@/components/ui/drag-grabber';
 import { XIcon } from 'lucide-react';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -41,9 +42,11 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  onDismiss,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
+  onDismiss?: () => void | Promise<boolean>;
 }) {
   return (
     <DialogPortal>
@@ -51,11 +54,19 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto rounded-lg bg-popover text-sm text-popover-foreground shadow-modal duration-100 outline-none sm:max-w-130 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col overflow-y-auto rounded-t-2xl bg-popover text-sm text-popover-foreground shadow-modal duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:slide-in-from-bottom-4 data-closed:animate-out data-closed:fade-out-0 data-closed:slide-out-to-bottom-4',
+          'sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[calc(100dvh-2rem)] sm:max-w-130 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:data-open:zoom-in-95 sm:data-open:slide-in-from-bottom-0 sm:data-closed:zoom-out-95 sm:data-closed:slide-out-to-bottom-0',
           className,
         )}
         {...props}
       >
+        {onDismiss && (
+          <DragGrabber
+            onDismiss={onDismiss}
+            breakpoint={640}
+            className="sm:hidden"
+          />
+        )}
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close

@@ -1,0 +1,115 @@
+import { Link } from '@tanstack/react-router';
+import { toast } from 'sonner';
+import { SubmissionStatus, type SubmissionDto } from '@/api/generated';
+import { toPillStatus } from '@/lib/submission-status';
+import { getAvatarColor, getInitials } from '@/lib/avatar';
+import { stripProtocol, truncateMiddle } from '@/lib/repo';
+import { formatDate } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { LinkButton } from '@/components/ui/link-button';
+import { ScorePill } from '@/components/ui/score-pill';
+import { StatusPill } from '@/components/ui/status-pill';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Icon } from '@/components/ui/icon';
+import { SubmissionRowMenu } from './submission-row-menu';
+export function SubmissionItem({
+  submission,
+  challengeId,
+}: {
+  submission: SubmissionDto;
+  challengeId: string;
+}) {
+  const isComplete = submission.status === SubmissionStatus.complete;
+  const color = getAvatarColor(submission.candidateName);
+  const repo = submission.submissionRepo;
+
+  return (
+    <li
+      className={cn(
+        'submission-row text-sm text-fg-muted',
+        'rounded-lg border border-border-soft bg-card p-3 shadow-card',
+        'md:rounded-none md:border-0 md:border-b md:border-border-soft md:bg-transparent md:p-0 md:px-5 md:py-4.5 md:text-base md:shadow-none md:transition-colors md:last:border-b-0 md:hover:bg-row-hover',
+      )}
+    >
+      <div className="submission-cell-cand flex min-w-0 items-center gap-3">
+        <Avatar size="sm" aria-hidden="true">
+          <AvatarFallback className={cn('text-xs font-medium', color)}>
+            {getInitials(submission.candidateName)}
+          </AvatarFallback>
+        </Avatar>
+        {isComplete ? (
+          <Link
+            to="/challenges/$challengeId/submissions/$submissionId"
+            params={{ challengeId, submissionId: submission.id }}
+            search={(prev) => prev}
+            className="truncate rounded font-medium text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {submission.candidateName}
+            <span className="sr-only"> — open review</span>
+          </Link>
+        ) : (
+          <span className="truncate font-medium text-fg">
+            {submission.candidateName}
+          </span>
+        )}
+      </div>
+
+      <div className="submission-cell-repo group/repo flex min-w-0 items-center gap-1">
+        <a
+          href={repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="truncate rounded text-xs text-fg-subtle hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:text-base md:text-primary"
+        >
+          {truncateMiddle(stripProtocol(repo), 35)}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          aria-label="Copy repo URL"
+          className="hidden opacity-0 transition-opacity group-hover/repo:opacity-100 focus-visible:opacity-100 md:inline-flex"
+          onClick={() => {
+            void navigator.clipboard.writeText(repo);
+            toast.success('Repo URL copied to clipboard');
+          }}
+        >
+          <Icon name="copy" />
+        </Button>
+      </div>
+
+      <div className="submission-cell-score">
+        <ScorePill value={submission.score} scale={100} />
+      </div>
+
+      <div className="submission-cell-status">
+        <StatusPill status={toPillStatus(submission.status)} />
+      </div>
+
+      {/* In the card on mobile; a column only at lg (matches the original table). */}
+      <div className="submission-cell-date block text-xs text-fg-subtle md:hidden lg:block lg:text-base">
+        <span className="lg:hidden">Submitted </span>
+        {formatDate(submission.createdAt)}
+      </div>
+
+      <div className="submission-cell-review hidden md:flex">
+        {isComplete && (
+          <LinkButton
+            to="/challenges/$challengeId/submissions/$submissionId"
+            params={{ challengeId, submissionId: submission.id }}
+            search={(prev) => prev}
+            variant="review"
+          >
+            <Icon name="eye" className="size-3" />
+            Review
+          </LinkButton>
+        )}
+      </div>
+
+      <div className="submission-cell-menu flex justify-end">
+        <SubmissionRowMenu submission={submission} challengeId={challengeId} />
+      </div>
+    </li>
+  );
+}

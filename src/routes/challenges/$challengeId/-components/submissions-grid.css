@@ -1,0 +1,56 @@
+.submission-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    'cand   score menu'
+    'repo   repo  repo'
+    'status date  date';
+  align-items: center;
+  column-gap: 0.625rem;
+  row-gap: 0.5rem;
+}
+.submission-cell-cand {
+  grid-area: cand;
+}
+.submission-cell-repo {
+  grid-area: repo;
+}
+.submission-cell-score {
+  grid-area: score;
+}
+.submission-cell-status {
+  grid-area: status;
+}
+.submission-cell-date {
+  grid-area: date;
+}
+.submission-cell-review {
+  grid-area: review;
+}
+.submission-cell-menu {
+  grid-area: menu;
+}
+
+@media (width >= 48rem) {
+  .submission-row,
+  .submission-headrow {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.6fr) minmax(0, 1.9fr)
+      4.5rem 7.5rem 6rem 2.5rem;
+    grid-template-areas: 'cand repo score status review menu';
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  .submission-row,
+  .submission-headrow {
+    grid-template-columns:
+      minmax(0, 1.6fr) minmax(0, 1.9fr)
+      4.5rem 7.5rem 7rem 6rem 2.5rem;
+    grid-template-areas: 'cand repo score status date review menu';
+  }
+}

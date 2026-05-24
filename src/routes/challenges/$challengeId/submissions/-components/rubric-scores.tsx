@@ -14,7 +14,7 @@ export function RubricScores({ scores }: { scores: RubricScoresDto }) {
   }, []);
 
   return (
-    <section className="mb-7">
+    <section className="flex flex-col gap-3">
       <SectionHeading>Rubric Scores</SectionHeading>
       <div>
         {keys.map((key) => {

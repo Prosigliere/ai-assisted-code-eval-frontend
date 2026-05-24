@@ -9,11 +9,10 @@ import {
   useReEvaluateSubmission,
 } from '@/api/generated';
 import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetDescription,
-} from '@/components/ui/sheet';
+  ResponsiveDrawer,
+  ResponsiveDrawerContent,
+} from '@/components/ui/responsive-drawer';
+import { SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Icon } from '@/components/ui/icon';
 import { RouteError } from '@/components/route-error';
 import { pollWhileSubmissionPending } from '@/lib/poll-while-pending';
@@ -23,8 +22,7 @@ import { ReviewHeader } from './-components/review-header';
 import { ReviewBody } from './-components/review-body';
 import { ReviewFooter } from './-components/review-footer';
 
-const DRAWER_CONTENT_CLASS =
-  'flex w-full! max-w-full! sm:w-140! sm:max-w-140! flex-col gap-0 border-0! p-0 shadow-drawer';
+const DRAWER_CONTENT_CLASS = 'flex flex-col gap-0 p-0';
 
 function ReviewDrawer() {
   const { challengeId, submissionId } = Route.useParams();
@@ -76,14 +74,14 @@ function ReviewDrawer() {
   };
 
   return (
-    <Sheet {...modal.rootProps}>
-      <SheetContent
-        side="right"
+    <ResponsiveDrawer {...modal.rootProps}>
+      <ResponsiveDrawerContent
         showCloseButton={false}
+        onDismiss={modal.close}
         className={DRAWER_CONTENT_CLASS}
       >
         <ReviewHeader submission={submission} onClose={modal.close} />
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-6 pb-7 sm:px-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-7 md:px-8 md:pt-6">
           <ReviewBody submission={submission} />
         </div>
         <ReviewFooter
@@ -91,8 +89,8 @@ function ReviewDrawer() {
           onRerun={handleRerun}
           isRerunning={reEvaluateMutation.isPending}
         />
-      </SheetContent>
-    </Sheet>
+      </ResponsiveDrawerContent>
+    </ResponsiveDrawer>
   );
 }
 
@@ -109,15 +107,14 @@ function ReviewDrawerError({ error }: { error: Error }) {
   });
 
   return (
-    <Sheet {...modal.rootProps}>
-      <SheetContent
-        side="right"
+    <ResponsiveDrawer {...modal.rootProps}>
+      <ResponsiveDrawerContent
         showCloseButton={false}
         className={DRAWER_CONTENT_CLASS}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border-soft px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
-          <div>
-            <span className="mb-1.5 block text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle">
               Review
             </span>
             <SheetTitle className="text-2xl font-semibold leading-normal tracking-[-0.22px] text-fg sm:text-3xl">
@@ -139,8 +136,8 @@ function ReviewDrawerError({ error }: { error: Error }) {
         <div className="flex min-h-0 flex-1 items-center overflow-y-auto px-5 sm:px-8">
           <RouteError error={error} />
         </div>
-      </SheetContent>
-    </Sheet>
+      </ResponsiveDrawerContent>
+    </ResponsiveDrawer>
   );
 }
 

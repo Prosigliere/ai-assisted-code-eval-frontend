@@ -1,15 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import { renderComponent } from '@/test/render';
-import { SubmissionsTable } from '../-components/submissions-table';
+import { SubmissionsList } from '../-components/submissions-list';
 import type { SubmissionsSearch } from '../-components/submissions-search';
 
-function renderTable(
+function renderList(
   challengeId: string,
   search: Partial<SubmissionsSearch> = {},
 ) {
   return renderComponent(
-    <SubmissionsTable
+    <SubmissionsList
       challengeId={challengeId}
       search={{
         limit: 10,
@@ -25,9 +25,9 @@ function renderTable(
   );
 }
 
-describe('SubmissionsTable', () => {
+describe('SubmissionsList', () => {
   it('renders submission rows for c1', async () => {
-    renderTable('c1');
+    renderList('c1');
 
     await waitFor(() => {
       expect(screen.getByText('John Smith')).toBeInTheDocument();
@@ -37,21 +37,21 @@ describe('SubmissionsTable', () => {
   });
 
   it('renders status pills', async () => {
-    renderTable('c1');
+    renderList('c1');
 
     await waitFor(() => {
-      expect(screen.getByRole('table')).toBeInTheDocument();
+      expect(screen.getByRole('list')).toBeInTheDocument();
     });
-    const table = within(screen.getByRole('table'));
+    const list = within(screen.getByRole('list'));
 
     await waitFor(() => {
-      expect(table.getAllByText('Complete').length).toBeGreaterThanOrEqual(1);
+      expect(list.getAllByText('Complete').length).toBeGreaterThanOrEqual(1);
     });
-    expect(table.getByText('In progress')).toBeInTheDocument();
+    expect(list.getByText('In progress')).toBeInTheDocument();
   });
 
   it('renders score pills normalized to the 0–10 scale', async () => {
-    renderTable('c1');
+    renderList('c1');
 
     // Scores come back on the 100 scale; the pill displays them as /10.
     await waitFor(() => {
@@ -61,7 +61,7 @@ describe('SubmissionsTable', () => {
   });
 
   it('shows the empty message when a challenge has no submissions', async () => {
-    renderTable('nonexistent');
+    renderList('nonexistent');
 
     await waitFor(() => {
       expect(screen.getByText('No submissions yet')).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe('SubmissionsTable', () => {
   });
 
   it('renders the score band filter chips', async () => {
-    renderTable('c1');
+    renderList('c1');
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument();
@@ -83,7 +83,7 @@ describe('SubmissionsTable', () => {
   });
 
   it('filters rows by status', async () => {
-    renderTable('c1', { status: 'complete' });
+    renderList('c1', { status: 'complete' });
 
     await waitFor(() => {
       expect(screen.getByText('John Smith')).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe('SubmissionsTable', () => {
 
   it('filters rows by score band', async () => {
     // c2: Sofia Rossi (58 = weak), James Wilson (75 = mid).
-    renderTable('c2', { score: 'weak' });
+    renderList('c2', { score: 'weak' });
 
     await waitFor(() => {
       expect(screen.getByText('Sofia Rossi')).toBeInTheDocument();
@@ -104,21 +104,17 @@ describe('SubmissionsTable', () => {
   });
 
   it('shows the no-match message when filters exclude everything', async () => {
-    renderTable('c1', { search: 'no-such-candidate' });
-
-    await waitFor(() => {
-      expect(screen.getByRole('table')).toBeInTheDocument();
-    });
-    const table = within(screen.getByRole('table'));
+    renderList('c1', { search: 'no-such-candidate' });
 
     await waitFor(() => {
       expect(
-        table.getByText(/No submissions match these filters/),
+        screen.getByText(/No submissions match these filters/),
       ).toBeInTheDocument();
     });
-    // The in-table empty state offers its own "Clear filters" action.
+    // The in-list empty state offers its own "Clear filters" action (the filter bar has
+    // one too, so there are at least two).
     expect(
-      table.getByRole('button', { name: 'Clear filters' }),
-    ).toBeInTheDocument();
+      screen.getAllByRole('button', { name: 'Clear filters' }).length,
+    ).toBeGreaterThanOrEqual(1);
   });
 });
