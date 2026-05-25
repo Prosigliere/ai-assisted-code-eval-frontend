@@ -37,17 +37,20 @@ function ChallengeDetailSkeleton() {
       <span className="sr-only">Loading challenge…</span>
       <div className="flex flex-col gap-4 sm:gap-6">
         <Skeleton className="h-4 w-32" />
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-7 w-56" />
-              <Skeleton className="h-5 w-20 rounded-full" />
-            </div>
-            <Skeleton className="h-5 w-80" />
+        <div className="flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-7 w-56" />
+            <Skeleton className="h-5 w-20 rounded-full" />
           </div>
-        </div>
-        <div className="flex gap-3">
-          <Skeleton className="h-8 w-36 rounded-md" />
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+            <Skeleton className="h-5 w-80 max-w-full md:flex-1" />
+            <div className="flex flex-wrap items-center gap-2">
+              <Skeleton className="h-7 w-32 rounded-pill" />
+              <Skeleton className="h-7 w-36 rounded-pill" />
+              <Skeleton className="h-7 w-32 rounded-pill" />
+              <Skeleton className="size-7 rounded-pill" />
+            </div>
+          </div>
         </div>
       </div>
       <div className="flex flex-col gap-3 sm:gap-4">
@@ -105,42 +108,44 @@ function ChallengeDetailPage() {
             Back to challenges
           </Link>
 
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex flex-col gap-1.5 sm:gap-2">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-semibold tracking-tight text-fg">
-                  {challenge.name}
-                </h1>
-                <Badge variant="secondary" className="hidden md:inline-flex">
-                  {challenge.specialty}
-                </Badge>
-              </div>
-              <ExpandableText
-                text={challenge.description}
-                clampClassName="line-clamp-2 md:line-clamp-3"
-                className="text-sm text-fg-muted sm:text-base"
-              />
+          <div className="flex flex-col gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-2xl font-semibold tracking-tight text-fg">
+                {challenge.name}
+              </h1>
+              <Badge variant="secondary" className="hidden md:inline-flex">
+                {challenge.specialty}
+              </Badge>
             </div>
-            <ChallengeActionsMenu
-              challengeId={challengeId}
-              challengeName={challenge.name}
-            />
-          </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar *:shrink-0 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0">
-            <ResourceChip
-              icon="github"
-              label="Challenge repo"
-              href={challenge.codeRepository}
-            />
-            {refRepo && (
-              <ResourceChip
-                icon="monitor"
-                label="Reference solution"
-                href={refRepo}
-              />
-            )}
-            {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+              <div className="min-w-0 md:flex-1">
+                <ExpandableText
+                  text={challenge.description}
+                  clampClassName="line-clamp-2"
+                  className="text-sm text-fg-muted sm:text-base"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2 md:flex-none md:justify-end">
+                <ResourceChip
+                  icon="github"
+                  label="Challenge repo"
+                  href={challenge.codeRepository}
+                />
+                {refRepo && (
+                  <ResourceChip
+                    icon="monitor"
+                    label="Reference solution"
+                    href={refRepo}
+                  />
+                )}
+                {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
+                <ChallengeActionsMenu
+                  challengeId={challengeId}
+                  challengeName={challenge.name}
+                />
+              </div>
+            </div>
           </div>
         </div>
 

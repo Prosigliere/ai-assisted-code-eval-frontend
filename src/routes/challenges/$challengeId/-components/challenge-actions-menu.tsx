@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { chipIconButtonClassName } from '@/components/ui/resource-chip';
+import { cn } from '@/lib/utils';
 import {
   ResponsiveMenu,
   type ResponsiveMenuItem,
@@ -40,8 +42,12 @@ export function ChallengeActionsMenu({
       trigger={
         <Button
           variant="secondary"
-          size="sm"
+          size="icon-sm"
           aria-label={`Actions for ${challengeName}`}
+          className={cn(
+            chipIconButtonClassName,
+            'aria-expanded:border-primary-200 aria-expanded:bg-primary-50 aria-expanded:text-primary-700',
+          )}
         >
           <Icon name="dots" className="size-4" />
         </Button>
