@@ -125,7 +125,7 @@ export function SubmissionsFilterBar({
             />
             {band.label}
             {band.range && (
-              <span className="ml-1 hidden text-fg-faint tabular-nums sm:inline">
+              <span className="ml-1 hidden text-fg-subtle tabular-nums sm:inline">
                 {band.range}
               </span>
             )}

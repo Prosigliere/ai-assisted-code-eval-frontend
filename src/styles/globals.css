@@ -16,7 +16,7 @@
   --color-fg: #1e2028;
   --color-fg-muted: #4d5168;
   --color-fg-subtle: #6b7188;
-  --color-fg-faint: #99a1ae;
+  --color-fg-faint: #7c8494;
 
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
@@ -25,6 +25,7 @@
   --color-primary-600: #2563eb;
   --color-primary-700: #1d4ed8;
   --color-primary-800: #1e40af;
+  --color-primary-strong: #2563eb;
 
   --color-status-complete-bg: #dcfce7;
   --color-status-complete-fg: #15803d;
@@ -152,7 +153,7 @@
   --color-fg: #e5e9f0;
   --color-fg-muted: #b0b8c8;
   --color-fg-subtle: #818a9c;
-  --color-fg-faint: #5c6473;
+  --color-fg-faint: #6b7383;
 
   --color-primary-50: #1a2436;
   --color-primary-100: #1f2c44;
@@ -221,10 +222,10 @@
 }
 
 @utility bg-primary-gradient {
-  background-image: linear-gradient(to right, #2563eb, rgb(37 99 235 / 0.8));
+  background-image: linear-gradient(to right, #2563eb, #1d4ed8);
 }
 @utility bg-primary-gradient-hover {
-  background-image: linear-gradient(to right, #1d4ed8, rgb(37 99 235 / 0.9));
+  background-image: linear-gradient(to right, #1d4ed8, #1e40af);
 }
 
 html,

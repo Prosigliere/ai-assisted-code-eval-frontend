@@ -25,7 +25,7 @@ export function scoreToneColor(value: number | null): string {
     green: 'text-score-green-fg',
     amber: 'text-score-amber-fg',
     red: 'text-score-red-fg',
-    gray: 'text-fg-faint',
+    gray: 'text-fg-subtle',
   };
-  return map[scoreTone(value, 100)] ?? 'text-fg-faint';
+  return map[scoreTone(value, 100)] ?? 'text-fg-subtle';
 }
