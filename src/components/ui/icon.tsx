@@ -23,6 +23,8 @@ import {
   Copy,
   Clock,
   LogOut,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 const iconMap = {
@@ -49,6 +51,8 @@ const iconMap = {
   copy: Copy,
   clock: Clock,
   'log-out': LogOut,
+  sun: Sun,
+  moon: Moon,
 } as const;
 
 export type IconName = keyof typeof iconMap;
