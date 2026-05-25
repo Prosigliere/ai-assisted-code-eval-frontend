@@ -49,7 +49,6 @@ export function PageContainer({
                   aria-label="Manage users"
                 >
                   <Icon name="users" className="size-4" />
-                  <span className="hidden md:inline">Manage users</span>
                 </LinkButton>
               </Can>
               <Button

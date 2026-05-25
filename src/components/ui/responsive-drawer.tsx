@@ -26,7 +26,8 @@ function ResponsiveDrawerContent({
       side={isMobile ? 'bottom' : 'right'}
       showCloseButton={showCloseButton}
       className={cn(
-        'data-[side=right]:w-140 data-[side=right]:max-w-140 data-[side=right]:shadow-drawer',
+        'data-[side=right]:w-140 data-[side=right]:lg:w-160 data-[side=right]:xl:w-180 data-[side=right]:2xl:w-200',
+        'data-[side=right]:max-w-[92vw] data-[side=right]:sm:max-w-[92vw] data-[side=right]:shadow-drawer',
         'data-[side=bottom]:max-h-[92dvh] data-[side=bottom]:rounded-t-2xl',
         className,
       )}
