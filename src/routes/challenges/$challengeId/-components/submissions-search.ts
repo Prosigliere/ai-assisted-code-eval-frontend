@@ -7,8 +7,10 @@ import {
   type ListChallengeSubmissionsParams,
 } from '@/api/generated';
 
+export const PAGE_SIZE_OPTIONS = [5, 10, 20, 50] as const;
+
 export const SUBMISSIONS_SEARCH_DEFAULTS = {
-  limit: 10,
+  limit: 5,
   offset: 0,
   sortBy: 'createdAt',
   sortOrder: 'desc',
