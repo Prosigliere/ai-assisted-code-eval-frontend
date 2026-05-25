@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/useAuth';
 import { SocialSignInButton } from '@/lib/auth/social-sign-in';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 
 const APP_NAME = 'AI Assisted Code Eval';
@@ -41,8 +42,11 @@ function LoginPage() {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen items-center justify-center bg-bg p-4"
+      className="relative flex min-h-screen items-center justify-center bg-bg p-4"
     >
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1.5 text-center">
           <CardTitle className="text-[30px] leading-tight font-bold tracking-tight text-fg">

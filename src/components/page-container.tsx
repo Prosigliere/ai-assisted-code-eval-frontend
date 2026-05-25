@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { Icon } from '@/components/ui/icon';
 import { Can } from '@/components/can';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 /**
  * Single source of truth for page-level horizontal spacing and max width.
@@ -39,6 +40,7 @@ export function PageContainer({
               AI Code Eval
             </Link>
             <div className="flex items-center gap-1">
+              <ThemeToggle />
               <Can I="users:manage">
                 <LinkButton
                   to="/users"
