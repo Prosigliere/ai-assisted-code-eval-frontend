@@ -34,7 +34,7 @@ function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
             {challenge.description}
           </CardDescription>
         </CardHeader>
-        <CardFooter className="flex items-center justify-between">
+        <CardFooter className="mt-auto flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-xs text-fg-subtle">
             <Icon name="users" className="size-3.5" />
             {challenge.candidateCount}{' '}
