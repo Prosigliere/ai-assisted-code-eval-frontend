@@ -12,6 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { PageAction } from '@/components/ui/page-action';
 import { ResourceChip } from '@/components/ui/resource-chip';
+import { ExpandableText } from '@/components/ui/expandable-text';
 import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RouteError } from '@/components/route-error';
@@ -114,9 +115,11 @@ function ChallengeDetailPage() {
                   {challenge.specialty}
                 </Badge>
               </div>
-              <p className="text-sm text-fg-muted sm:text-base">
-                {challenge.description}
-              </p>
+              <ExpandableText
+                text={challenge.description}
+                clampClassName="line-clamp-2 md:line-clamp-3"
+                className="text-sm text-fg-muted sm:text-base"
+              />
             </div>
             <ChallengeActionsMenu
               challengeId={challengeId}

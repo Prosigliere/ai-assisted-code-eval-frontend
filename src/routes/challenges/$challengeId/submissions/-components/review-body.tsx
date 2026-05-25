@@ -7,6 +7,7 @@ import { stripProtocol, truncateMiddle } from '@/lib/repo';
 import { SectionHeading } from './section-heading';
 import { RubricScores } from './rubric-scores';
 import { FollowUpQuestions } from './follow-up-questions';
+import { ExpandableText } from '@/components/ui/expandable-text';
 
 function LoadingState() {
   return (
@@ -48,9 +49,11 @@ export function ReviewBody({
     <div className="flex flex-col gap-7">
       <section className="flex flex-col gap-3">
         <SectionHeading>Summary</SectionHeading>
-        <p className="text-base leading-[1.6] text-fg-muted">
-          {report.summary}
-        </p>
+        <ExpandableText
+          text={report.summary}
+          clampClassName="line-clamp-3"
+          className="text-base leading-[1.6] text-fg-muted"
+        />
       </section>
 
       <RubricScores scores={report.rubricScore} />
