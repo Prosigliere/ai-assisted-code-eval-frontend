@@ -102,7 +102,7 @@ function FileDrop({
       }}
     >
       {hiddenInput}
-      <div className="flex flex-col items-center gap-1 px-4 py-3 text-center text-sm text-fg-faint">
+      <div className="flex flex-col items-center gap-1 px-4 py-3 text-center text-sm text-fg-subtle">
         <Icon name="upload" className="size-5" />
         <span>
           Drop file here or{' '}

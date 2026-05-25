@@ -37,7 +37,7 @@ describe('scoreToneColor', () => {
     expect(scoreToneColor(50)).toBe('text-score-red-fg');
   });
 
-  it('returns faint class for null', () => {
-    expect(scoreToneColor(null)).toBe('text-fg-faint');
+  it('returns muted class for null', () => {
+    expect(scoreToneColor(null)).toBe('text-fg-subtle');
   });
 });
