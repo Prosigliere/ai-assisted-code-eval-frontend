@@ -11,7 +11,11 @@ import { SubmissionsListHeader } from './submissions-list-header';
 import { SubmissionItem } from './submission-item';
 import { SubmissionsPagination } from './submissions-pagination';
 import { SubmissionsFilterBar } from './submissions-filter-bar';
-import { toListParams, type SubmissionsSearch } from './submissions-search';
+import {
+  PAGE_SIZE_OPTIONS,
+  toListParams,
+  type SubmissionsSearch,
+} from './submissions-search';
 
 export function SubmissionsList({
   challengeId,
@@ -129,12 +133,17 @@ export function SubmissionsList({
         rangeEnd={rangeEnd}
         totalPages={totalPages}
         total={total}
+        limit={limit}
+        pageSizeOptions={PAGE_SIZE_OPTIONS}
         canGoPrevious={offset > 0}
         canGoNext={offset + limit < total}
         onPrevious={() =>
           go({ ...search, offset: Math.max(0, offset - limit) })
         }
         onNext={() => go({ ...search, offset: offset + limit })}
+        onLimitChange={(nextLimit) =>
+          go({ ...search, limit: nextLimit, offset: 0 }, true)
+        }
       />
     </div>
   );
