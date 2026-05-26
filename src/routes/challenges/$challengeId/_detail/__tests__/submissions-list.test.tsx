@@ -36,7 +36,7 @@ describe('SubmissionsList', () => {
     expect(screen.getByText('David Kim')).toBeInTheDocument();
   });
 
-  it('renders status pills', async () => {
+  it('shows Reviewed/Submitted dates and no Complete or In progress pills', async () => {
     renderList('c1');
 
     await waitFor(() => {
@@ -45,9 +45,18 @@ describe('SubmissionsList', () => {
     const list = within(screen.getByRole('list'));
 
     await waitFor(() => {
-      expect(list.getAllByText('Complete').length).toBeGreaterThanOrEqual(1);
+      const reviewed = list
+        .getAllByRole('listitem')
+        .filter((li) => /Reviewed /.test(li.textContent ?? ''));
+      expect(reviewed.length).toBeGreaterThanOrEqual(1);
     });
-    expect(list.getByText('In progress')).toBeInTheDocument();
+    expect(list.queryByText('Complete')).not.toBeInTheDocument();
+    expect(list.queryByText('In progress')).not.toBeInTheDocument();
+    expect(list.getByText('Score pending')).toBeInTheDocument();
+    const submitted = list
+      .getAllByRole('listitem')
+      .filter((li) => /Submitted /.test(li.textContent ?? ''));
+    expect(submitted.length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders score pills normalized to the 0–10 scale', async () => {

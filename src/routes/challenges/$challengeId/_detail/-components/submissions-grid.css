@@ -1,36 +1,44 @@
 .submission-row {
   display: grid;
-  grid-template-columns: auto 1fr auto 24px;
+  grid-template-columns: auto auto minmax(0, 1fr) auto 24px;
   grid-template-areas:
-    'select cand   score menu'
-    'select repo   repo  repo'
-    'status status date  date';
+    'select avatar cand score menu'
+    'divider divider divider divider divider'
+    'footer  footer  footer  footer  footer';
   align-items: center;
   column-gap: 0.625rem;
-  row-gap: 0.5rem;
+  row-gap: 0.125rem;
 }
 .submission-cell-select {
   grid-area: select;
   align-self: center;
+  min-width: 1.75rem;
+  justify-content: center;
+}
+.submission-cell-avatar {
+  grid-area: avatar;
 }
 .submission-cell-cand {
   grid-area: cand;
 }
 .submission-cell-repo {
   grid-area: repo;
-  padding-left: 2.25rem;
 }
 .submission-cell-score {
   grid-area: score;
   justify-self: end;
 }
-.submission-cell-status {
-  grid-area: status;
-  margin-top: 0.625rem;
+.submission-cell-footer {
+  grid-area: footer;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-top: 0.5rem;
 }
-.submission-cell-date {
-  grid-area: date;
-  justify-self: end;
+.submission-cell-divider {
+  grid-area: divider;
+  border-top: 1px solid var(--color-border-soft);
+  height: 0;
   margin-top: 0.625rem;
 }
 .submission-cell-review {
@@ -45,20 +53,35 @@
   .submission-headrow {
     display: grid;
     grid-template-columns:
-      auto minmax(0, 1.6fr) minmax(0, 1.9fr)
-      4.5rem 7.5rem 6rem 2.5rem;
-    grid-template-areas: 'select cand repo score status review menu';
+      auto auto minmax(0, 1fr) minmax(0, 1fr)
+      5rem 6.5rem 2.5rem;
+    grid-template-areas: 'select avatar cand repo score review menu';
     align-items: center;
-    column-gap: 1rem;
+    column-gap: 1.75rem;
     row-gap: 0;
   }
-  .submission-cell-repo {
-    padding-left: 0;
+  .submission-headrow {
+    grid-template-areas: 'select cand cand repo score review menu';
   }
-  .submission-cell-status,
-  .submission-cell-date {
-    margin-top: 0;
+  .submission-cell-select {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .submission-cell-avatar {
+    margin-right: -1rem;
+  }
+  .submission-cell-score {
     justify-self: start;
+  }
+  .submission-cell-footer {
+    display: contents;
+  }
+  .submission-cell-footer .submission-cell-date {
+    grid-area: date;
+    justify-self: start;
+  }
+  .submission-cell-divider {
+    display: none;
   }
 }
 
@@ -66,8 +89,11 @@
   .submission-row,
   .submission-headrow {
     grid-template-columns:
-      auto minmax(0, 1.6fr) minmax(0, 1.9fr)
-      4.5rem 7.5rem 7rem 6rem 2.5rem;
-    grid-template-areas: 'select cand repo score status date review menu';
+      auto auto minmax(0, 1fr) minmax(0, 1fr)
+      5rem 7rem 6.5rem 2.5rem;
+    grid-template-areas: 'select avatar cand repo score date review menu';
+  }
+  .submission-headrow {
+    grid-template-areas: 'select cand cand repo score date review menu';
   }
 }
