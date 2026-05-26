@@ -19,6 +19,7 @@ function makeSubmissions(count: number): SubmissionDto[] {
   return Array.from({ length: count }, (_, i) => ({
     id: `s${i + 1}`,
     candidateName: `Candidate ${i + 1}`,
+    candidateAvatarUrl: null,
     submissionRepo: `org/repo-${i + 1}`,
     status: SubmissionStatus.complete,
     score: 80,

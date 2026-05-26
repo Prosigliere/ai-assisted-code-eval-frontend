@@ -21,6 +21,7 @@ function makeSubmission(
   return {
     id: 's1',
     candidateName: 'Jane Doe',
+    candidateAvatarUrl: null,
     submissionRepo: 'https://github.com/jane/repo',
     score: 88,
     status: SubmissionStatus.complete,

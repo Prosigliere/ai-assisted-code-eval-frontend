@@ -204,6 +204,11 @@ export interface SubmissionDto {
   id: string;
   /** Name of the candidate */
   candidateName: string;
+  /**
+   * URL of the candidate avatar image, resolved from GitHub at submission time
+   * @nullable
+   */
+  candidateAvatarUrl: string | null;
   /** URL of the submission repository */
   submissionRepo: string;
   /**
@@ -308,6 +313,11 @@ export interface SubmissionDetailDto {
   id: string;
   /** Name of the candidate */
   candidateName: string;
+  /**
+   * URL of the candidate avatar image, resolved from GitHub at submission time
+   * @nullable
+   */
+  candidateAvatarUrl: string | null;
   /** URL of the submission repository */
   submissionRepo: string;
   /**

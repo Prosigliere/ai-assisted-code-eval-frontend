@@ -9,6 +9,7 @@ import type { SubmissionDto } from '@/api/generated';
 const sub = (status: SubmissionDto['status']): SubmissionDto => ({
   id: 'test',
   candidateName: 'Test',
+  candidateAvatarUrl: null,
   submissionRepo: 'https://github.com/test/repo',
   status,
   score: null,
@@ -28,12 +29,11 @@ describe('pollWhileListPending', () => {
     expect(pollWhileListPending([sub('complete'), sub('error')])).toBe(false);
   });
 
-  it('returns false when only pending submissions are present', () => {
-    expect(pollWhileListPending([sub('pending'), sub('complete')])).toBe(false);
-  });
-
-  it('returns the interval when any is in_progress', () => {
+  it('returns the interval when any is non-terminal', () => {
     expect(pollWhileListPending([sub('in_progress')])).toBe(POLL_INTERVAL);
+    expect(pollWhileListPending([sub('pending'), sub('complete')])).toBe(
+      POLL_INTERVAL,
+    );
     expect(pollWhileListPending([sub('pending'), sub('in_progress')])).toBe(
       POLL_INTERVAL,
     );
@@ -45,9 +45,9 @@ describe('pollWhileSubmissionPending', () => {
     expect(pollWhileSubmissionPending(undefined)).toBe(false);
   });
 
-  it('polls only while in_progress', () => {
+  it('polls while non-terminal', () => {
     expect(pollWhileSubmissionPending('in_progress')).toBe(POLL_INTERVAL);
-    expect(pollWhileSubmissionPending('pending')).toBe(false);
+    expect(pollWhileSubmissionPending('pending')).toBe(POLL_INTERVAL);
   });
 
   it('stops polling for terminal statuses', () => {

@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScorePill } from '@/components/ui/score-pill';
 import { getInitials } from '@/lib/avatar';
 import { verdictFor } from '@/lib/verdict';
@@ -56,6 +56,9 @@ export function CompareLegend({
                   style={{ background: c.color }}
                 />
                 <Avatar size="sm" aria-hidden="true">
+                  {c.avatarUrl && (
+                    <AvatarImage src={c.avatarUrl} alt={c.name} />
+                  )}
                   <AvatarFallback
                     className="text-2xs font-semibold text-white"
                     style={{ background: c.color }}

@@ -33,7 +33,7 @@ function StatusPill({
       variant={statusVariantMap[status]}
       className={cn('gap-1.5', className)}
     >
-      {status === 'in-progress' ? (
+      {status === 'in-progress' || status === 'pending' ? (
         <MiniSpinner />
       ) : (
         <span className="inline-block size-1.5 rounded-full bg-current" />
