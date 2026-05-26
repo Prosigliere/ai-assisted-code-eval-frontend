@@ -1,4 +1,5 @@
 import type { SubmissionSortBy } from '@/api/generated';
+import { Checkbox } from '@/components/ui/checkbox';
 
 type SortOrder = 'asc' | 'desc';
 
@@ -38,10 +39,28 @@ export function SubmissionsListHeader({
   sortBy,
   sortOrder,
   onSort,
-}: SortState) {
+  allSelected,
+  someSelected,
+  hasSelectable,
+  onToggleAll,
+}: SortState & {
+  allSelected: boolean;
+  someSelected: boolean;
+  hasSelectable: boolean;
+  onToggleAll: () => void;
+}) {
   const sort = { sortBy, sortOrder, onSort };
   return (
     <div className="submission-headrow hidden border-b border-border bg-table-head px-5 py-3 text-left text-xs font-medium text-fg-subtle md:grid">
+      <div className="submission-cell-select flex items-center">
+        <Checkbox
+          checked={allSelected}
+          indeterminate={someSelected && !allSelected}
+          disabled={!hasSelectable}
+          onCheckedChange={onToggleAll}
+          aria-label={allSelected ? 'Deselect all' : 'Select all reviewed'}
+        />
+      </div>
       <div className="submission-cell-cand">
         <SortButton column="candidateName" {...sort}>
           Candidate

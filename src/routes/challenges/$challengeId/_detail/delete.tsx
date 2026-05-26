@@ -80,6 +80,8 @@ function DeleteChallengeConfirmation() {
   );
 }
 
-export const Route = createFileRoute('/challenges/$challengeId/delete')({
-  component: DeleteChallengeConfirmation,
-});
+export const Route = createFileRoute('/challenges/$challengeId/_detail/delete')(
+  {
+    component: DeleteChallengeConfirmation,
+  },
+);
