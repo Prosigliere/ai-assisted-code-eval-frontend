@@ -18,7 +18,7 @@ export function CompareSummaries({
 }) {
   const showWinner = candidates.length > 1 && candidates[0].score != null;
   return (
-    <section className="flex flex-col gap-3">
+    <section className="hidden flex-col gap-3 md:flex">
       <h2 className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">
         AI verdict &amp; summary
         <span className="ml-1.5 font-medium normal-case tracking-normal text-fg-faint">

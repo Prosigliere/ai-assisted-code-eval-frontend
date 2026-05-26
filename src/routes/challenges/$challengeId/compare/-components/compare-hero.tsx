@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { RadarChart } from './radar-chart';
 import { CompareLegend } from './compare-legend';
+import { ChartLegendChips } from './chart-legend-chips';
 import type { CompareCandidate } from './types';
 
 export function CompareHero({
@@ -24,15 +25,22 @@ export function CompareHero({
   }
 
   return (
-    <div className="grid items-center gap-2 rounded-lg border border-border bg-card p-6 shadow-card md:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="flex min-h-[380px] items-center justify-center md:min-h-[480px]">
+    <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_320px] md:gap-6">
+      <div className="flex items-center justify-center px-8 md:min-h-120 md:px-0">
         <RadarChart candidates={candidates} visibleIds={visibleIds} />
       </div>
+      <ChartLegendChips
+        candidates={candidates}
+        visibleIds={visibleIds}
+        onToggle={toggle}
+        className="md:hidden"
+      />
       <CompareLegend
         candidates={candidates}
         visibleIds={visibleIds}
         overallWinnerId={overallWinnerId}
         onToggle={toggle}
+        className="hidden md:flex"
       />
     </div>
   );
