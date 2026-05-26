@@ -7,7 +7,7 @@ import { DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { handleFormError } from '@/lib/form-errors';
-import { ChallengeFormFields } from '../../-components/challenge-form-fields';
+import { ChallengeFormFields } from '../../../-components/challenge-form-fields';
 import type { CreateChallengeFormValues } from './create-challenge-form-options';
 
 function CreateChallengeForm({

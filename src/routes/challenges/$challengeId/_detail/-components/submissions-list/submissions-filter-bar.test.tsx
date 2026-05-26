@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SubmissionsFilterBar } from '../-components/submissions-filter-bar';
+import { SubmissionsFilterBar } from './submissions-filter-bar';
 
 function renderBar(
   overrides: Partial<Parameters<typeof SubmissionsFilterBar>[0]> = {},

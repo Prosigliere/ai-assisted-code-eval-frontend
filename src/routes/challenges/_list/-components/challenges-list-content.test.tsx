@@ -8,7 +8,7 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router';
-import { ChallengesListContent } from '../-components/challenges-list-content';
+import { ChallengesListContent } from './challenges-list-content';
 import type { ChallengeListItemDto } from '@/api/generated';
 import { db, toChallengeListItem } from '@/mocks/data/seed';
 

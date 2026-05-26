@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { SubmissionStatus, type SubmissionDetailDto } from '@/api/generated';
 import { exportReportPdf } from '@/lib/export-report-pdf';
 import { toast } from 'sonner';
-import { ExportPdfButton } from '../export-pdf-button';
+import { ExportPdfButton } from './export-pdf-button';
 
 vi.mock('@/lib/export-report-pdf', async (importActual) => ({
   ...(await importActual<typeof import('@/lib/export-report-pdf')>()),
