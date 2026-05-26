@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderComponent } from '@/test/render';
-import { CompareView } from '../compare-view';
-import type { CompareCandidate } from '../types';
+import { CompareView } from './compare-view';
+import type { CompareCandidate } from './types';
 
 const david: CompareCandidate = {
   id: 's-u3',

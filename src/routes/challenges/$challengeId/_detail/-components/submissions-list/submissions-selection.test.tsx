@@ -2,9 +2,9 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderComponent } from '@/test/render';
-import { SubmissionsList } from '../-components/submissions-list';
-import { useSelectionStore } from '../-components/selection-store';
-import type { SubmissionsSearch } from '../-components/submissions-search';
+import { SubmissionsList } from './submissions-list';
+import { useSelectionStore } from './selection-store';
+import type { SubmissionsSearch } from './submissions-search';
 
 beforeEach(() => {
   useSelectionStore.setState({ challengeId: null, selected: new Map() });

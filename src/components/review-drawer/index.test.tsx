@@ -8,7 +8,7 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router';
-import { ReviewBody } from '../submissions/-components/review-body';
+import { ReviewBody } from './review-body';
 import { db, toSubmissionDetail } from '@/mocks/data/seed';
 
 function renderInRouter(ui: React.ReactNode) {

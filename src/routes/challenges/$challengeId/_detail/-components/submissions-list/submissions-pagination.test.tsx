@@ -9,9 +9,9 @@ import {
   type PaginatedSubmissionsDto,
   type SubmissionDto,
 } from '@/api/generated';
-import { SubmissionsList } from '../-components/submissions-list';
-import { SUBMISSIONS_SEARCH_DEFAULTS } from '../-components/submissions-search';
-import type { SubmissionsSearch } from '../-components/submissions-search';
+import { SubmissionsList } from './submissions-list';
+import { SUBMISSIONS_SEARCH_DEFAULTS } from './submissions-search';
+import type { SubmissionsSearch } from './submissions-search';
 
 const BASE_SEARCH: SubmissionsSearch = { ...SUBMISSIONS_SEARCH_DEFAULTS };
 

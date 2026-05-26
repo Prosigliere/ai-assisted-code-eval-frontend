@@ -12,7 +12,7 @@ import { useRouteModal } from '@/lib/useRouteModal';
 import { useUnsavedChangesGuard } from '@/lib/useUnsavedChangesGuard';
 import { asNullableString } from '@/lib/utils';
 import { EditChallengeForm } from './-components/edit-challenge-form';
-import { challengeFormOptions } from '../../-components/challenge-form';
+import { challengeFormOptions } from '../../../-components/challenge-form';
 
 function EditChallengeDialog() {
   const { challengeId } = Route.useParams();

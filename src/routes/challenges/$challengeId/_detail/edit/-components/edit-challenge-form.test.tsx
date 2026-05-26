@@ -3,11 +3,11 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { EditChallengeForm } from '../-components/edit-challenge-form';
+import { EditChallengeForm } from './edit-challenge-form';
 import {
   challengeFormOptions,
   type ChallengeFormValues,
-} from '../../../-components/challenge-form';
+} from '../../../../-components/challenge-form';
 
 function createWrapper() {
   const queryClient = new QueryClient({

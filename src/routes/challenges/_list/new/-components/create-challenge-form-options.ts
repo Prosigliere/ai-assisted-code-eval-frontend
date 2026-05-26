@@ -1,7 +1,7 @@
 import {
   challengeFormOptions,
   type ChallengeFormValues,
-} from '../../-components/challenge-form';
+} from '../../../-components/challenge-form';
 
 export type CreateChallengeFormValues = ChallengeFormValues;
 

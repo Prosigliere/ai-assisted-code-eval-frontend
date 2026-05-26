@@ -18,12 +18,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { RouteError } from '@/components/route-error';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { asNullableString } from '@/lib/utils';
-import { SubmissionsList } from './-components/submissions-list';
+import { SubmissionsList } from './-components/submissions-list/submissions-list';
 import {
   SUBMISSIONS_SEARCH_DEFAULTS,
   submissionsSearchSchema,
   toListParams,
-} from './-components/submissions-search';
+} from './-components/submissions-list/submissions-search';
 import { ReviewGuidelineDialog } from './-components/review-guideline-dialog';
 import { ChallengeActionsMenu } from './-components/challenge-actions-menu';
 

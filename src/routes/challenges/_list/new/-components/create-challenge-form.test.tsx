@@ -3,8 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { CreateChallengeForm } from '../-components/create-challenge-form';
-import { createChallengeFormOptions } from '../-components/create-challenge-form-options';
+import { CreateChallengeForm } from './create-challenge-form';
+import { createChallengeFormOptions } from './create-challenge-form-options';
 
 function createWrapper() {
   const queryClient = new QueryClient({

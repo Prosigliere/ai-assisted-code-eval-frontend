@@ -1,17 +1,15 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { getGetSubmissionQueryOptions } from '@/api/generated';
-import {
-  ReviewDrawer,
-  ReviewDrawerError,
-} from '../../-components/review-drawer';
+import { ReviewDrawer } from '@/components/review-drawer';
+import { ReviewDrawerError } from '@/components/review-drawer/review-drawer-error';
 
-function DetailReviewDrawer() {
+function CompareReviewDrawer() {
   const { challengeId, submissionId } = Route.useParams();
   const navigate = useNavigate();
 
   const navigateAway = () => {
     void navigate({
-      to: '/challenges/$challengeId',
+      to: '/challenges/$challengeId/compare',
       params: { challengeId },
       search: (prev) => prev,
     });
@@ -26,13 +24,13 @@ function DetailReviewDrawer() {
   );
 }
 
-function DetailReviewDrawerError({ error }: { error: Error }) {
+function CompareReviewDrawerError({ error }: { error: Error }) {
   const { challengeId } = Route.useParams();
   const navigate = useNavigate();
 
   const navigateAway = () => {
     void navigate({
-      to: '/challenges/$challengeId',
+      to: '/challenges/$challengeId/compare',
       params: { challengeId },
       search: (prev) => prev,
     });
@@ -42,12 +40,12 @@ function DetailReviewDrawerError({ error }: { error: Error }) {
 }
 
 export const Route = createFileRoute(
-  '/challenges/$challengeId/_detail/submissions/$submissionId',
+  '/challenges/$challengeId/compare/submissions/$submissionId',
 )({
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(
       getGetSubmissionQueryOptions(params.submissionId),
     ),
-  component: DetailReviewDrawer,
-  errorComponent: ({ error }) => <DetailReviewDrawerError error={error} />,
+  component: CompareReviewDrawer,
+  errorComponent: ({ error }) => <CompareReviewDrawerError error={error} />,
 });

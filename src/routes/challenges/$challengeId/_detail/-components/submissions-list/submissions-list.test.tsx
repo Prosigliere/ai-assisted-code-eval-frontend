@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import { renderComponent } from '@/test/render';
-import { SubmissionsList } from '../-components/submissions-list';
-import type { SubmissionsSearch } from '../-components/submissions-search';
+import { SubmissionsList } from './submissions-list';
+import type { SubmissionsSearch } from './submissions-search';
 
 function renderList(
   challengeId: string,
