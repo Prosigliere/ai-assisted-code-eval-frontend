@@ -16,6 +16,9 @@
   background: color-mix(in srgb, var(--color-card) 98%, var(--color-fg));
   border-radius: var(--radius-lg) 0 0 var(--radius-lg);
 }
+.dark .submission-cell-select {
+  background: color-mix(in srgb, var(--color-card) 97%, var(--color-fg));
+}
 .submission-cell-select [data-slot='checkbox']:not([data-checked]) {
   background-color: var(--color-card);
   border-width: 2px;
