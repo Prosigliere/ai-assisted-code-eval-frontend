@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { scoreTone, type ScoreTone } from '@/lib/scoreTone';
 import { cn } from '@/lib/utils';
 
@@ -15,18 +16,21 @@ const toneVariantMap: Record<
 function ScorePill({
   value,
   scale = 10,
+  loading = false,
   className,
 }: {
   value: number | null | undefined;
   scale?: 10 | 100;
+  loading?: boolean;
   className?: string;
 }) {
-  const tone = scoreTone(value, scale);
-  // Display on the 0–10 scale so the visible label matches the a11y label.
   const normalized = value == null ? null : scale === 100 ? value / 10 : value;
+  const showSpinner = loading && normalized == null;
+  const tone = showSpinner ? 'amber' : scoreTone(value, scale);
   const label = normalized == null ? '—' : normalized.toFixed(1);
-  const srLabel =
-    normalized == null
+  const srLabel = showSpinner
+    ? 'Score pending'
+    : normalized == null
       ? 'No score yet'
       : `Score ${normalized.toFixed(1)} out of 10`;
   return (
@@ -35,7 +39,11 @@ function ScorePill({
       className={cn('tabular-nums', className)}
     >
       <span className="sr-only">{srLabel}</span>
-      <span aria-hidden="true">{label}</span>
+      {showSpinner ? (
+        <MiniSpinner className="size-2.5 border-[1.5px]" />
+      ) : (
+        <span aria-hidden="true">{label}</span>
+      )}
     </Badge>
   );
 }

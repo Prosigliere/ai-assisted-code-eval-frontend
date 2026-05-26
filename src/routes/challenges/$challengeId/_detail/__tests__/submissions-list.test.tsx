@@ -36,7 +36,7 @@ describe('SubmissionsList', () => {
     expect(screen.getByText('David Kim')).toBeInTheDocument();
   });
 
-  it('renders status pills', async () => {
+  it('shows Reviewed dates for complete rows and an In progress pill for in-progress rows', async () => {
     renderList('c1');
 
     await waitFor(() => {
@@ -45,19 +45,26 @@ describe('SubmissionsList', () => {
     const list = within(screen.getByRole('list'));
 
     await waitFor(() => {
-      expect(list.getAllByText('Complete').length).toBeGreaterThanOrEqual(1);
+      const reviewed = list
+        .getAllByRole('listitem')
+        .filter((li) => /Reviewed /.test(li.textContent ?? ''));
+      expect(reviewed.length).toBeGreaterThanOrEqual(1);
     });
+    expect(list.queryByText('Complete')).not.toBeInTheDocument();
     expect(list.getByText('In progress')).toBeInTheDocument();
+    expect(list.getByText('Score pending')).toBeInTheDocument();
   });
 
   it('renders score pills normalized to the 0–10 scale', async () => {
     renderList('c1');
 
     // Scores come back on the 100 scale; the pill displays them as /10.
+    // Each row renders a mobile + desktop pill behind responsive classes, so
+    // either label can appear more than once in jsdom.
     await waitFor(() => {
-      expect(screen.getByText('8.9')).toBeInTheDocument();
+      expect(screen.getAllByText('8.9').length).toBeGreaterThanOrEqual(1);
     });
-    expect(screen.getByText('9.2')).toBeInTheDocument();
+    expect(screen.getAllByText('9.2').length).toBeGreaterThanOrEqual(1);
   });
 
   it('shows the empty message when a challenge has no submissions', async () => {

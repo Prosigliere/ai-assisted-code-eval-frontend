@@ -1,20 +1,21 @@
 import { Link } from '@tanstack/react-router';
 import { toast } from 'sonner';
-import { SubmissionStatus, type SubmissionDto } from '@/api/generated';
+import type { SubmissionDto } from '@/api/generated';
 import { toPillStatus } from '@/lib/submission-status';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
-import { stripProtocol, truncateMiddle } from '@/lib/repo';
+import { stripProtocol } from '@/lib/repo';
 import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
-import { StatusPill } from '@/components/ui/status-pill';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Icon } from '@/components/ui/icon';
+import { StatusPill } from '@/components/ui/status-pill';
 import { SubmissionRowMenu } from './submission-row-menu';
 import { useIsSelected, useSelectionActions } from './selection-store';
+
 export function SubmissionItem({
   submission,
   challengeId,
@@ -22,18 +23,21 @@ export function SubmissionItem({
   submission: SubmissionDto;
   challengeId: string;
 }) {
-  const isComplete = submission.status === SubmissionStatus.complete;
+  const pillStatus = toPillStatus(submission.status);
+  const isComplete = pillStatus === 'complete';
+  const isInProgress = pillStatus === 'in-progress';
   const selectable = isComplete;
   const selected = useIsSelected(challengeId, submission.id);
   const { toggle } = useSelectionActions();
   const color = getAvatarColor(submission.candidateName);
   const repo = submission.submissionRepo;
+  const formattedDate = formatDate(submission.createdAt);
 
   return (
     <li
       className={cn(
         'submission-row text-sm text-fg-muted',
-        'rounded-lg border border-border-soft bg-card p-3 shadow-card',
+        'rounded-lg border border-border-soft bg-card px-3 py-4 shadow-card',
         'md:rounded-none md:border-0 md:border-b md:border-border-soft md:bg-transparent md:p-0 md:px-5 md:py-4.5 md:text-base md:shadow-none md:transition-colors md:last:border-b-0 md:hover:bg-row-hover',
         selected &&
           'border-primary-strong/50 ring-2 ring-primary-strong/15 md:border-0 md:bg-primary-50/60 md:ring-0 md:hover:bg-primary-50',
@@ -55,37 +59,48 @@ export function SubmissionItem({
         />
       </div>
 
-      <div className="submission-cell-cand flex min-w-0 items-center gap-3">
+      <div className="submission-cell-avatar">
         <Avatar size="sm" aria-hidden="true">
           <AvatarFallback className={cn('text-xs font-medium', color)}>
             {getInitials(submission.candidateName)}
           </AvatarFallback>
         </Avatar>
+      </div>
+
+      <div className="submission-cell-cand flex min-w-0 flex-col items-start md:flex-row md:items-center">
         {isComplete ? (
           <Link
             to="/challenges/$challengeId/submissions/$submissionId"
             params={{ challengeId, submissionId: submission.id }}
             search={(prev) => prev}
-            className="truncate rounded font-medium text-fg hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="max-w-full truncate rounded font-medium text-fg text-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {submission.candidateName}
             <span className="sr-only"> — open review</span>
           </Link>
         ) : (
-          <span className="truncate font-medium text-fg">
+          <span className="max-w-full truncate font-medium text-fg">
             {submission.candidateName}
+          </span>
+        )}
+        {isInProgress ? (
+          <StatusPill status="in-progress" className="md:hidden" />
+        ) : (
+          <span className="text-2xs text-fg-faint md:hidden">
+            {isComplete ? 'Reviewed ' : 'Submitted '}
+            {formattedDate}
           </span>
         )}
       </div>
 
-      <div className="submission-cell-repo group/repo flex min-w-0 items-center gap-1">
+      <div className="submission-cell-repo group/repo hidden min-w-0 items-center gap-1 md:flex">
         <a
           href={repo}
           target="_blank"
           rel="noopener noreferrer"
           className="truncate rounded font-mono text-xs text-fg-subtle hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:font-sans md:text-base md:text-primary"
         >
-          {truncateMiddle(stripProtocol(repo), 35)}
+          {stripProtocol(repo)}
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
         <Button
@@ -103,17 +118,24 @@ export function SubmissionItem({
       </div>
 
       <div className="submission-cell-score">
-        <ScorePill value={submission.score} scale={100} />
+        <ScorePill
+          value={submission.score}
+          scale={100}
+          loading={false}
+          className="md:hidden"
+        />
+        <ScorePill
+          value={submission.score}
+          scale={100}
+          loading={isInProgress}
+          className="hidden md:inline-flex"
+        />
       </div>
 
-      <div className="submission-cell-status">
-        <StatusPill status={toPillStatus(submission.status)} />
-      </div>
-
-      {/* In the card on mobile; a column only at lg (matches the original table). */}
-      <div className="submission-cell-date block text-xs text-fg-subtle md:hidden lg:block lg:text-base">
-        <span className="lg:hidden">Submitted </span>
-        {formatDate(submission.createdAt)}
+      <div className="submission-cell-footer">
+        <div className="submission-cell-date hidden text-fg-faint lg:block lg:text-base">
+          {formattedDate}
+        </div>
       </div>
 
       <div className="submission-cell-review hidden md:flex">

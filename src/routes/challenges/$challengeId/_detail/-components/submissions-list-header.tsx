@@ -72,11 +72,6 @@ export function SubmissionsListHeader({
           Score
         </SortButton>
       </div>
-      <div className="submission-cell-status">
-        <SortButton column="status" {...sort}>
-          Status
-        </SortButton>
-      </div>
       <div className="submission-cell-date hidden lg:block">
         <SortButton column="createdAt" {...sort}>
           Submitted
