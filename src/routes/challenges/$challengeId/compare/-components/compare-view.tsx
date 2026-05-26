@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Icon } from '@/components/ui/icon';
 import { CompareHero } from './compare-hero';
 import { CompareSummaries } from './compare-summaries';
+import { RankingList } from './ranking-list';
 import { RubricBreakdown } from './rubric-breakdown';
 import { RUBRIC_KEYS, type CompareCandidate } from './types';
 
@@ -47,16 +48,21 @@ export function CompareView({
         </Link>
 
         <div className="flex flex-col gap-1">
-          <h1 className="text-display font-bold tracking-tight text-fg">
-            Comparing {ranked.length} candidates
+          <h1 className="text-2xl md:text-display font-bold tracking-tight text-fg">
+            <span>Comparing {ranked.length} candidates</span>
           </h1>
           <p className="text-base text-fg-subtle">
-            {challengeName} · overlay rubric scores, then drill into any review.
+            <span className="md:hidden">{challengeName}</span>
+            <span className="hidden md:inline">
+              {challengeName} · overlay rubric scores, then drill into any
+              review.
+            </span>
           </p>
         </div>
       </div>
 
       <CompareHero candidates={ranked} overallWinnerId={overallWinnerId} />
+      <RankingList candidates={ranked} challengeId={challengeId} />
       <CompareSummaries candidates={ranked} challengeId={challengeId} />
       <RubricBreakdown
         candidates={ranked}

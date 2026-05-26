@@ -50,7 +50,7 @@ describe('CompareView', () => {
     renderCompare([david, john]);
 
     expect(
-      await screen.findByRole('heading', { name: 'Comparing 2 candidates' }),
+      await screen.findByRole('heading', { name: /Comparing 2 candidates/ }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('img', { name: /Radar chart comparing rubric scores/ }),
@@ -60,8 +60,7 @@ describe('CompareView', () => {
   it('flags the top overall candidate and shows each verdict', async () => {
     renderCompare([john, david]); // pass out of order; the view re-ranks
 
-    // David has the highest overall score, so only he gets the "Top" tag.
-    expect(await screen.findByText('Top')).toBeInTheDocument();
+    expect(await screen.findAllByText('Top')).toHaveLength(2);
     expect(screen.getAllByText('Strong hire').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Mixed').length).toBeGreaterThanOrEqual(1);
   });

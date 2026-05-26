@@ -11,14 +11,21 @@ export function CompareLegend({
   visibleIds,
   overallWinnerId,
   onToggle,
+  className,
 }: {
   candidates: CompareCandidate[];
   visibleIds: Set<string>;
   overallWinnerId: string | null;
   onToggle: (id: string) => void;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2.5 border-border-soft pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+    <div
+      className={cn(
+        'flex flex-col gap-2.5 md:border-l md:border-border md:pl-6',
+        className,
+      )}
+    >
       <div className="flex flex-col gap-0.5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">
           Candidates
@@ -26,7 +33,7 @@ export function CompareLegend({
         <span className="text-2xs text-fg-faint">Click a row to toggle</span>
       </div>
 
-      <ul className="flex flex-col gap-1">
+      <ul className="flex flex-col gap-2">
         {candidates.map((c) => {
           const visible = visibleIds.has(c.id);
           const isWinner = c.id === overallWinnerId;
@@ -37,10 +44,10 @@ export function CompareLegend({
                 aria-pressed={visible}
                 onClick={() => onToggle(c.id)}
                 className={cn(
-                  'flex w-full items-center gap-2.5 rounded-md border border-transparent px-3 py-2.5 text-left transition-[background-color,border-color,opacity] hover:bg-subtle-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'flex w-full items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-left shadow-card transition-[background-color,border-color,opacity] hover:bg-subtle-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                   !visible && 'opacity-40 hover:opacity-70',
                   isWinner &&
-                    'border-score-green-fg/20 bg-linear-to-r from-score-green-bg/60 to-transparent',
+                    'border-score-green-fg/40 bg-linear-to-r from-score-green-bg/40 to-transparent',
                 )}
               >
                 <span

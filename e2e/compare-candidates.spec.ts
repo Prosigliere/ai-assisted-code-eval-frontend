@@ -37,7 +37,9 @@ test('Select candidates → compare: radar, verdicts and rubric breakdown', asyn
     page.getByRole('img', { name: /Radar chart comparing rubric scores/ }),
   ).toBeVisible();
 
-  await expect(page.getByText('Top')).toBeVisible();
+  // Both desktop legend and mobile ranking render a "Top" badge in the DOM
+  // (one is display:none at any viewport); assert exactly one is visible.
+  await expect(page.getByText('Top').filter({ visible: true })).toHaveCount(1);
   await expect(
     page.getByRole('heading', { name: 'Rubric breakdown' }),
   ).toBeVisible();
