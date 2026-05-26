@@ -12,6 +12,7 @@ import { ScorePill } from '@/components/ui/score-pill';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Icon } from '@/components/ui/icon';
+import { StatusPill } from '@/components/ui/status-pill';
 import { SubmissionRowMenu } from './submission-row-menu';
 import { useIsSelected, useSelectionActions } from './selection-store';
 
@@ -66,20 +67,28 @@ export function SubmissionItem({
         </Avatar>
       </div>
 
-      <div className="submission-cell-cand flex min-w-0 items-center">
+      <div className="submission-cell-cand flex min-w-0 flex-col items-start md:flex-row md:items-center">
         {isComplete ? (
           <Link
             to="/challenges/$challengeId/submissions/$submissionId"
             params={{ challengeId, submissionId: submission.id }}
             search={(prev) => prev}
-            className="truncate rounded font-medium text-fg text-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="max-w-full truncate rounded font-medium text-fg text-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {submission.candidateName}
             <span className="sr-only"> — open review</span>
           </Link>
         ) : (
-          <span className="truncate font-medium text-fg">
+          <span className="max-w-full truncate font-medium text-fg">
             {submission.candidateName}
+          </span>
+        )}
+        {isInProgress ? (
+          <StatusPill status="in-progress" className="md:hidden" />
+        ) : (
+          <span className="text-2xs text-fg-faint md:hidden">
+            {isComplete ? 'Reviewed ' : 'Submitted '}
+            {formattedDate}
           </span>
         )}
       </div>
@@ -112,17 +121,19 @@ export function SubmissionItem({
         <ScorePill
           value={submission.score}
           scale={100}
+          loading={false}
+          className="md:hidden"
+        />
+        <ScorePill
+          value={submission.score}
+          scale={100}
           loading={isInProgress}
+          className="hidden md:inline-flex"
         />
       </div>
 
-      <div className="submission-cell-divider" aria-hidden="true" />
-
       <div className="submission-cell-footer">
-        <div className="submission-cell-date block text-xs text-fg-faint md:hidden lg:block lg:text-base">
-          <span className="lg:hidden">
-            {isComplete ? 'Reviewed ' : 'Submitted '}
-          </span>
+        <div className="submission-cell-date hidden text-fg-faint lg:block lg:text-base">
           {formattedDate}
         </div>
       </div>
