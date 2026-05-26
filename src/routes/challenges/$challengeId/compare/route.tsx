@@ -100,6 +100,7 @@ function ComparePage() {
     .map((s) => ({
       id: s.id,
       name: s.candidateName,
+      avatarUrl: s.candidateAvatarUrl,
       score: s.score,
       color: getChartColor(s.candidateName),
       summary: s.report.summary,

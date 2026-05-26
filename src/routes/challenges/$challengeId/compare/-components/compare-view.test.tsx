@@ -8,6 +8,7 @@ import type { CompareCandidate } from './types';
 const david: CompareCandidate = {
   id: 's-u3',
   name: 'David Kim',
+  avatarUrl: null,
   score: 92,
   color: '#2e90fa',
   summary: 'Exceptional code quality and architecture across the board.',
@@ -23,6 +24,7 @@ const david: CompareCandidate = {
 const john: CompareCandidate = {
   id: 's-u1',
   name: 'John Smith',
+  avatarUrl: null,
   score: 60,
   color: '#12b76a',
   summary: 'Solid fundamentals but thin testing and shaky error handling.',

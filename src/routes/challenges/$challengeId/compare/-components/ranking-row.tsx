@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScorePill } from '@/components/ui/score-pill';
 import { getInitials } from '@/lib/avatar';
 import { verdictFor } from '@/lib/verdict';
@@ -40,7 +40,13 @@ export function RankingRow({
       >
         {rank}
       </span>
-      <Avatar aria-hidden="true">
+      <Avatar
+        aria-hidden="true"
+        style={{ boxShadow: `0 0 0 2px ${candidate.color}` }}
+      >
+        {candidate.avatarUrl && (
+          <AvatarImage src={candidate.avatarUrl} alt={candidate.name} />
+        )}
         <AvatarFallback
           className="text-xs font-semibold text-white"
           style={{ background: candidate.color }}

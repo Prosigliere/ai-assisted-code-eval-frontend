@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Icon } from '@/components/ui/icon';
 import { StatusPill } from '@/components/ui/status-pill';
@@ -25,7 +25,7 @@ export function SubmissionItem({
 }) {
   const pillStatus = toPillStatus(submission.status);
   const isComplete = pillStatus === 'complete';
-  const isInProgress = pillStatus === 'in-progress';
+  const isProcessing = pillStatus === 'in-progress' || pillStatus === 'pending';
   const selectable = isComplete;
   const selected = useIsSelected(challengeId, submission.id);
   const { toggle } = useSelectionActions();
@@ -61,6 +61,12 @@ export function SubmissionItem({
 
       <div className="submission-cell-avatar">
         <Avatar size="sm" aria-hidden="true">
+          {submission.candidateAvatarUrl && (
+            <AvatarImage
+              src={submission.candidateAvatarUrl}
+              alt={submission.candidateName}
+            />
+          )}
           <AvatarFallback className={cn('text-xs font-medium', color)}>
             {getInitials(submission.candidateName)}
           </AvatarFallback>
@@ -83,8 +89,8 @@ export function SubmissionItem({
             {submission.candidateName}
           </span>
         )}
-        {isInProgress ? (
-          <StatusPill status="in-progress" className="md:hidden" />
+        {isProcessing ? (
+          <StatusPill status={pillStatus} className="md:hidden" />
         ) : (
           <span className="text-2xs text-fg-faint md:hidden">
             {isComplete ? 'Reviewed ' : 'Submitted '}
@@ -127,7 +133,7 @@ export function SubmissionItem({
         <ScorePill
           value={submission.score}
           scale={100}
-          loading={isInProgress}
+          loading={isProcessing}
           className="hidden md:inline-flex"
         />
       </div>

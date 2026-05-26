@@ -1,5 +1,5 @@
 import type { SubmissionDetailDto } from '@/api/generated';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Icon } from '@/components/ui/icon';
@@ -59,6 +59,12 @@ export function ReviewHeader({ submission, onClose }: ReviewHeaderProps) {
     <div className={HEADER_CLASS}>
       <div className="flex min-w-0 items-center gap-3">
         <Avatar size="lg" aria-hidden="true">
+          {submission.candidateAvatarUrl && (
+            <AvatarImage
+              src={submission.candidateAvatarUrl}
+              alt={submission.candidateName}
+            />
+          )}
           <AvatarFallback
             className={cn(
               'text-sm font-medium',

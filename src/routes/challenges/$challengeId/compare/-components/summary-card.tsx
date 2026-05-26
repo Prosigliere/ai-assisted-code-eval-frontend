@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ExpandableText } from '@/components/ui/expandable-text';
 import { Icon } from '@/components/ui/icon';
 import { getInitials } from '@/lib/avatar';
@@ -59,7 +59,13 @@ export function SummaryCard({
       </div>
 
       <div className="flex items-center gap-2.5 pr-11">
-        <Avatar aria-hidden="true">
+        <Avatar
+          aria-hidden="true"
+          style={{ boxShadow: `0 0 0 2px ${candidate.color}` }}
+        >
+          {candidate.avatarUrl && (
+            <AvatarImage src={candidate.avatarUrl} alt={candidate.name} />
+          )}
           <AvatarFallback
             className="text-xs font-semibold text-white"
             style={{ background: candidate.color }}

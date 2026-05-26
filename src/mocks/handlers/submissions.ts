@@ -51,6 +51,7 @@ export const submissionHandlers = [
       const submission: SubmissionDto = {
         id: nextId('s'),
         candidateName: body.candidateName,
+        candidateAvatarUrl: null,
         submissionRepo: body.submissionRepo,
         status: SubmissionStatus.pending,
         score: null,

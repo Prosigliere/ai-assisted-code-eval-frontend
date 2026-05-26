@@ -188,6 +188,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u1',
         candidateName: 'John Smith',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/jsmith/prosigliere-frontend',
         status: SubmissionStatus.complete,
         score: 89,
@@ -196,6 +197,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u2',
         candidateName: 'Emily Chen',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/echen/prosigliere-frontend',
         status: SubmissionStatus.in_progress,
         score: null,
@@ -204,6 +206,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u3',
         candidateName: 'David Kim',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/dkim/prosigliere-frontend',
         status: SubmissionStatus.complete,
         score: 92,
@@ -217,6 +220,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u4',
         candidateName: 'Sofia Rossi',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/srossi/prosigliere-backend',
         status: SubmissionStatus.complete,
         score: 58,
@@ -225,6 +229,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u5',
         candidateName: 'James Wilson',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/jwilson/prosigliere-backend',
         status: SubmissionStatus.complete,
         score: 75,
@@ -238,6 +243,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u6',
         candidateName: 'Aisha Patel',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/apatel/prosigliere-data',
         status: SubmissionStatus.complete,
         score: 81,
@@ -246,6 +252,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u7',
         candidateName: 'Marcus Brown',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/mbrown/prosigliere-data',
         status: SubmissionStatus.pending,
         score: null,
@@ -259,6 +266,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u8',
         candidateName: 'Lena Müller',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/lmuller/prosigliere-mobile',
         status: SubmissionStatus.in_progress,
         score: null,
@@ -267,6 +275,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u9',
         candidateName: 'Carlos Garcia',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/cgarcia/prosigliere-mobile',
         status: SubmissionStatus.pending,
         score: null,
@@ -280,6 +289,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u10',
         candidateName: 'Yuki Tanaka',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/ytanaka/prosigliere-infra',
         status: SubmissionStatus.complete,
         score: 78,
@@ -288,6 +298,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u11',
         candidateName: 'Olivia Martinez',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/omartinez/prosigliere-infra',
         status: SubmissionStatus.pending,
         score: null,
@@ -301,6 +312,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u12',
         candidateName: 'Daniel Lee',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/dlee/prosigliere-fullstack',
         status: SubmissionStatus.complete,
         score: 85,
@@ -309,6 +321,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u13',
         candidateName: 'Anna Kowalski',
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/akowalski/prosigliere-fullstack',
         status: SubmissionStatus.pending,
         score: null,
@@ -317,6 +330,7 @@ const submissions = new Map<string, SubmissionDto[]>([
       {
         id: 's-u14',
         candidateName: "Ryan O'Brien",
+        candidateAvatarUrl: null,
         submissionRepo: 'https://github.com/robrien/prosigliere-fullstack',
         status: SubmissionStatus.pending,
         score: null,

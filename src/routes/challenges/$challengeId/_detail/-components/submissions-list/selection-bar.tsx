@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Icon } from '@/components/ui/icon';
 import { getChartColor, getInitials } from '@/lib/avatar';
 import { cn } from '@/lib/utils';
@@ -42,16 +43,17 @@ export function SelectionBar({ challengeId }: { challengeId: string }) {
       <ul className="flex">
         {shown.map((c, i) => (
           <li key={c.id} className={i === 0 ? '' : '-ml-2'}>
-            <span
-              aria-hidden="true"
-              className={cn(
-                'flex size-6.5 items-center justify-center rounded-full text-2xs font-semibold text-white',
-                ring,
+            <Avatar aria-hidden="true" className={cn('size-6.5', ring)}>
+              {c.candidateAvatarUrl && (
+                <AvatarImage src={c.candidateAvatarUrl} alt="" />
               )}
-              style={{ background: getChartColor(c.candidateName) }}
-            >
-              {getInitials(c.candidateName)}
-            </span>
+              <AvatarFallback
+                className="text-2xs font-semibold text-white"
+                style={{ background: getChartColor(c.candidateName) }}
+              >
+                {getInitials(c.candidateName)}
+              </AvatarFallback>
+            </Avatar>
           </li>
         ))}
         {overflow > 0 && (
