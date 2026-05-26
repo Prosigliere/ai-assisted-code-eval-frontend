@@ -7,7 +7,7 @@ import { EditChallengeForm } from '../-components/edit-challenge-form';
 import {
   challengeFormOptions,
   type ChallengeFormValues,
-} from '../../-components/challenge-form';
+} from '../../../-components/challenge-form';
 
 function createWrapper() {
   const queryClient = new QueryClient({

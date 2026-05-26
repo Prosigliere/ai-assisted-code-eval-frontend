@@ -150,7 +150,7 @@ function AddCandidateDialog() {
 }
 
 export const Route = createFileRoute(
-  '/challenges/$challengeId/submissions/new',
+  '/challenges/$challengeId/_detail/submissions/new',
 )({
   component: AddCandidateDialog,
 });

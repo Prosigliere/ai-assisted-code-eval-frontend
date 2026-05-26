@@ -9,12 +9,31 @@ const AVATAR_COLORS = [
   'bg-pink-100 text-pink-700',
 ];
 
-export function getAvatarColor(name: string) {
+const CHART_COLORS = [
+  'var(--color-blue-500)',
+  'var(--color-emerald-500)',
+  'var(--color-amber-500)',
+  'var(--color-red-500)',
+  'var(--color-violet-500)',
+  'var(--color-orange-500)',
+  'var(--color-cyan-500)',
+  'var(--color-pink-500)',
+];
+
+function hashName(name: string) {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  return Math.abs(hash);
+}
+
+export function getAvatarColor(name: string) {
+  return AVATAR_COLORS[hashName(name) % AVATAR_COLORS.length];
+}
+
+export function getChartColor(name: string) {
+  return CHART_COLORS[hashName(name) % CHART_COLORS.length];
 }
 
 export function getInitials(name: string) {

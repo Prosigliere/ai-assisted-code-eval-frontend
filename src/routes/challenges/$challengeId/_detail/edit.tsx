@@ -12,7 +12,7 @@ import { useRouteModal } from '@/lib/useRouteModal';
 import { useUnsavedChangesGuard } from '@/lib/useUnsavedChangesGuard';
 import { asNullableString } from '@/lib/utils';
 import { EditChallengeForm } from './-components/edit-challenge-form';
-import { challengeFormOptions } from '../-components/challenge-form';
+import { challengeFormOptions } from '../../-components/challenge-form';
 
 function EditChallengeDialog() {
   const { challengeId } = Route.useParams();
@@ -66,7 +66,7 @@ function EditChallengeDialog() {
   );
 }
 
-export const Route = createFileRoute('/challenges/$challengeId/edit')({
+export const Route = createFileRoute('/challenges/$challengeId/_detail/edit')({
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(
       getGetChallengeQueryOptions(params.challengeId),

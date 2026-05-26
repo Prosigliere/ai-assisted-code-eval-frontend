@@ -1,8 +1,6 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
-  getGetSubmissionQueryOptions,
   getGetSubmissionQueryKey,
   getListChallengeSubmissionsQueryKey,
   useGetSubmission,
@@ -18,15 +16,23 @@ import { RouteError } from '@/components/route-error';
 import { pollWhileSubmissionPending } from '@/lib/poll-while-pending';
 import { useRouteModal } from '@/lib/useRouteModal';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
-import { ReviewHeader } from './-components/review-header';
-import { ReviewBody } from './-components/review-body';
-import { ReviewFooter } from './-components/review-footer';
+import { ReviewHeader } from '../_detail/submissions/-components/review-header';
+import { ReviewBody } from '../_detail/submissions/-components/review-body';
+import { ReviewFooter } from '../_detail/submissions/-components/review-footer';
 
 const DRAWER_CONTENT_CLASS = 'flex flex-col gap-0 p-0';
 
-function ReviewDrawer() {
-  const { challengeId, submissionId } = Route.useParams();
-  const navigate = useNavigate();
+interface ReviewDrawerProps {
+  challengeId: string;
+  submissionId: string;
+  onNavigateAway: () => void;
+}
+
+export function ReviewDrawer({
+  challengeId,
+  submissionId,
+  onNavigateAway,
+}: ReviewDrawerProps) {
   const queryClient = useQueryClient();
 
   const result = useGetSubmission(submissionId, {
@@ -45,13 +51,7 @@ function ReviewDrawer() {
 
   const reEvaluateMutation = useReEvaluateSubmission();
 
-  const modal = useRouteModal(() => {
-    void navigate({
-      to: '/challenges/$challengeId',
-      params: { challengeId },
-      search: (prev) => prev,
-    });
-  });
+  const modal = useRouteModal(onNavigateAway);
 
   const handleRerun = () => {
     reEvaluateMutation.mutate(
@@ -94,17 +94,16 @@ function ReviewDrawer() {
   );
 }
 
-function ReviewDrawerError({ error }: { error: Error }) {
-  const { challengeId } = Route.useParams();
-  const navigate = useNavigate();
+interface ReviewDrawerErrorProps {
+  error: Error;
+  onNavigateAway: () => void;
+}
 
-  const modal = useRouteModal(() => {
-    void navigate({
-      to: '/challenges/$challengeId',
-      params: { challengeId },
-      search: (prev) => prev,
-    });
-  });
+export function ReviewDrawerError({
+  error,
+  onNavigateAway,
+}: ReviewDrawerErrorProps) {
+  const modal = useRouteModal(onNavigateAway);
 
   return (
     <ResponsiveDrawer {...modal.rootProps}>
@@ -140,14 +139,3 @@ function ReviewDrawerError({ error }: { error: Error }) {
     </ResponsiveDrawer>
   );
 }
-
-export const Route = createFileRoute(
-  '/challenges/$challengeId/submissions/$submissionId',
-)({
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(
-      getGetSubmissionQueryOptions(params.submissionId),
-    ),
-  component: ReviewDrawer,
-  errorComponent: ({ error }) => <ReviewDrawerError error={error} />,
-});

@@ -11,8 +11,10 @@ import { LinkButton } from '@/components/ui/link-button';
 import { ScorePill } from '@/components/ui/score-pill';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Icon } from '@/components/ui/icon';
 import { SubmissionRowMenu } from './submission-row-menu';
+import { useIsSelected, useSelectionActions } from './selection-store';
 export function SubmissionItem({
   submission,
   challengeId,
@@ -21,6 +23,9 @@ export function SubmissionItem({
   challengeId: string;
 }) {
   const isComplete = submission.status === SubmissionStatus.complete;
+  const selectable = isComplete;
+  const selected = useIsSelected(challengeId, submission.id);
+  const { toggle } = useSelectionActions();
   const color = getAvatarColor(submission.candidateName);
   const repo = submission.submissionRepo;
 
@@ -30,8 +35,26 @@ export function SubmissionItem({
         'submission-row text-sm text-fg-muted',
         'rounded-lg border border-border-soft bg-card p-3 shadow-card',
         'md:rounded-none md:border-0 md:border-b md:border-border-soft md:bg-transparent md:p-0 md:px-5 md:py-4.5 md:text-base md:shadow-none md:transition-colors md:last:border-b-0 md:hover:bg-row-hover',
+        selected &&
+          'border-primary-strong/50 ring-2 ring-primary-strong/15 md:border-0 md:bg-primary-50/60 md:ring-0 md:hover:bg-primary-50',
       )}
     >
+      <div className="submission-cell-select flex items-center">
+        <Checkbox
+          checked={selected}
+          onCheckedChange={() => toggle(challengeId, submission)}
+          disabled={!selectable}
+          aria-label={
+            selectable
+              ? `Select ${submission.candidateName} for comparison`
+              : `${submission.candidateName} has no review to compare yet`
+          }
+          title={
+            selectable ? undefined : 'Only reviewed candidates can be compared'
+          }
+        />
+      </div>
+
       <div className="submission-cell-cand flex min-w-0 items-center gap-3">
         <Avatar size="sm" aria-hidden="true">
           <AvatarFallback className={cn('text-xs font-medium', color)}>
@@ -60,7 +83,7 @@ export function SubmissionItem({
           href={repo}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate rounded text-xs text-fg-subtle hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:text-base md:text-primary"
+          className="truncate rounded font-mono text-xs text-fg-subtle hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:font-sans md:text-base md:text-primary"
         >
           {truncateMiddle(stripProtocol(repo), 35)}
           <span className="sr-only"> (opens in a new tab)</span>

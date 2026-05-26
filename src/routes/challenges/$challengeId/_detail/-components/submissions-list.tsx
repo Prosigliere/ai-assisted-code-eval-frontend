@@ -2,6 +2,7 @@ import './submissions-grid.css';
 import { useNavigate } from '@tanstack/react-router';
 import { keepPreviousData } from '@tanstack/react-query';
 import {
+  SubmissionStatus,
   useListChallengeSubmissions,
   type SubmissionSortBy,
 } from '@/api/generated';
@@ -11,6 +12,8 @@ import { SubmissionsListHeader } from './submissions-list-header';
 import { SubmissionItem } from './submission-item';
 import { SubmissionsPagination } from './submissions-pagination';
 import { SubmissionsFilterBar } from './submissions-filter-bar';
+import { SelectionBar } from './selection-bar';
+import { useSelected, useSelectionActions } from './selection-store';
 import {
   PAGE_SIZE_OPTIONS,
   toListParams,
@@ -41,6 +44,20 @@ export function SubmissionsList({
   const paginated = result.data?.data;
   const submissions = paginated?.items ?? [];
   const total = paginated?.total ?? 0;
+
+  const selected = useSelected(challengeId);
+  const { setMany } = useSelectionActions();
+  const selectableOnPage = submissions.filter(
+    (sub) => sub.status === SubmissionStatus.complete,
+  );
+  const allSelected =
+    selectableOnPage.length > 0 &&
+    selectableOnPage.every((sub) => selected.has(sub.id));
+  const someSelected = selectableOnPage.some((sub) => selected.has(sub.id));
+
+  function toggleAll() {
+    setMany(challengeId, selectableOnPage, !allSelected);
+  }
 
   const { sortBy, sortOrder, limit, offset } = search;
   const totalPages = Math.ceil(total / limit);
@@ -94,6 +111,10 @@ export function SubmissionsList({
           sortBy={sortBy}
           sortOrder={sortOrder}
           onSort={handleSort}
+          allSelected={allSelected}
+          someSelected={someSelected}
+          hasSelectable={selectableOnPage.length > 0}
+          onToggleAll={toggleAll}
         />
 
         {submissions.length > 0 && (
@@ -145,6 +166,8 @@ export function SubmissionsList({
           go({ ...search, limit: nextLimit, offset: 0 }, true)
         }
       />
+
+      <SelectionBar challengeId={challengeId} />
     </div>
   );
 }
