@@ -5,13 +5,15 @@ import {
   useNavigate,
 } from '@tanstack/react-router';
 import { z } from 'zod';
-import { getListChallengesQueryOptions } from '@/api/generated';
+import {
+  getListChallengesQueryOptions,
+  useListChallenges,
+} from '@/api/generated';
 import { PageAction } from '@/components/ui/page-action';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ChallengesListContent } from './-components/challenges-list-content';
 import { ChallengesListSearch } from './-components/challenges-list-search';
 import { ChallengesListSkeleton } from './-components/challenges-list-skeleton';
-import { useFilteredChallenges } from './-hooks/use-filtered-challenges';
 
 const SEARCH_DEFAULTS = { q: '' };
 
@@ -21,8 +23,20 @@ const challengesListSearchSchema = z.object({
 
 function ChallengesListPage() {
   useDocumentTitle('Code Challenges');
+  const { q } = Route.useSearch();
   const navigate = useNavigate();
-  const { q, query, visible } = useFilteredChallenges();
+  const { data: result, isLoading, isError, error } = useListChallenges();
+  const challenges = result?.data;
+
+  const query = q.trim().toLowerCase();
+  const visible =
+    query && challenges
+      ? challenges.filter(
+          (c) =>
+            c.name.toLowerCase().includes(query) ||
+            c.description.toLowerCase().includes(query),
+        )
+      : challenges;
 
   return (
     <>
@@ -54,7 +68,13 @@ function ChallengesListPage() {
           }
         />
 
-        <ChallengesListContent challenges={visible} query={query} />
+        <ChallengesListContent
+          challenges={visible}
+          isLoading={isLoading}
+          isError={isError}
+          error={error as Error | null}
+          query={query}
+        />
       </div>
 
       <Outlet />
