@@ -12,43 +12,20 @@ import type { CompareCandidate } from '../-components/types';
 
 type WithReport = SubmissionDetailDto & { report: ReportDto };
 
-type CompareState =
-  | { status: 'loading'; challengeId: string }
-  | { status: 'error'; challengeId: string; reset: () => void }
-  | { status: 'not-enough'; challengeId: string; challengeName: string }
-  | {
-      status: 'ready';
-      challengeId: string;
-      challengeName: string;
-      candidates: CompareCandidate[];
-    };
-
-function useCompareData(): CompareState {
+function useCompareData() {
   const { challengeId } = useParams({
     from: '/challenges/$challengeId/compare',
   });
   const { ids } = useSearch({ from: '/challenges/$challengeId/compare' });
 
-  const challengeResult = useGetChallenge(challengeId);
-  const challenge = challengeResult.data?.data;
+  const { data } = useGetChallenge(challengeId);
+  const challenge = data!.data;
 
   const submissionResults = useQueries({
     queries: ids.map((id) => getGetSubmissionQueryOptions(id)),
   });
 
-  useDocumentTitle(challenge ? `Compare · ${challenge.name}` : 'Compare');
-
-  if (challengeResult.isPending || submissionResults.some((r) => r.isPending)) {
-    return { status: 'loading', challengeId };
-  }
-
-  if (challengeResult.isError || !challenge) {
-    return {
-      status: 'error',
-      challengeId,
-      reset: () => void challengeResult.refetch(),
-    };
-  }
+  useDocumentTitle(`Compare · ${challenge.name}`);
 
   const candidates: CompareCandidate[] = submissionResults
     .map((r) => r.data?.data)
@@ -63,21 +40,7 @@ function useCompareData(): CompareState {
       scores: s.report.rubricScore,
     }));
 
-  if (candidates.length < 2) {
-    return {
-      status: 'not-enough',
-      challengeId,
-      challengeName: challenge.name,
-    };
-  }
-
-  return {
-    status: 'ready',
-    challengeId,
-    challengeName: challenge.name,
-    candidates,
-  };
+  return { challengeId, challenge, candidates };
 }
 
 export { useCompareData };
-export type { CompareState };
