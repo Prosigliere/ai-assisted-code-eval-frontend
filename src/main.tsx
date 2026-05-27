@@ -8,7 +8,6 @@ import { routeTree } from './routeTree.gen';
 import { ApiError } from '@/api/custom-fetch';
 import { getToken, setToken } from '@/lib/auth';
 import { AuthProvider } from '@/lib/auth-context';
-import { SocialSignInProvider } from '@/lib/auth/social-sign-in';
 
 const DEV_MOCK_TOKEN = 'dev-mock-token';
 
@@ -58,13 +57,11 @@ async function bootstrap() {
         enableSystem
         disableTransitionOnChange
       >
-        <SocialSignInProvider>
-          <AuthProvider>
-            <QueryClientProvider client={queryClient}>
-              <RouterProvider router={router} />
-            </QueryClientProvider>
-          </AuthProvider>
-        </SocialSignInProvider>
+        <AuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </AuthProvider>
       </ThemeProvider>
     </React.StrictMode>,
   );
