@@ -2,19 +2,6 @@
 
 React + TanStack Router frontend for AI-assisted code evaluation platform.
 
-## Deployed Environment
-
-The hackathon demo is live at:
-
-**https://ai-assisted-code-eval-frontend.onrender.com**
-
-- **Sign in with a Prosigliere Google account.** The backend rejects tokens
-  from any other domain (`AUTH_ALLOWED_DOMAIN` is enforced server-side).
-- **The first request after the app has been idle is slow** (typically 30–60s,
-  sometimes longer). The backend runs on Render's free web-service tier,
-  which spins the container down after ~15 minutes of inactivity; the next
-  request has to wait for it to cold-start. Subsequent requests are fast.
-
 ## Requirements
 
 - Node.js 22 (the version CI builds against)
