@@ -1,34 +1,15 @@
 import type { ChallengeListItemDto } from '@/api/generated';
 import { ChallengeCard } from './challenge-card';
-import { ChallengesSkeletonGrid } from './challenges-skeleton-grid';
 import { Icon } from '@/components/ui/icon';
 
 function ChallengesListContent({
   challenges,
-  isLoading,
-  isError,
-  error,
   query,
 }: {
-  challenges: ChallengeListItemDto[] | undefined;
-  isLoading: boolean;
-  isError: boolean;
-  error: Error | null;
+  challenges: ChallengeListItemDto[];
   query?: string;
 }) {
-  if (isLoading) {
-    return <ChallengesSkeletonGrid />;
-  }
-
-  if (isError) {
-    return (
-      <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-6 text-center text-sm text-destructive">
-        Failed to load challenges: {error?.message ?? 'Unknown error'}
-      </div>
-    );
-  }
-
-  if (!challenges || challenges.length === 0) {
+  if (challenges.length === 0) {
     if (query) {
       return (
         <div className="flex flex-col items-center gap-2 py-16 text-center text-fg-subtle">
