@@ -5,6 +5,7 @@ dist/
 *.log
 .DS_Store
 src/routeTree.gen.ts
+.tanstack/
 
 *.tsbuildinfo
 vite.config.d.ts
