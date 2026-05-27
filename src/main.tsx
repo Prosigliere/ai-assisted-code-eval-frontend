@@ -8,6 +8,7 @@ import { routeTree } from './routeTree.gen';
 import { ApiError } from '@/api/custom-fetch';
 import { getToken, setToken } from '@/lib/auth';
 import { AuthProvider } from '@/lib/auth-context';
+import { Devtools } from '@/components/devtools';
 
 const DEV_MOCK_TOKEN = 'dev-mock-token';
 
@@ -60,6 +61,7 @@ async function bootstrap() {
         <AuthProvider>
           <QueryClientProvider client={queryClient}>
             <RouterProvider router={router} />
+            <Devtools router={router} />
           </QueryClientProvider>
         </AuthProvider>
       </ThemeProvider>
