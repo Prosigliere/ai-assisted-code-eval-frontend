@@ -3,7 +3,10 @@ import { toast } from 'sonner';
 import { useSignInWithGoogle } from '@/api/generated';
 import { ApiError } from '@/api/custom-fetch';
 import { useAuth } from '@/lib/useAuth';
-import { SocialSignInButton } from '@/lib/auth/social-sign-in';
+import {
+  SocialSignInButton,
+  SocialSignInProvider,
+} from '@/lib/auth/social-sign-in';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -55,17 +58,19 @@ function LoginPage() {
           <p className="text-sm text-fg-muted">Sign in to {APP_NAME}</p>
         </CardHeader>
         <CardContent className="flex flex-col items-center">
-          {signInMutation.isPending ? (
-            <div className="flex h-11 items-center gap-2 text-sm text-fg-muted">
-              <MiniSpinner />
-              Signing you in…
-            </div>
-          ) : (
-            <SocialSignInButton
-              onCredential={handleCredential}
-              onError={(error) => toast.error(error.message)}
-            />
-          )}
+          <SocialSignInProvider>
+            {signInMutation.isPending ? (
+              <div className="flex h-11 items-center gap-2 text-sm text-fg-muted">
+                <MiniSpinner />
+                Signing you in…
+              </div>
+            ) : (
+              <SocialSignInButton
+                onCredential={handleCredential}
+                onError={(error) => toast.error(error.message)}
+              />
+            )}
+          </SocialSignInProvider>
         </CardContent>
       </Card>
     </main>
