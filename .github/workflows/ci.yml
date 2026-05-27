@@ -34,10 +34,7 @@ jobs:
 
       - run: pnpm format:check
 
-      - name: Unit & integration tests
-        run: pnpm test
-
-      - name: Coverage report
+      - name: Unit & integration tests (with coverage)
         run: pnpm test:coverage
 
       - run: pnpm build
