@@ -22,7 +22,8 @@ const challengesListSearchSchema = z.object({
 function ChallengesListPage() {
   useDocumentTitle('Code Challenges');
   const navigate = useNavigate();
-  const { q, query, visible } = useFilteredChallenges();
+  const { q, query, visible, isLoading, isError, error } =
+    useFilteredChallenges();
 
   return (
     <>
@@ -54,7 +55,13 @@ function ChallengesListPage() {
           }
         />
 
-        <ChallengesListContent challenges={visible} query={query} />
+        <ChallengesListContent
+          challenges={visible}
+          isLoading={isLoading}
+          isError={isError}
+          error={error as Error | null}
+          query={query}
+        />
       </div>
 
       <Outlet />

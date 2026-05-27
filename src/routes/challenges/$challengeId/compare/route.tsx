@@ -15,27 +15,30 @@ const compareSearchSchema = z.object({
 });
 
 function ComparePage() {
-  const { challengeId, challenge, candidates } = useCompareData();
-
-  if (candidates.length < 2) {
-    return (
-      <>
-        <NotEnoughCandidates
-          challengeId={challengeId}
-          challengeName={challenge.name}
-        />
-        <Outlet />
-      </>
-    );
-  }
+  const state = useCompareData();
 
   return (
     <>
-      <CompareView
-        challengeId={challengeId}
-        challengeName={challenge.name}
-        candidates={candidates}
-      />
+      {state.status === 'loading' && <CompareSkeleton />}
+      {state.status === 'error' && (
+        <RouteError
+          error={new Error('This challenge could not be found.')}
+          reset={state.reset}
+        />
+      )}
+      {state.status === 'not-enough' && (
+        <NotEnoughCandidates
+          challengeId={state.challengeId}
+          challengeName={state.challengeName}
+        />
+      )}
+      {state.status === 'ready' && (
+        <CompareView
+          challengeId={state.challengeId}
+          challengeName={state.challengeName}
+          candidates={state.candidates}
+        />
+      )}
       <Outlet />
     </>
   );

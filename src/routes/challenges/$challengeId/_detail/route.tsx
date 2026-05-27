@@ -20,7 +20,13 @@ import { ChallengeDetailSkeleton } from './-components/challenge-detail-skeleton
 import { useChallengeDetail } from './-hooks/use-challenge-detail';
 
 function ChallengeDetailPage() {
-  const { challenge, search } = useChallengeDetail();
+  const state = useChallengeDetail();
+
+  if (state.status === 'loading') return <ChallengeDetailSkeleton />;
+  if (state.status === 'error')
+    return <RouteError error={state.error} reset={state.reset} />;
+
+  const { challenge, search } = state;
 
   return (
     <>

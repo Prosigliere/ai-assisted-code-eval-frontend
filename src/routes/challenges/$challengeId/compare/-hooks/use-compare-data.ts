@@ -12,20 +12,43 @@ import type { CompareCandidate } from '../-components/types';
 
 type WithReport = SubmissionDetailDto & { report: ReportDto };
 
-function useCompareData() {
+type CompareState =
+  | { status: 'loading'; challengeId: string }
+  | { status: 'error'; challengeId: string; reset: () => void }
+  | { status: 'not-enough'; challengeId: string; challengeName: string }
+  | {
+      status: 'ready';
+      challengeId: string;
+      challengeName: string;
+      candidates: CompareCandidate[];
+    };
+
+function useCompareData(): CompareState {
   const { challengeId } = useParams({
     from: '/challenges/$challengeId/compare',
   });
   const { ids } = useSearch({ from: '/challenges/$challengeId/compare' });
 
-  const { data } = useGetChallenge(challengeId);
-  const challenge = data!.data;
+  const challengeResult = useGetChallenge(challengeId);
+  const challenge = challengeResult.data?.data;
 
   const submissionResults = useQueries({
     queries: ids.map((id) => getGetSubmissionQueryOptions(id)),
   });
 
-  useDocumentTitle(`Compare · ${challenge.name}`);
+  useDocumentTitle(challenge ? `Compare · ${challenge.name}` : 'Compare');
+
+  if (challengeResult.isPending || submissionResults.some((r) => r.isPending)) {
+    return { status: 'loading', challengeId };
+  }
+
+  if (challengeResult.isError || !challenge) {
+    return {
+      status: 'error',
+      challengeId,
+      reset: () => void challengeResult.refetch(),
+    };
+  }
 
   const candidates: CompareCandidate[] = submissionResults
     .map((r) => r.data?.data)
@@ -40,7 +63,21 @@ function useCompareData() {
       scores: s.report.rubricScore,
     }));
 
-  return { challengeId, challenge, candidates };
+  if (candidates.length < 2) {
+    return {
+      status: 'not-enough',
+      challengeId,
+      challengeName: challenge.name,
+    };
+  }
+
+  return {
+    status: 'ready',
+    challengeId,
+    challengeName: challenge.name,
+    candidates,
+  };
 }
 
 export { useCompareData };
+export type { CompareState };
