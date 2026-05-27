@@ -1,14 +1,18 @@
 import '@/styles/globals.css';
+import '@fontsource-variable/inter/index.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from 'next-themes';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { z } from 'zod';
 import { routeTree } from './routeTree.gen';
 import { ApiError } from '@/api/custom-fetch';
 import { getToken, setToken } from '@/lib/auth';
 import { AuthProvider } from '@/lib/auth-context';
 import { Devtools } from '@/components/devtools';
+
+z.config({ jitless: true });
 
 const DEV_MOCK_TOKEN = 'dev-mock-token';
 
