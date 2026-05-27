@@ -5,11 +5,15 @@ import {
   useNavigate,
 } from '@tanstack/react-router';
 import { z } from 'zod';
-import { useListChallenges } from '@/api/generated';
+import {
+  getListChallengesQueryOptions,
+  useListChallenges,
+} from '@/api/generated';
 import { PageAction } from '@/components/ui/page-action';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { ChallengesListContent } from './-components/challenges-list-content';
 import { ChallengesListSearch } from './-components/challenges-list-search';
+import { ChallengesListSkeleton } from './-components/challenges-list-skeleton';
 
 const SEARCH_DEFAULTS = { q: '' };
 
@@ -81,5 +85,8 @@ function ChallengesListPage() {
 export const Route = createFileRoute('/challenges/_list')({
   validateSearch: challengesListSearchSchema,
   search: { middlewares: [stripSearchParams(SEARCH_DEFAULTS)] },
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(getListChallengesQueryOptions()),
   component: ChallengesListPage,
+  pendingComponent: ChallengesListSkeleton,
 });
