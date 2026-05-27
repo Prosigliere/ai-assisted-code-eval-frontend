@@ -2,15 +2,19 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 import {
   getGetCurrentUserQueryOptions,
   getListUsersQueryOptions,
+  useListUsers,
   UserRole,
 } from '@/api/generated';
 import { isAuthenticated } from '@/lib/auth';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { useCurrentUser } from '@/lib/useCurrentUser';
+import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { PageContainer } from '@/components/page-container';
 import { RouteError } from '@/components/route-error';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -20,11 +24,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { UserRoleSelect } from './-components/user-role-select';
-import { UsersLoadingSkeleton } from './-components/users-loading-skeleton';
-import { useUsersPageData } from './-hooks/use-users-page-data';
 
 function UsersPage() {
-  const { rows } = useUsersPageData();
+  const { data } = useListUsers();
+  const users = data?.data ?? [];
+  const { user: currentUser } = useCurrentUser();
+
+  useDocumentTitle('Manage users');
 
   return (
     <PageContainer>
@@ -46,42 +52,46 @@ function UsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map(({ user, displayName, isSelf }) => (
-              <TableRow key={user.id}>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <Avatar size="sm" aria-hidden="true">
-                      <AvatarFallback
-                        className={cn(
-                          'text-xs font-medium',
-                          getAvatarColor(displayName),
+            {users.map((user) => {
+              const displayName = user.name ?? user.email;
+              const isSelf = user.id === currentUser?.id;
+              return (
+                <TableRow key={user.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Avatar size="sm" aria-hidden="true">
+                        <AvatarFallback
+                          className={cn(
+                            'text-xs font-medium',
+                            getAvatarColor(displayName),
+                          )}
+                        >
+                          {getInitials(displayName)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="font-medium text-fg">
+                        {displayName}
+                        {isSelf && (
+                          <span className="ml-1.5 text-xs text-fg-subtle">
+                            (you)
+                          </span>
                         )}
-                      >
-                        {getInitials(displayName)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="font-medium text-fg">
-                      {displayName}
-                      {isSelf && (
-                        <span className="ml-1.5 text-xs text-fg-subtle">
-                          (you)
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden text-fg-subtle sm:table-cell">
-                  {user.email}
-                </TableCell>
-                <TableCell>
-                  <UserRoleSelect user={user} disabled={isSelf} />
-                </TableCell>
-                <TableCell className="hidden text-fg-subtle lg:table-cell">
-                  {formatDate(user.createdAt)}
-                </TableCell>
-              </TableRow>
-            ))}
-            {rows.length === 0 && (
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden text-fg-subtle sm:table-cell">
+                    {user.email}
+                  </TableCell>
+                  <TableCell>
+                    <UserRoleSelect user={user} disabled={isSelf} />
+                  </TableCell>
+                  <TableCell className="hidden text-fg-subtle lg:table-cell">
+                    {formatDate(user.createdAt)}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+            {users.length === 0 && (
               <TableRow>
                 <TableCell
                   colSpan={4}
@@ -93,6 +103,25 @@ function UsersPage() {
             )}
           </TableBody>
         </Table>
+      </div>
+    </PageContainer>
+  );
+}
+
+function UsersLoadingSkeleton() {
+  return (
+    <PageContainer>
+      <div role="status" aria-busy="true" className="flex flex-col gap-6">
+        <span className="sr-only">Loading users…</span>
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-7 w-40" />
+          <Skeleton className="h-4 w-72" />
+        </div>
+        <div className="flex flex-col gap-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-12 w-full" />
+          ))}
+        </div>
       </div>
     </PageContainer>
   );
