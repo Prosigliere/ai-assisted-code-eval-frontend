@@ -1,7 +1,6 @@
 import { useParams, useSearch } from '@tanstack/react-router';
 import { useGetChallenge, type ChallengeDetailDto } from '@/api/generated';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
-import { asNullableString } from '@/lib/utils';
 import type { SubmissionsSearch } from '../-components/submissions-list/submissions-search';
 
 type ChallengeDetailState =
@@ -9,10 +8,7 @@ type ChallengeDetailState =
   | { status: 'error'; error: Error; reset?: () => void }
   | {
       status: 'ready';
-      challengeId: string;
       challenge: ChallengeDetailDto;
-      refRepo: string | null;
-      reviewMd: string | null;
       search: SubmissionsSearch;
     };
 
@@ -44,14 +40,7 @@ function useChallengeDetail(): ChallengeDetailState {
     };
   }
 
-  return {
-    status: 'ready',
-    challengeId,
-    challenge,
-    refRepo: asNullableString(challenge.referenceRepository),
-    reviewMd: asNullableString(challenge.reviewGuidelineMd),
-    search,
-  };
+  return { status: 'ready', challenge, search };
 }
 
 export { useChallengeDetail };
