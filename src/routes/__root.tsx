@@ -25,7 +25,6 @@ function SkipLink() {
   );
 }
 
-/** Announces the new page title to screen readers after each navigation. */
 function RouteAnnouncer() {
   const pathname = useRouterState({
     select: (s) => s.location.pathname,

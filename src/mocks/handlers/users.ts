@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { UserRole, type UserDto } from '../../api/generated';
+import { UserRole, type UserDto } from '@/api/generated';
 import { apiUrl } from '../config';
 import { db } from '../data/seed';
 import { createCrudHandlers } from './factory';

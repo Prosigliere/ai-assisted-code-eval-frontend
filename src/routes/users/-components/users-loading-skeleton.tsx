@@ -1,7 +1,7 @@
 import { PageContainer } from '@/components/page-container';
 import { Skeleton } from '@/components/ui/skeleton';
 
-function UsersLoadingSkeleton() {
+export function UsersLoadingSkeleton() {
   return (
     <PageContainer>
       <div role="status" aria-busy="true" className="flex flex-col gap-6">
@@ -19,5 +19,3 @@ function UsersLoadingSkeleton() {
     </PageContainer>
   );
 }
-
-export { UsersLoadingSkeleton };

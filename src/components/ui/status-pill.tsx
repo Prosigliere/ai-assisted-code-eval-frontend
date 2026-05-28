@@ -1,11 +1,10 @@
 import { Badge } from '@/components/ui/badge';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
+import { pillStatusLabels, type PillStatus } from '@/lib/submission-status';
 import { cn } from '@/lib/utils';
 
-type Status = 'complete' | 'in-progress' | 'pending' | 'failed';
-
 const statusVariantMap: Record<
-  Status,
+  PillStatus,
   'status-complete' | 'status-progress' | 'status-pending' | 'status-failed'
 > = {
   complete: 'status-complete',
@@ -14,18 +13,11 @@ const statusVariantMap: Record<
   failed: 'status-failed',
 };
 
-const statusLabels: Record<Status, string> = {
-  complete: 'Complete',
-  'in-progress': 'In progress',
-  pending: 'Pending',
-  failed: 'Failed',
-};
-
 function StatusPill({
   status,
   className,
 }: {
-  status: Status;
+  status: PillStatus;
   className?: string;
 }) {
   return (
@@ -38,10 +30,9 @@ function StatusPill({
       ) : (
         <span className="inline-block size-1.5 rounded-full bg-current" />
       )}
-      {statusLabels[status]}
+      {pillStatusLabels[status]}
     </Badge>
   );
 }
 
-export { StatusPill, statusLabels };
-export type { Status };
+export { StatusPill };

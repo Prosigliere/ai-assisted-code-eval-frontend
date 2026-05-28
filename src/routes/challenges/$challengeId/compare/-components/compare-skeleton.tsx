@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-function CompareSkeleton() {
+export function CompareSkeleton() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-8 pb-16">
       <span className="sr-only">Loading comparison…</span>
@@ -13,5 +13,3 @@ function CompareSkeleton() {
     </div>
   );
 }
-
-export { CompareSkeleton };

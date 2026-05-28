@@ -5,7 +5,7 @@ import type {
   ChallengeDetailDtoReviewGuidelineMd,
   CreateChallengeDto,
   UpdateChallengeDto,
-} from '../../api/generated';
+} from '@/api/generated';
 import { apiUrl } from '../config';
 import { db, nextId, toChallengeListItem } from '../data/seed';
 
