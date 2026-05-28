@@ -19,7 +19,7 @@ function baseFor(state: SelectionStore, challengeId: string) {
   return state.challengeId === challengeId ? state.selected : new Map();
 }
 
-const useSelectionStore = create<SelectionStore>((set) => ({
+export const useSelectionStore = create<SelectionStore>((set) => ({
   challengeId: null,
   selected: new Map(),
   toggle: (challengeId, submission) =>
@@ -59,5 +59,3 @@ export function useSelectionActions() {
   const clear = useSelectionStore((s) => s.clear);
   return { toggle, setMany, clear };
 }
-
-export { useSelectionStore };

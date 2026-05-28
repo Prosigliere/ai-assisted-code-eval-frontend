@@ -17,6 +17,8 @@ import { ReviewHeader } from './review-header';
 import { ReviewBody } from './review-body';
 import { ReviewFooter } from './review-footer';
 
+export { ReviewDrawerError } from './review-drawer-error';
+
 interface ReviewDrawerProps {
   challengeId: string;
   submissionId: string;

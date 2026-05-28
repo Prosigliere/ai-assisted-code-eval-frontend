@@ -1,11 +1,11 @@
 import { http, HttpResponse } from 'msw';
 import {
+  ScoreBandThreshold,
   SubmissionStatus,
   type CreateSubmissionDto,
   type PaginatedSubmissionsDto,
   type SubmissionDto,
-} from '../../api/generated';
-import { ScoreBandThreshold } from '../../api/generated';
+} from '@/api/generated';
 import { apiUrl } from '../config';
 import {
   db,

@@ -11,7 +11,7 @@ import {
   type SubmissionDetailDto,
   type SubmissionDto,
   type UserDto,
-} from '../../api/generated';
+} from '@/api/generated';
 
 // ─── Types ───────────────────────────────────────────────────
 

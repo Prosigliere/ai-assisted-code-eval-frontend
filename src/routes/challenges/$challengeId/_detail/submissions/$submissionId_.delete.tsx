@@ -19,7 +19,7 @@ import {
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { useRouteModal } from '@/lib/useRouteModal';
 
-function RemoveCandidateConfirmation() {
+function DeleteCandidateConfirmation() {
   const { challengeId, submissionId } = Route.useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -43,11 +43,11 @@ function RemoveCandidateConfirmation() {
           void queryClient.invalidateQueries({
             queryKey: getGetChallengeQueryKey(challengeId),
           });
-          toast.success('Candidate removed');
+          toast.success('Candidate deleted');
           modal.close();
         },
         onError: () => {
-          toast.error('Failed to remove candidate');
+          toast.error('Failed to delete candidate');
         },
       },
     );
@@ -57,9 +57,9 @@ function RemoveCandidateConfirmation() {
     <AlertDialog {...modal.rootProps}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove candidate</AlertDialogTitle>
+          <AlertDialogTitle>Delete candidate</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to remove this candidate? This action cannot
+            Are you sure you want to delete this candidate? This action cannot
             be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -71,7 +71,7 @@ function RemoveCandidateConfirmation() {
             disabled={deleteMutation.isPending}
           >
             {deleteMutation.isPending && <MiniSpinner />}
-            {deleteMutation.isPending ? 'Removing…' : 'Remove'}
+            {deleteMutation.isPending ? 'Deleting…' : 'Delete'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -80,7 +80,7 @@ function RemoveCandidateConfirmation() {
 }
 
 export const Route = createFileRoute(
-  '/challenges/$challengeId/_detail/submissions/$submissionId_/remove',
+  '/challenges/$challengeId/_detail/submissions/$submissionId_/delete',
 )({
-  component: RemoveCandidateConfirmation,
+  component: DeleteCandidateConfirmation,
 });

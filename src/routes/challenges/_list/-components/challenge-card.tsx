@@ -11,7 +11,11 @@ import { Badge } from '@/components/ui/badge';
 import { ScorePill } from '@/components/ui/score-pill';
 import { Icon } from '@/components/ui/icon';
 
-function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
+export function ChallengeCard({
+  challenge,
+}: {
+  challenge: ChallengeListItemDto;
+}) {
   return (
     <Link
       to="/challenges/$challengeId"
@@ -49,5 +53,3 @@ function ChallengeCard({ challenge }: { challenge: ChallengeListItemDto }) {
     </Link>
   );
 }
-
-export { ChallengeCard };

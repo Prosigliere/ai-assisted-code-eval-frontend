@@ -2,7 +2,7 @@ import { useParams, useSearch } from '@tanstack/react-router';
 import { useGetChallenge } from '@/api/generated';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 
-function useChallengeDetail() {
+export function useChallengeDetail() {
   const { challengeId } = useParams({
     from: '/challenges/$challengeId/_detail',
   });
@@ -14,5 +14,3 @@ function useChallengeDetail() {
 
   return { challengeId, challenge, search };
 }
-
-export { useChallengeDetail };

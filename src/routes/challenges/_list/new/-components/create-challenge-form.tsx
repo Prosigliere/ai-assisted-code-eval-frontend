@@ -7,10 +7,10 @@ import { DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { handleFormError } from '@/lib/form-errors';
-import { ChallengeFormFields } from '../../../-components/challenge-form-fields';
+import { ChallengeFormFields } from '@/features/challenge-form/challenge-form-fields';
 import type { CreateChallengeFormValues } from './create-challenge-form-options';
 
-function CreateChallengeForm({
+export function CreateChallengeForm({
   form,
   onClose,
   onCreated,
@@ -86,5 +86,3 @@ function CreateChallengeForm({
     </form>
   );
 }
-
-export { CreateChallengeForm };

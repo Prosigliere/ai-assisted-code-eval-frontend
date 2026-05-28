@@ -8,7 +8,7 @@ interface UserRow {
   isSelf: boolean;
 }
 
-function useUsersPageData() {
+export function useUsersPageData() {
   const { data } = useListUsers();
   const { user: currentUser } = useCurrentUser();
 
@@ -23,5 +23,4 @@ function useUsersPageData() {
   return { rows };
 }
 
-export { useUsersPageData };
 export type { UserRow };

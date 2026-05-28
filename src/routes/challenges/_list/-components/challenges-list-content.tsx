@@ -2,7 +2,7 @@ import type { ChallengeListItemDto } from '@/api/generated';
 import { ChallengeCard } from './challenge-card';
 import { Icon } from '@/components/ui/icon';
 
-function ChallengesListContent({
+export function ChallengesListContent({
   challenges,
   query,
 }: {
@@ -38,5 +38,3 @@ function ChallengesListContent({
     </div>
   );
 }
-
-export { ChallengesListContent };

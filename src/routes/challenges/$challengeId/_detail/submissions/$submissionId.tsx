@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { getGetSubmissionQueryOptions } from '@/api/generated';
-import { ReviewDrawer } from '@/components/review-drawer';
-import { DetailReviewDrawerError } from './-components/detail-review-drawer-error';
+import { ReviewDrawer, ReviewDrawerError } from '@/features/submission-review';
 
 function DetailReviewDrawer() {
   const { challengeId, submissionId } = Route.useParams();
@@ -24,6 +23,21 @@ function DetailReviewDrawer() {
   );
 }
 
+function DetailReviewDrawerError({ error }: { error: Error }) {
+  const { challengeId } = Route.useParams();
+  const navigate = useNavigate();
+
+  const navigateAway = () => {
+    void navigate({
+      to: '/challenges/$challengeId',
+      params: { challengeId },
+      search: (prev) => prev,
+    });
+  };
+
+  return <ReviewDrawerError error={error} onNavigateAway={navigateAway} />;
+}
+
 export const Route = createFileRoute(
   '/challenges/$challengeId/_detail/submissions/$submissionId',
 )({
@@ -32,5 +46,5 @@ export const Route = createFileRoute(
       getGetSubmissionQueryOptions(params.submissionId),
     ),
   component: DetailReviewDrawer,
-  errorComponent: ({ error }) => <DetailReviewDrawerError error={error} />,
+  errorComponent: DetailReviewDrawerError,
 });

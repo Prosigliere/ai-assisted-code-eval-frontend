@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-function ChallengeDetailSkeleton() {
+export function ChallengeDetailSkeleton() {
   return (
     <div
       role="status"
@@ -37,5 +37,3 @@ function ChallengeDetailSkeleton() {
     </div>
   );
 }
-
-export { ChallengeDetailSkeleton };

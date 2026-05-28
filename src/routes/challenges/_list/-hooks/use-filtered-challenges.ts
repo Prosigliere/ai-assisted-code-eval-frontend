@@ -1,7 +1,7 @@
 import { useSearch } from '@tanstack/react-router';
 import { useListChallenges } from '@/api/generated';
 
-function useFilteredChallenges() {
+export function useFilteredChallenges() {
   const { q } = useSearch({ from: '/challenges/_list' });
   const { data } = useListChallenges();
   const challenges = data!.data;
@@ -17,5 +17,3 @@ function useFilteredChallenges() {
 
   return { q, query, visible };
 }
-
-export { useFilteredChallenges };

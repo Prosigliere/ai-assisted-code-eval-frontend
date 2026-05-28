@@ -11,10 +11,10 @@ import { DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { handleFormError } from '@/lib/form-errors';
-import { ChallengeFormFields } from '../../../../-components/challenge-form-fields';
-import type { ChallengeFormValues } from '../../../../-components/challenge-form';
+import { ChallengeFormFields } from '@/features/challenge-form/challenge-form-fields';
+import type { ChallengeFormValues } from '@/features/challenge-form/challenge-form';
 
-function EditChallengeForm({
+export function EditChallengeForm({
   form,
   challengeId,
   hasGuideline,
@@ -102,5 +102,3 @@ function EditChallengeForm({
     </form>
   );
 }
-
-export { EditChallengeForm };

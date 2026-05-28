@@ -1,7 +1,7 @@
 import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
-function ChallengesListSkeleton() {
+export function ChallengesListSkeleton() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-5">
       <span className="sr-only">Loading challenges…</span>
@@ -29,5 +29,3 @@ function ChallengesListSkeleton() {
     </div>
   );
 }
-
-export { ChallengesListSkeleton };

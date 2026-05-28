@@ -8,7 +8,7 @@ import { asNullableString } from '@/lib/utils';
 import { ChallengeActionsMenu } from './challenge-actions-menu';
 import { ReviewGuidelineDialog } from './review-guideline-dialog';
 
-function ChallengeDetailHeader({
+export function ChallengeDetailHeader({
   challengeId,
   challenge,
 }: {
@@ -70,5 +70,3 @@ function ChallengeDetailHeader({
     </div>
   );
 }
-
-export { ChallengeDetailHeader };

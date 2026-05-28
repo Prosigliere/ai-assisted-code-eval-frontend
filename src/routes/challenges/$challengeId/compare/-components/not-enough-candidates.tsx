@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { Icon } from '@/components/ui/icon';
 
-function NotEnoughCandidates({
+export function NotEnoughCandidates({
   challengeId,
   challengeName,
 }: {
@@ -24,5 +24,3 @@ function NotEnoughCandidates({
     </div>
   );
 }
-
-export { NotEnoughCandidates };

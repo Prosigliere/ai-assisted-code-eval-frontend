@@ -12,7 +12,7 @@ import type { CompareCandidate } from '../-components/types';
 
 type WithReport = SubmissionDetailDto & { report: ReportDto };
 
-function useCompareData() {
+export function useCompareData() {
   const { challengeId } = useParams({
     from: '/challenges/$challengeId/compare',
   });
@@ -42,5 +42,3 @@ function useCompareData() {
 
   return { challengeId, challenge, candidates };
 }
-
-export { useCompareData };

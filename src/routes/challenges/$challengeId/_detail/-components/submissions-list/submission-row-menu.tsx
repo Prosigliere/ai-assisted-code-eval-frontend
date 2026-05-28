@@ -50,14 +50,14 @@ export function SubmissionRowMenu({
       },
     },
     {
-      key: 'remove',
-      label: 'Remove candidate',
+      key: 'delete',
+      label: 'Delete candidate',
       icon: 'trash',
       variant: 'destructive',
       separatorBefore: true,
       render: (
         <Link
-          to="/challenges/$challengeId/submissions/$submissionId/remove"
+          to="/challenges/$challengeId/submissions/$submissionId/delete"
           params={{ challengeId, submissionId: submission.id }}
         />
       ),
