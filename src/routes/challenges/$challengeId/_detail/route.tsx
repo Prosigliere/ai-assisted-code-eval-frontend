@@ -20,12 +20,15 @@ import { ChallengeDetailSkeleton } from './-components/challenge-detail-skeleton
 import { useChallengeDetail } from './-hooks/use-challenge-detail';
 
 function ChallengeDetailPage() {
-  const { challenge, search } = useChallengeDetail();
+  const { challengeId, challenge, search } = useChallengeDetail();
 
   return (
     <>
       <div className="flex flex-col gap-6 sm:gap-8">
-        <ChallengeDetailHeader challenge={challenge} />
+        <ChallengeDetailHeader
+          challengeId={challengeId}
+          challenge={challenge}
+        />
 
         <div className="flex flex-col gap-3 sm:gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -34,13 +37,13 @@ function ChallengeDetailPage() {
             </h2>
             <PageAction
               to="/challenges/$challengeId/submissions/new"
-              params={{ challengeId: challenge.id }}
+              params={{ challengeId }}
               icon="plus"
               label="Add candidate"
             />
           </div>
 
-          <SubmissionsList challengeId={challenge.id} search={search} />
+          <SubmissionsList challengeId={challengeId} search={search} />
         </div>
       </div>
 

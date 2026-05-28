@@ -9,8 +9,10 @@ import { ChallengeActionsMenu } from './challenge-actions-menu';
 import { ReviewGuidelineDialog } from './review-guideline-dialog';
 
 function ChallengeDetailHeader({
+  challengeId,
   challenge,
 }: {
+  challengeId: string;
   challenge: ChallengeDetailDto;
 }) {
   const refRepo = asNullableString(challenge.referenceRepository);
@@ -59,7 +61,7 @@ function ChallengeDetailHeader({
             )}
             {reviewMd && <ReviewGuidelineDialog content={reviewMd} />}
             <ChallengeActionsMenu
-              challengeId={challenge.id}
+              challengeId={challengeId}
               challengeName={challenge.name}
             />
           </div>

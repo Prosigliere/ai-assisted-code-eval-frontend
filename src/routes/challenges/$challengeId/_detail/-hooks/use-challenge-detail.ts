@@ -12,7 +12,7 @@ function useChallengeDetail() {
 
   useDocumentTitle(challenge.name);
 
-  return { challenge, search };
+  return { challengeId, challenge, search };
 }
 
 export { useChallengeDetail };
