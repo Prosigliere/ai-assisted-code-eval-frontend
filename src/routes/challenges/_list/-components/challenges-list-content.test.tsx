@@ -12,24 +12,14 @@ import { ChallengesListContent } from './challenges-list-content';
 import type { ChallengeListItemDto } from '@/api/generated';
 import { db, toChallengeListItem } from '@/mocks/data/seed';
 
-function renderWithRouter(
-  challenges: ChallengeListItemDto[] | undefined,
-  isLoading: boolean,
-  isError: boolean,
-  error: Error | null,
-) {
+function renderWithRouter(challenges: ChallengeListItemDto[], query?: string) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
 
   const rootRoute = createRootRoute({
     component: () => (
-      <ChallengesListContent
-        challenges={challenges}
-        isLoading={isLoading}
-        isError={isError}
-        error={error}
-      />
+      <ChallengesListContent challenges={challenges} query={query} />
     ),
   });
   const indexRoute = createRoute({
@@ -51,7 +41,7 @@ function renderWithRouter(
 describe('Challenges list', () => {
   it('renders seeded challenges', async () => {
     const challenges = db.challenges.map(toChallengeListItem);
-    renderWithRouter(challenges, false, false, null);
+    renderWithRouter(challenges);
 
     await act(() => Promise.resolve());
 
@@ -63,7 +53,7 @@ describe('Challenges list', () => {
 
   it('renders candidate counts', async () => {
     const challenges = db.challenges.map(toChallengeListItem);
-    renderWithRouter(challenges, false, false, null);
+    renderWithRouter(challenges);
 
     await act(() => Promise.resolve());
 
@@ -73,7 +63,7 @@ describe('Challenges list', () => {
 
   it('renders — for null average score (c4)', async () => {
     const challenges = db.challenges.map(toChallengeListItem);
-    renderWithRouter(challenges, false, false, null);
+    renderWithRouter(challenges);
 
     await act(() => Promise.resolve());
 
@@ -81,24 +71,8 @@ describe('Challenges list', () => {
     expect(dashes.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('shows loading skeleton', async () => {
-    const { container } = renderWithRouter(undefined, true, false, null);
-    await act(() => Promise.resolve());
-
-    expect(
-      container.querySelector('[class*="animate-pulse"], [class*="skeleton"]'),
-    ).toBeTruthy();
-  });
-
-  it('shows error state', async () => {
-    renderWithRouter(undefined, false, true, new Error('Network error'));
-    await act(() => Promise.resolve());
-
-    expect(screen.getByText(/Network error/)).toBeInTheDocument();
-  });
-
   it('shows empty state when no challenges', async () => {
-    renderWithRouter([], false, false, null);
+    renderWithRouter([]);
     await act(() => Promise.resolve());
 
     expect(screen.getByText('No challenges yet')).toBeInTheDocument();
