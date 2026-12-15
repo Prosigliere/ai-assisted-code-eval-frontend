@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Validation"
+  short_description: "Test real user journeys, fix defects, and assess readiness"
+  default_prompt: "Use $release-validation to test this app locally, fix release blockers, review and revalidate the changes, and report readiness with evidence."
