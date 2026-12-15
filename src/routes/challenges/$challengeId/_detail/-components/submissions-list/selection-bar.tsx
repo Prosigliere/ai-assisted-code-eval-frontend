@@ -1,5 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { getChartColor, getInitials } from '@/lib/avatar';
 import { cn } from '@/lib/utils';
@@ -71,29 +72,29 @@ export function SelectionBar({ challengeId }: { challengeId: string }) {
         )}
       </ul>
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         onClick={clear}
-        className="h-8.5 rounded-md px-2.5 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="h-8.5 font-semibold text-white/75 hover:bg-white/10 hover:text-white focus-visible:ring-white"
       >
         Clear
-      </button>
+      </Button>
 
-      <button
-        type="button"
+      <Button
+        size="lg"
         onClick={onCompare}
         disabled={!canCompare}
         title={
           canCompare ? undefined : 'Select at least 2 candidates to compare'
         }
-        className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary-strong px-3.5 font-semibold whitespace-nowrap text-white shadow-primary transition-colors hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-white/50 disabled:shadow-none sm:px-4"
+        className="px-3.5 font-semibold shadow-primary hover:bg-primary-700 focus-visible:ring-white disabled:pointer-events-auto disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-white/50 disabled:opacity-100 disabled:shadow-none sm:px-4"
       >
         <Icon name="users" className="size-3.5" />
         Compare
         {count > 1 && (
           <span className="hidden sm:inline"> {count} candidates</span>
         )}
-      </button>
+      </Button>
     </div>
   );
 }

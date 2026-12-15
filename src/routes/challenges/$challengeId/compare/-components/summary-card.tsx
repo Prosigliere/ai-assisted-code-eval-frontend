@@ -13,9 +13,9 @@ const RANK_SUFFIX = ['st', 'nd', 'rd'];
 const rankSuffix = (rank: number) => RANK_SUFFIX[rank - 1] ?? 'th';
 
 const STRIPE: Record<ScoreTone, string> = {
-  green: 'bg-green-600',
-  amber: 'bg-amber-600',
-  red: 'bg-red-600',
+  green: 'bg-score-green-solid',
+  amber: 'bg-score-amber-solid',
+  red: 'bg-score-red-solid',
   gray: 'bg-fg-faint',
 };
 

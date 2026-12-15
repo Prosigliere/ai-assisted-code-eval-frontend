@@ -1,11 +1,13 @@
 import { defineConfig } from 'orval';
 
-const DEFAULT_SPEC_URL = 'http://localhost:3000/docs/raw';
+// The contract. It is committed, so everyone generates the same client.
+// Set ORVAL_SPEC to generate from another file or a running backend.
+const SPEC = process.env.ORVAL_SPEC ?? './openapi/spec.yaml';
 
 export default defineConfig({
   api: {
     input: {
-      target: process.env.ORVAL_SPEC ?? DEFAULT_SPEC_URL,
+      target: SPEC,
     },
     output: {
       target: './src/api/generated.ts',
