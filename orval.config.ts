@@ -18,9 +18,6 @@ export default defineConfig({
           path: './src/api/custom-fetch.ts',
           name: 'customFetch',
         },
-        query: {
-          useMutation: true,
-        },
         fetch: {
           forceSuccessResponse: true,
         },
