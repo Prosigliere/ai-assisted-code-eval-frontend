@@ -1,3 +1,4 @@
+import { Toggle } from '@/components/ui/toggle';
 import { cn } from '@/lib/utils';
 import type { CompareCandidate } from './types';
 
@@ -24,13 +25,11 @@ export function ChartLegendChips({
         const firstName = c.name.split(' ')[0];
         return (
           <li key={c.id}>
-            <button
-              type="button"
-              aria-pressed={visible}
-              onClick={() => onToggle(c.id)}
+            <Toggle
+              pressed={visible}
+              onPressedChange={() => onToggle(c.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-pill border border-border bg-card px-2.5 py-1 text-xs font-medium text-fg shadow-card transition-[opacity,background-color]',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                'h-auto gap-1.5 rounded-pill border border-border bg-card py-1 text-xs text-fg shadow-card hover:bg-card aria-pressed:bg-card',
                 !visible && 'opacity-40',
               )}
             >
@@ -40,7 +39,7 @@ export function ChartLegendChips({
                 style={{ background: c.color }}
               />
               <span className="truncate">{firstName}</span>
-            </button>
+            </Toggle>
           </li>
         );
       })}

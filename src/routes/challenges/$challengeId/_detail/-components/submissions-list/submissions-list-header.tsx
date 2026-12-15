@@ -1,4 +1,5 @@
 import type { SubmissionSortBy } from '@/api/generated';
+import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 
 type SortOrder = 'asc' | 'desc';
@@ -21,17 +22,18 @@ function SortButton({
     ? `${children}, sorted ${sortOrder === 'asc' ? 'ascending' : 'descending'}`
     : `Sort by ${children}`;
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="xs"
       onClick={() => onSort(column)}
       aria-label={ariaLabel}
-      className="-mx-1 inline-flex items-center gap-1 rounded px-1 select-none hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="-mx-1 h-auto border-0 px-1 hover:bg-transparent hover:text-fg"
     >
       {children}
       <span aria-hidden="true" className="text-fg-faint">
         {active ? (sortOrder === 'asc' ? '↑' : '↓') : '↕'}
       </span>
-    </button>
+    </Button>
   );
 }
 

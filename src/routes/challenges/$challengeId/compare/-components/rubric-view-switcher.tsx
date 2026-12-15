@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { Toggle } from '@/components/ui/toggle';
 import type { RubricView } from './types';
 
 const VIEWS: { value: RubricView; label: string }[] = [
@@ -19,25 +19,17 @@ export function RubricViewSwitcher({
       aria-label="Rubric view"
       className="inline-flex items-center gap-1 rounded-lg border border-border bg-subtle-bg p-1"
     >
-      {VIEWS.map((view) => {
-        const active = view.value === value;
-        return (
-          <button
-            key={view.value}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(view.value)}
-            className={cn(
-              'rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-              active
-                ? 'bg-card text-fg shadow-card'
-                : 'text-fg-subtle hover:text-fg',
-            )}
-          >
-            {view.label}
-          </button>
-        );
-      })}
+      {VIEWS.map((view) => (
+        <Toggle
+          key={view.value}
+          variant="segmented"
+          pressed={view.value === value}
+          onPressedChange={() => onChange(view.value)}
+          className="h-auto rounded-md px-3 py-1.5 hover:bg-transparent aria-pressed:hover:bg-card"
+        >
+          {view.label}
+        </Toggle>
+      ))}
     </div>
   );
 }

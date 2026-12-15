@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScorePill } from '@/components/ui/score-pill';
+import { Toggle } from '@/components/ui/toggle';
 import { getInitials } from '@/lib/avatar';
 import { verdictFor } from '@/lib/verdict';
 import { cn } from '@/lib/utils';
@@ -39,12 +40,11 @@ export function CompareLegend({
           const isWinner = c.id === overallWinnerId;
           return (
             <li key={c.id}>
-              <button
-                type="button"
-                aria-pressed={visible}
-                onClick={() => onToggle(c.id)}
+              <Toggle
+                pressed={visible}
+                onPressedChange={() => onToggle(c.id)}
                 className={cn(
-                  'flex w-full items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-left shadow-card transition-[background-color,border-color,opacity] hover:bg-subtle-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'flex h-auto w-full justify-start gap-2.5 border border-border bg-card px-3 py-2.5 text-left font-normal shadow-card hover:bg-subtle-bg aria-pressed:bg-card aria-pressed:hover:bg-subtle-bg',
                   !visible && 'opacity-40 hover:opacity-70',
                   isWinner &&
                     'border-score-green-fg/40 bg-linear-to-r from-score-green-bg/40 to-transparent',
@@ -81,7 +81,7 @@ export function CompareLegend({
                   <VerdictPill verdict={verdictFor(c.score)} />
                 </span>
                 <ScorePill value={c.score} scale={100} />
-              </button>
+              </Toggle>
             </li>
           );
         })}

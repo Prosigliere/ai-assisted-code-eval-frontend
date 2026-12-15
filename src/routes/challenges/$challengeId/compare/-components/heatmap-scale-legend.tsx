@@ -4,7 +4,7 @@ export function HeatmapScaleLegend() {
       <span className="text-2xs font-medium text-fg-subtle">Weaker</span>
       <span
         aria-hidden="true"
-        className="h-1.5 w-20 rounded-pill bg-linear-to-r from-red-500/55 via-amber-500/60 to-green-500/60"
+        className="h-1.5 w-20 rounded-pill bg-linear-to-r from-heat-red/55 via-heat-amber/60 to-heat-green/60"
       />
       <span className="text-2xs font-medium text-fg-subtle">Stronger</span>
     </div>

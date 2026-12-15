@@ -10,9 +10,9 @@ export const RUBRIC_LABELS: Record<keyof RubricScoresDto, string> = {
 };
 
 export const BAR_FILL: Record<'green' | 'amber' | 'red', string> = {
-  green: 'bg-green-600',
-  amber: 'bg-amber-500',
-  red: 'bg-red-600',
+  green: 'bg-score-green-solid',
+  amber: 'bg-score-amber-solid',
+  red: 'bg-score-red-solid',
 };
 
 export function rubricTone(value: number): 'green' | 'amber' | 'red' {

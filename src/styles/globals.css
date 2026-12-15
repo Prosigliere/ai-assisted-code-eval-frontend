@@ -46,6 +46,19 @@
   --color-score-gray-bg: #f3f4f6;
   --color-score-gray-fg: #4b5563;
 
+  /* Solid score colors: bars and stripes */
+  --color-score-green-solid: var(--color-green-600);
+  --color-score-amber-solid: var(--color-amber-500);
+  --color-score-red-solid: var(--color-red-600);
+
+  /* Heatmap scale: used with an opacity modifier */
+  --color-heat-green: var(--color-green-500);
+  --color-heat-green-fg: var(--color-green-800);
+  --color-heat-amber: var(--color-amber-500);
+  --color-heat-amber-fg: var(--color-amber-800);
+  --color-heat-red: var(--color-red-500);
+  --color-heat-red-fg: var(--color-red-700);
+
   /* Radii */
   --radius-sm: 6px;
   --radius-md: 8px;

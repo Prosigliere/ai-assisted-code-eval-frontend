@@ -2,10 +2,10 @@ import type { SubmissionDetailDto } from '@/api/generated';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Icon } from '@/components/ui/icon';
 import { getAvatarColor, getInitials } from '@/lib/avatar';
 import { scoreToneColor } from '@/lib/rubric';
 import { cn } from '@/lib/utils';
+import { CloseButton } from './close-button';
 
 interface ReviewHeaderProps {
   submission: SubmissionDetailDto | undefined;
@@ -18,19 +18,6 @@ const TITLE_CLASS =
   'text-2xl font-semibold leading-normal tracking-[-0.22px] text-fg sm:text-3xl';
 const LABEL_CLASS =
   'text-xs font-medium uppercase leading-normal tracking-[0.72px] text-fg-subtle';
-
-function CloseButton({ onClose }: { onClose: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label="Close"
-      onClick={onClose}
-      className="flex size-8 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-subtle-bg hover:text-fg"
-    >
-      <Icon name="x" className="size-4.5" />
-    </button>
-  );
-}
 
 function LoadingState({ onClose }: { onClose: () => void }) {
   return (

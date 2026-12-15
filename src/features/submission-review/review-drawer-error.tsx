@@ -3,9 +3,9 @@ import {
   ResponsiveDrawerContent,
 } from '@/components/ui/responsive-drawer';
 import { SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Icon } from '@/components/ui/icon';
 import { RouteError } from '@/components/route-error';
 import { useRouteModal } from '@/lib/useRouteModal';
+import { CloseButton } from './close-button';
 
 interface ReviewDrawerErrorProps {
   error: Error;
@@ -36,14 +36,7 @@ export function ReviewDrawerError({
               The review for this submission could not be loaded.
             </SheetDescription>
           </div>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={modal.close}
-            className="flex size-8 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-subtle-bg hover:text-fg"
-          >
-            <Icon name="x" className="size-4.5" />
-          </button>
+          <CloseButton onClose={modal.close} />
         </div>
         <div className="flex min-h-0 flex-1 items-center overflow-y-auto px-5 sm:px-8">
           <RouteError error={error} />
