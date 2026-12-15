@@ -25,4 +25,7 @@ code-review-*.pdf
 test-results/
 playwright-report/
 coverage/
-openapi/
+
+# release-validation runs can contain details of a private environment
+.validation-*/
+validation-run*.md

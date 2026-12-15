@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "api:generate": "orval",
+    "api:check": "node scripts/check-api-client.mjs",
     "dev": "vite",
     "build": "tsr generate && tsc -b && vite build",
     "typecheck": "tsr generate && tsc -b",
