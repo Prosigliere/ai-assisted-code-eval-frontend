@@ -43,7 +43,8 @@ jobs:
       - run: pnpm build
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: this Playwright version can't install browsers on newer images.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       VITE_GOOGLE_CLIENT_ID: ci-stub.apps.googleusercontent.com
